@@ -9,14 +9,19 @@ copied NHA paid material.
 
 ## Content (Dec 11, 2026)
 
-- **192 questions** in `data.js`, each with a why and a why-wrong for every
-  distractor. Electrocardiogram 91: ekg1 Safety, Compliance and Coordinated
-  Patient Care 27, ekg2 EKG Acquisition 33, ekg3 EKG Analysis and
-  Interpretation 31. Phlebotomy 101: cpt1 Fundamentals of Phlebotomy 13,
-  cpt2 Safety and Compliance 14, cpt3 Patient Preparation 13, cpt4 Routine
-  Blood Collections 20, cpt5 Special Collections 16, cpt6 Processing 17,
-  cpt7 Skills Challenges 8.
-- **108 tappable definitions** (109 merged glossary entries; the engine
+- **304 questions** in `data.js`, each with a why and a why-wrong for every
+  distractor. Electrocardiogram 94: ekg1 Safety, Compliance and Coordinated
+  Patient Care 30, ekg2 EKG Acquisition 33, ekg3 EKG Analysis and
+  Interpretation 31. Phlebotomy 210, 30 each: cpt1 Fundamentals of
+  Phlebotomy, cpt2 Safety and Compliance, cpt3 Patient Preparation, cpt4
+  Routine Blood Collections, cpt5 Special Collections, cpt6 Processing,
+  and cpt7 Original Skills Scenarios. **cpt7 honesty note:** module 7 had
+  no readable lessons in the material reviewed, so cpt7 is labelled, on
+  the site and here, as original skills-style practical scenarios drawing
+  on the earlier phlebotomy modules. It is not claimed National
+  Healthcareer Association challenge content and does not imply these
+  questions came from the association. The 35 tracings below are separate.
+- **159 tappable definitions** (160 merged glossary entries; the engine
   de-duplicates HIPAA, which both subject lists carry), plus a searchable
   Study tab.
 - **35 real ECG tracings** in `tracings.js` + `tracings/` (35 PNGs,
@@ -25,8 +30,8 @@ copied NHA paid material.
   8,597,510 bytes, 18.4 percent smaller, every image verified
   pixel-identical in RGB so the grid is untouched). Zoom buttons, pinch,
   drag to pan, double tap; the recorded label stays hidden until answering.
-- **122 flashcards** in `flashcards.js`, 60 electrocardiogram
-  (17/22/21 by module) and 62 phlebotomy (9/9/8/11/10/8/7): terms, lead
+- **154 flashcards** in `flashcards.js`, 61 electrocardiogram
+  (18/22/21 by module) and 93 phlebotomy (14/13/12/15/13/13/13): terms, lead
   placement, intervals and rhythms, artifacts and fixes, order of draw,
   tubes and additives, patient identification, complications, and specimen
   handling. Tap to flip, decks for all / each subject / each module /
@@ -38,11 +43,11 @@ copied NHA paid material.
   codes. Only one side of a card is ever in the page, and a front term is
   held back when it appears on the back, when the front asks what it
   means, or when its own definition shares even one distinctive word or
-  number with the back (9 safe incidental front terms, 101 on backs, zero
+  number with the back (12 safe incidental front terms, 135 on backs, zero
   leaks in tests). Tapping a term never flips the card.
 
 - **36 original schematic diagrams** in `visuals.js` (inline SVG, no
-  copied images), on **138 of 192 questions** and **89 of 122 flashcards**,
+  copied images), on **240 of 304 questions** and **119 of 154 flashcards**,
   plus a labelled gallery in the Study tab. Electrocardiogram: 12-lead
   electrode placement, waveform and intervals, paper grid and
   calibration, artifacts, rhythms, heart blocks, conduction system,
@@ -61,7 +66,10 @@ copied NHA paid material.
   questions 48 carry a diagram and of the 33 coverage cards 31 do; both
   posterior questions and the posterior card carry the new diagram; defense mechanisms, therapeutic
   communication, and OSHA / CLIA policy stay text only, as do older ethics
-  and policy questions. Leak
+  and policy questions. The Dec 11 expansion reuses these diagrams only
+  (art unchanged): 102 of its 112 questions and 30 of its 32 cards carry
+  one; temperature, communication and policy, quality assurance versus
+  control, basal state, and refusal stay text only. Leak
   rule: before answering, and on a flashcard front, only the blank
   version renders. Blank versions contain no text at all and drop
   answer-bearing details (electrode dots, cap colours in sequence,
@@ -121,6 +129,58 @@ Infarction (NBK553168), https://www.ncbi.nlm.nih.gov:443/sites/books/NBK553168/
 and the American Association of Critical-Care Nurses lead placement
 reference, https://aacn.s3-us-west-2.amazonaws.com/Courses/ecg/resources/module1/Lead_Placement_for_12-Lead_ECG.pdf
 
+## Expansion and source flags (Dec 11, 2026)
+
+112 fresh original questions (ekg1 +3; cpt1 +17, cpt2 +16, cpt3 +17,
+cpt4 +10, cpt5 +14, cpt6 +13, cpt7 +22; ekg2 33 and ekg3 31 unchanged),
+32 cards, and 51 glossary entries were appended with new stable ids; no
+National Healthcareer Association questions or text were copied, and a
+search result containing study-guide material was not used. Cross-fragment
+de-duplication dropped duplicate glossary requisition, postprandial,
+bevel, and iatrogenic anemia entries, a duplicate adult cardiopulmonary
+resuscitation card (the electrocardiogram card already covers it), and a
+second 24-hour urine card. The new capillary vessel entry got its own id
+(`capillary-vessel`; `capillary` was already capillary collection), and
+peak level carries no bare "peak" alias, which would have linked
+electrocardiogram peaks to a drug level. Two near-duplicate stems were
+rewritten as distinct follow-on decisions rather than repeats: cpt6-q20
+asks what happens after centrifuge spill decontamination (cpt2-q22 is the
+immediate response), and cpt7-q10 asks about standing and driving after a
+near-faint (cpt4-q28 is the mid-draw response). Remaining shared topics
+(24-hour urine setup versus a missed void, cpt7 conflicts with a second
+constraint) are distinct scenarios.
+
+Sources checked Dec 11, 2026 by the content passes: American Heart
+Association blood pressure and resuscitation guidance; StatPearls /
+National Institutes of Health (white cells, phlebotomy, 24-hour urine);
+Centers for Disease Control and Prevention (sepsis, cough etiquette, hand
+hygiene, blood culture collection and contamination, specimen collection,
+Category B packing, waived testing, Clostridioides difficile); Occupational
+Safety and Health Administration bloodborne pathogens standard 29 CFR
+1910.1030; The Joint Commission laboratory patient safety goals; Centers
+for Medicare and Medicaid Services CLIA material; Clinical and Laboratory
+Standards Institute public order-of-draw summary; World Health Organization
+blood-drawing guidelines; American Red Cross blood types and autologous
+donation; Health Resources and Services Administration newborn screening;
+Substance Abuse and Mental Health Services Administration custody and
+control form; American Diabetes Association postprandial timing; BD tube
+guide; and laboratory references (Mayo Clinic Laboratories ammonia and cold
+agglutinin, UCSF microbiology and critical values, Alberta Precision
+Laboratories pediatric volume limits citing CLSI GP41, university and
+children's hospital collection instructions). Flags: blood volume is a
+stated rough 70 mL/kg estimate and plasma share is approximate; attempt
+limits, minor consent, fasting length, antiseptic substitutes, protective
+precautions, vein visualization authorization, urine preservative and
+storage, semen timing, cuff pressure, newborn drying time, glucose
+tolerance timing, pediatric volume percent, tube colours, donor criteria,
+turnaround endpoints, centrifuge spill wait, pneumatic eligibility, drug
+peak timing, critical escalation, rejection limits, infusion pause wait,
+pressure duration, isolation hand hygiene, legal kit preparation, and
+label-error handling are worded by facility, laboratory, manufacturer, or
+stated protocol, with the governing rule named in the stem where a number
+is tested. Blood pressure diagnosis, interpreters, exposure, and escalation
+are worded by policy or clinician.
+
 ## Attribution and disclaimer
 
 Real ECGs from PTB-XL 1.0.3 (Wagner et al. 2022, PhysioNet, DOI
@@ -133,13 +193,12 @@ used, and caveats. Study only, never a diagnosis.
 
 ## Answer-length audit (Dec 11, 2026, enforced by the tests)
 
-- 192 questions: correct answer longest in 51 (36 uniquely longest),
-  shortest in 55 (37 uniquely shortest), answer positions 48/48/48/48.
-  Chance for longest is 48, so 51 including ties (36 unique) is in line,
-  and the correct answer is shortest more often than longest. The 52
-  coverage questions alone: longest 12 (8 unique), shortest 9 (7 unique),
-  positions 13/13/13/13; both posterior correct answers are mid-length,
-  at positions 0 and 3, which evens the stored positions exactly.
+- 304 questions: correct answer longest in 78 (59 uniquely longest, 19
+  ties), shortest in 95 (73 uniquely shortest), answer positions
+  75/76/77/76. Chance for longest is 76, so 78 including ties (59 unique)
+  is in line, and the correct answer is shortest far more often than
+  longest. The 112 expansion questions alone: longest 27 (23 unique,
+  chance 28), shortest 40 (36 unique), positions 27/28/29/28.
 - 35 tracings: longest in 9 (0 uniquely longest, every one a tie),
   shortest in 11 (8 unique), positions 9/8/9/9.
 - Choices are also shuffled at play time, so stored position is not what
@@ -164,9 +223,9 @@ used, and caveats. Study only, never a diagnosis.
    and audit numbers in `test-engine.js` in the same change (they are
    exact on purpose, so a silent drop never passes) and run
    `node test-engine.js`.
-4. No service worker version bump is needed for data, tracings, or cards
-   (network-first; `nha-clinical-quiz-v3`). Bump it only if the precache
-   list changes. Never tell the learner to clear site data; the save
+4. Data, tracings, and cards are network-first (`nha-clinical-quiz-v6`,
+   bumped for the Dec 11 expansion); a bump is not strictly needed for
+   content alone, and is required if the precache list changes. Never tell the learner to clear site data; the save
    lives there.
 
 ## Economy
@@ -209,8 +268,8 @@ half of that choice is not linked there, right or wrong, so an unlinked
 correct choice never stands out against linked distractors, which matters
 most for tracing diagnoses. Ordinary terminology inside a longer question
 or choice stays tappable: checked against the real build files on
-Dec 11, 2026, 17 of 192 questions hold back an entry, 161 choice term
-buttons remain pre-answer (202 after), and tracing choices go from 18
+Dec 11, 2026, 18 of 304 questions hold back an entry, 302 choice term
+buttons remain pre-answer (344 after), and tracing choices go from 18
 pre-answer to 106 after, because most are bare diagnosis names.
 
 ## Tests

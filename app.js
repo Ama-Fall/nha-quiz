@@ -1756,6 +1756,7 @@
           '" data-action="start" data-mode="module" data-chapter="' + esc(c.id) + '"' + (qs.length ? '' : ' disabled') + '>' +
           '<span class="module-kicker">Module ' + esc(c.number == null ? i + 1 : c.number) + '</span>' +
           '<span class="module-title">' + esc(c.title) + '</span>' +
+          (c.id === 'cpt7' ? '<span class="mode-count">Original scenarios from the earlier phlebotomy modules, not National Healthcareer Association challenge content</span>' : '') +
           '<span class="mode-count">' + qs.length + ' questions' +
           (seen ? ' · ' + right + ' of ' + seen + ' seen answered right at least once' : '') + '</span>' +
           '<span class="bar small-bar"><span style="width:' + (qs.length ? Math.round(right / qs.length * 100) : 0) + '%"></span></span></button>';

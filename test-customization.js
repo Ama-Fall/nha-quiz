@@ -362,7 +362,7 @@ ok(css.includes('.swatch.selected') && css.includes('min-height:44px') &&
    css.includes('height:44px') && css.includes('.appearance-step{width:44px;height:44px') &&
    css.includes('grid-template-columns:44px minmax(0,1fr) 44px'),
    'swatch, 44px slider and step targets, phone grid, reduced motion');
-ok(fs.readFileSync(path.join(__dirname, 'sw.js'), 'utf8').includes('nha-clinical-quiz-v5'),
+ok(fs.readFileSync(path.join(__dirname, 'sw.js'), 'utf8').includes('nha-clinical-quiz-v6'),
    'service worker cache bumped');
 
 /* Bottom action bar, the Healthcare Core Facts pattern in this site's

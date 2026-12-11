@@ -856,5 +856,229 @@ window.FLASHCARDS = [
     "chapter": "ekg2",
     "front": "Where do V7, V8, and V9 go, and what must happen to moved V4 to V6 wires?",
     "back": "Posterior leads, all at the same horizontal level as V6: V7 left posterior axillary line, V8 tip and midscapular line of the left scapula, V9 left paraspinal region. Relabel the tracing when the V4 to V6 wires are moved. They are used when posterior myocardial infarction is suspected, such as ST depression in V1 to V3; 0.5 millimeters or more of ST elevation in V7 to V9 can indicate posterior injury."
+  },
+  {
+    "id": "fc-ekg-bp-categories",
+    "subject": "ekg",
+    "chapter": "ekg1",
+    "front": "Adult blood pressure categories: normal, elevated, stage 1, stage 2?",
+    "back": "Normal below 120 over 80. Elevated 120 to 129 and below 80. Stage 1 hypertension 130 to 139 or 80 to 89. Stage 2 at least 140 or at least 90. Use properly repeated readings; the clinician diagnoses."
+  },
+  {
+    "id": "fc-cpt-white-cell-lineup",
+    "subject": "phlebotomy",
+    "chapter": "cpt1",
+    "front": "Five white blood cells, one job each?",
+    "back": "Neutrophils eat bacteria early. Eosinophils fight parasites. Basophils release histamine. Monocytes become macrophages. Lymphocytes run specific immunity, and B cells make antibodies."
+  },
+  {
+    "id": "fc-cpt-blood-volume-layers",
+    "subject": "phlebotomy",
+    "chapter": "cpt1",
+    "front": "How much blood, and what layers after spinning?",
+    "back": "Roughly 5 liters in many adults, varying with body size and sex. Plasma is about half or a little more, a thin buffy coat of white cells and platelets sits in the middle, and red cells pack at the bottom as the hematocrit."
+  },
+  {
+    "id": "fc-cpt-calcium-clotting",
+    "subject": "phlebotomy",
+    "chapter": "cpt1",
+    "front": "Why do citrate and EDTA stop blood clotting in the tube?",
+    "back": "Both bind calcium, and the coagulation cascade needs calcium to build fibrin. That is also why EDTA carryover can falsely lower a calcium result."
+  },
+  {
+    "id": "fc-cpt-inflammation-sepsis",
+    "subject": "phlebotomy",
+    "chapter": "cpt1",
+    "front": "Local inflammation or possible sepsis: what separates them?",
+    "back": "Inflammation at a site is redness, heat, swelling, pain, and sometimes lost function. Sepsis is a body wide emergency response to infection: confusion, hard breathing, clammy skin, fast pulse, fever or shivering. Escalate at once."
+  },
+  {
+    "id": "fc-cpt-asepsis-cough",
+    "subject": "phlebotomy",
+    "chapter": "cpt1",
+    "front": "Medical asepsis, surgical asepsis, and cough etiquette?",
+    "back": "Medical asepsis reduces microbes, as in hand hygiene and skin antisepsis. Surgical asepsis keeps an area sterile. Cough etiquette: cover mouth and nose with a tissue or elbow, discard the tissue, then clean hands; offer a mask under policy."
+  },
+  {
+    "id": "fc-cpt-hepatitis-b-offer",
+    "subject": "phlebotomy",
+    "chapter": "cpt2",
+    "front": "When must hepatitis B vaccination be made available to an exposed phlebotomist?",
+    "back": "At no cost, after training and within 10 working days of initial assignment, unless an exception applies. Declining now does not bar accepting later."
+  },
+  {
+    "id": "fc-cpt-cdiff-hands",
+    "subject": "phlebotomy",
+    "chapter": "cpt2",
+    "front": "MRSA, VRE, and C. difficile: what is shared, and what changes?",
+    "back": "Contact precautions with gown and gloves are common. For C. difficile, wash with soap and water after care because alcohol does not reliably remove spores."
+  },
+  {
+    "id": "fc-cpt-qa-vs-qc",
+    "subject": "phlebotomy",
+    "chapter": "cpt2",
+    "front": "Glucometer controls today versus monthly error review: which is which?",
+    "back": "Known controls are quality control. Reviewing patterns and improving the whole process is quality assurance. Waived tests still follow manufacturer instructions."
+  },
+  {
+    "id": "fc-cpt-basal-state",
+    "subject": "phlebotomy",
+    "chapter": "cpt3",
+    "front": "What is basal state for a morning draw?",
+    "back": "Rested and fasting, usually early morning. Exact fast length, water, and medicine rules follow the test and laboratory instructions."
+  },
+  {
+    "id": "fc-cpt-24hour-urine",
+    "subject": "phlebotomy",
+    "chapter": "cpt3",
+    "front": "24-hour urine: which voids are discarded and saved?",
+    "back": "Discard the void at the start time, save every void after it, and include the final void exactly 24 hours later."
+  },
+  {
+    "id": "fc-cpt-ankle-draw",
+    "subject": "phlebotomy",
+    "chapter": "cpt3",
+    "front": "Why are ankle and foot veins last resorts?",
+    "back": "Higher complication risk, especially with diabetes or poor circulation. Warm, position, use approved visualization if trained, and get authorization under policy."
+  },
+  {
+    "id": "fc-cpt-complete-requisition",
+    "subject": "phlebotomy",
+    "chapter": "cpt3",
+    "front": "What makes a requisition complete enough to draw?",
+    "back": "Two patient identifiers, ordering clinician, specific tests, priority or timing, and special collection instructions. Resolve gaps before collection."
+  },
+  {
+    "id": "fc-cpt-eye-splash",
+    "subject": "phlebotomy",
+    "chapter": "cpt2",
+    "front": "Blood splashes into your eyes. What comes first?",
+    "back": "Irrigate at once with clean water, saline, or sterile irrigant, then report and seek prompt postexposure evaluation. Wash punctures and cuts with soap and water."
+  },
+  {
+    "id": "fc-cpt-specialty-tubes",
+    "subject": "phlebotomy",
+    "chapter": "cpt4",
+    "front": "Royal blue, pink, yellow ACD, orange: what is each for?",
+    "back": "Royal blue trace elements, pink EDTA blood bank, yellow acid citrate dextrose for cell typing, orange thrombin rapid serum. Read the label; colors vary by manufacturer."
+  },
+  {
+    "id": "fc-cpt-system-choice",
+    "subject": "phlebotomy",
+    "chapter": "cpt4",
+    "front": "Evacuated tube, syringe, or winged set for a collapsing hand vein?",
+    "back": "A winged set with a syringe pulled gently, then a safety transfer device. Full tube vacuum collapses fragile veins."
+  },
+  {
+    "id": "fc-cpt-transfixion",
+    "subject": "phlebotomy",
+    "chapter": "cpt4",
+    "front": "Flash, then flow stops and swelling rises after advancing. What happened?",
+    "back": "Transfixion: the bevel passed through the back wall. Anchor, bevel up at 15 to 30 degrees, lower the angle, advance only slightly."
+  },
+  {
+    "id": "fc-cpt-syncope-response",
+    "subject": "phlebotomy",
+    "chapter": "cpt4",
+    "front": "Pale, sweaty, room spinning mid-draw. First moves?",
+    "back": "Stop, release the tourniquet, remove the needle, apply pressure, recline the patient safely, call for help, and stay with them."
+  },
+  {
+    "id": "fc-cpt-culture-volume",
+    "subject": "phlebotomy",
+    "chapter": "cpt5",
+    "front": "Adult blood culture volume for one episode?",
+    "back": "Two or more sets from separate sites, about 10 mL per aerobic and anaerobic bottle, 40 to 60 mL in all, before antibiotics when possible."
+  },
+  {
+    "id": "fc-cpt-volume-math",
+    "subject": "phlebotomy",
+    "chapter": "cpt5",
+    "front": "How do you check a child's 24 hour blood limit?",
+    "back": "Weight times about 80 mL/kg gives total blood volume; apply your policy percent, often 1 to 5% in 24 hours, then subtract what was already drawn."
+  },
+  {
+    "id": "fc-cpt-nonblood",
+    "subject": "phlebotomy",
+    "chapter": "cpt5",
+    "front": "Sputum, buccal, throat, stool, semen: the trap in each?",
+    "back": "Sputum is a deep cough, not saliva. Buccal is inner cheek, throat is tonsils and posterior pharynx, stool stays clear of urine and toilet water, semen arrives warm within about an hour."
+  },
+  {
+    "id": "fc-cpt-turnaround-time",
+    "subject": "phlebotomy",
+    "chapter": "cpt6",
+    "front": "What must you know before calculating turnaround time?",
+    "back": "Your lab's start and end points. One lab may use receipt to verified result, another may start at order or collection."
+  },
+  {
+    "id": "fc-cpt-dilution-factor",
+    "subject": "phlebotomy",
+    "chapter": "cpt6",
+    "front": "0.25 mL specimen plus 0.75 mL diluent: what dilution?",
+    "back": "1:4, because the total is 1.00 mL. Use only a validated dilution procedure and apply its correction factor."
+  },
+  {
+    "id": "fc-cpt-culture-storage",
+    "subject": "phlebotomy",
+    "chapter": "cpt6",
+    "front": "Delayed urine culture versus blood culture bottles: which gets cold?",
+    "back": "Refrigerate unpreserved urine or use preservative. Keep blood culture bottles at room temperature and deliver them promptly."
+  },
+  {
+    "id": "fc-cpt-timed-levels",
+    "subject": "phlebotomy",
+    "chapter": "cpt6",
+    "front": "Postprandial, peak, and trough: where do the clocks start?",
+    "back": "Postprandial from the start of the meal, peak at the ordered time after a dose, and trough just before the next dose."
+  },
+  {
+    "id": "fc-cpt-rejection-no-fix",
+    "subject": "phlebotomy",
+    "chapter": "cpt6",
+    "front": "Clotted, hemolyzed, QNS, or wrong tube: can the bench fix it?",
+    "back": "Not by removing clots, pouring between tubes, combining leftovers, or unapproved dilution. Document and recollect under policy."
+  },
+  {
+    "id": "fc-cpt-protected-arms-conflict",
+    "subject": "phlebotomy",
+    "chapter": "cpt7",
+    "front": "Fistula in one arm, mastectomy with lymph node removal on the other side. Who decides?",
+    "back": "Not the collector alone. Escalate to the provider and dialysis team for an approved plan under facility policy."
+  },
+  {
+    "id": "fc-cpt-iv-arm-last-resort",
+    "subject": "phlebotomy",
+    "chapter": "cpt7",
+    "front": "The infusion arm is the only option. What makes the draw defensible?",
+    "back": "Nursing pauses the infusion per policy, collection is generally below the site after the required wait, and the fluid and site are documented."
+  },
+  {
+    "id": "fc-cpt-fasting-versus-trough",
+    "subject": "phlebotomy",
+    "chapter": "cpt7",
+    "front": "The patient ate, but a trough is due now. What do you save and what do you clarify?",
+    "back": "Save the timed trough. Clarify the fasting tests with the laboratory or provider and document the meal; never mark a fed specimen fasting."
+  },
+  {
+    "id": "fc-cpt-swapped-labels",
+    "subject": "phlebotomy",
+    "chapter": "cpt7",
+    "front": "Two sets may have swapped labels after transport, and you think you remember. What now?",
+    "back": "Identity is uncertain, so memory cannot fix it. Notify the laboratory, quarantine and recollect per policy, and report the incident."
+  },
+  {
+    "id": "fc-cpt-trough-after-dose",
+    "subject": "phlebotomy",
+    "chapter": "cpt7",
+    "front": "The dose started before you arrived for the trough. What is that specimen?",
+    "back": "Not a trough. Pause, notify the laboratory or provider, and document the dose and actual times before any differently timed level."
+  },
+  {
+    "id": "fc-cpt-fragile-allergy-setup",
+    "subject": "phlebotomy",
+    "chapter": "cpt7",
+    "front": "Fragile rolling veins plus latex and adhesive allergies: what setup?",
+    "back": "Latex free supplies, gentle anchor, winged set with modest vacuum, and gauze pressure without adhesive."
   }
 ];

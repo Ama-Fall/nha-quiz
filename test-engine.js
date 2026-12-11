@@ -59,10 +59,10 @@ eval(fs.readFileSync(path.join(__dirname, 'flashcards.js'), 'utf8'));
 eval(fs.readFileSync(path.join(__dirname, 'visuals.js'), 'utf8'));
 const data = C.normalizeData(global.window.QUIZ_DATA);
 const realTracings = C.normalizeTracings(global.window.TRACINGS);
-ok(data.chapters.length === 10 && data.questions.length === 192 && !data.placeholder &&
-   !global.window.QUIZ_DATA.placeholder, 'real data loads: 10 modules, 192 questions, no placeholder flag');
-ok(C.poolForMode(data, [], 'ekg').length === 91 && C.poolForMode(data, [], 'phlebotomy').length === 101, 'subject pools 91 + 101');
-ok(C.poolForMode(data, [], 'module', 'cpt7').length === 8, 'module pool');
+ok(data.chapters.length === 10 && data.questions.length === 304 && !data.placeholder &&
+   !global.window.QUIZ_DATA.placeholder, 'real data loads: 10 modules, 304 questions, no placeholder flag');
+ok(C.poolForMode(data, [], 'ekg').length === 94 && C.poolForMode(data, [], 'phlebotomy').length === 210, 'subject pools 94 + 210');
+ok(C.poolForMode(data, [], 'module', 'cpt7').length === 30, 'module pool');
 ok(C.normalizeTracings(undefined).length === 0, 'absent tracings tolerated');
 s = C.defaultSave(); C.applyAnswer(s, false, data.questions[0].id, '2026-12-11');
 ok(C.poolForMode(data, [], 'missed', null, s.missed).length === 1, 'retry missed pool');
@@ -74,30 +74,30 @@ ok(C.linkTerms('An electrocardiogram test', idx, C.termMatcher(idx)).includes('d
 /* ---------- real-content integration (Dec 11, 2026) ----------
    Exact counts on purpose: when questions are added later, update these
    numbers in the same change (see README) so a silent drop never passes. */
-const EXPECTED_MODULES = { ekg1: 27, ekg2: 33, ekg3: 31, cpt1: 13, cpt2: 14,
-  cpt3: 13, cpt4: 20, cpt5: 16, cpt6: 17, cpt7: 8 };
+const EXPECTED_MODULES = { ekg1: 30, ekg2: 33, ekg3: 31, cpt1: 30, cpt2: 30,
+  cpt3: 30, cpt4: 30, cpt5: 30, cpt6: 30, cpt7: 30 };
 ok(data.chapters.every(c => data.questions.filter(q => q.chapter === c.id).length === EXPECTED_MODULES[c.id]) &&
    data.questions.every(q => EXPECTED_MODULES[q.chapter] &&
      q.subject === data.chapters.find(c => c.id === q.chapter).subject),
-  'module counts ekg 27/33/31, phlebotomy 13/14/13/20/16/17/8, subjects match modules');
+  'module counts ekg 30/33/31, phlebotomy 30 each, subjects match modules');
 ok(data.chapters.map(c => c.id + ':' + c.number + ':' + c.title).join('|') ===
   'ekg1:1:Safety, Compliance and Coordinated Patient Care|ekg2:2:EKG Acquisition|' +
   'ekg3:3:EKG Analysis and Interpretation|cpt1:1:Fundamentals of Phlebotomy|' +
   'cpt2:2:Safety and Compliance|cpt3:3:Patient Preparation|cpt4:4:Routine Blood Collections|' +
-  'cpt5:5:Special Collections|cpt6:6:Processing|cpt7:7:Skills Challenges',
+  'cpt5:5:Special Collections|cpt6:6:Processing|cpt7:7:Original Skills Scenarios',
   'module ids, numbers and titles exact');
 ok(realTracings.length === 35 && C.poolForMode(data, realTracings, 'tracings').length === 35,
   '35 real ECG tracings in the tracing pool');
-ok(new Set(data.questions.concat(realTracings).map(q => q.id)).size === 227,
-  'no id collisions across 192 questions + 35 tracings');
+ok(new Set(data.questions.concat(realTracings).map(q => q.id)).size === 339,
+  'no id collisions across 304 questions + 35 tracings');
 ok(data.questions.concat(realTracings).every(q => q.choices.length === 4 &&
      new Set(q.choices).size === 4 && q.why && Array.isArray(q.wrong) && q.wrong.length === 4 &&
      q.wrong[q.answer] === null &&
      q.wrong.every((w, i) => i === q.answer || (typeof w === 'string' && w.trim()))),
   'every item: 4 distinct choices, why, and a why-wrong for all 3 distractors');
-ok(global.window.QUIZ_DATA.glossary.length === 109 && data.glossary.length === 108 &&
+ok(global.window.QUIZ_DATA.glossary.length === 160 && data.glossary.length === 159 &&
    data.glossary.filter(g => g.term.toLowerCase() === 'hipaa').length === 1,
-  'glossary 109 merged entries de-duplicate to 108 (HIPAA once)');
+  'glossary 160 merged entries de-duplicate to 159 (HIPAA once)');
 ok(realTracings.every(t => {
     const f = path.join(__dirname, t.image);
     return /^tracings\/ecg-\d+\.png$/.test(t.image) && fs.existsSync(f) &&
@@ -117,11 +117,11 @@ function lengthAudit(items) {
   return a;
 }
 const auditQ = lengthAudit(data.questions), auditT = lengthAudit(realTracings);
-console.log('   answer-length audit, 192 questions:', JSON.stringify(auditQ));
+console.log('   answer-length audit, 304 questions:', JSON.stringify(auditQ));
 console.log('   answer-length audit, 35 tracings: ', JSON.stringify(auditT));
-ok(JSON.stringify(auditQ) === JSON.stringify({ n: 192, longest: 51, uniqueLongest: 36,
-     shortest: 55, uniqueShortest: 37, positions: [48, 48, 48, 48] }),
-  '192 audit: correct longest 51 (36 unique), shortest 55 (37 unique), positions 48/48/48/48');
+ok(JSON.stringify(auditQ) === JSON.stringify({ n: 304, longest: 78, uniqueLongest: 59,
+     shortest: 95, uniqueShortest: 73, positions: [75, 76, 77, 76] }),
+  '304 audit: correct longest 78 (59 unique), shortest 95 (73 unique), positions 75/76/77/76');
 ok(JSON.stringify(auditT) === JSON.stringify({ n: 35, longest: 9, uniqueLongest: 0,
      shortest: 11, uniqueShortest: 8, positions: [9, 8, 9, 9] }),
   'tracing audit: correct longest 9 (0 unique, all ties), shortest 11 (8 unique), positions 9/8/9/9');
@@ -158,11 +158,11 @@ function termStats(items, hasQuestion) {
   return st;
 }
 const tsQ = termStats(data.questions, true), tsT = termStats(realTracings, false);
-console.log('   tappable terms, 192 questions:', JSON.stringify(tsQ));
+console.log('   tappable terms, 304 questions:', JSON.stringify(tsQ));
 console.log('   tappable terms, 35 tracings: ', JSON.stringify(tsT));
-ok(tsQ.heldBackItems === 17 && tsQ.questionPre === 106 && tsQ.questionPost === 111 &&
-   tsQ.choicePre === 161 && tsQ.choicePost === 202 && tsQ.explanations === 241 && tsQ.leaks === 0,
-  'real questions: terms tappable in questions/choices/explanations, 17 held back, zero answer leaks');
+ok(tsQ.heldBackItems === 18 && tsQ.questionPre === 183 && tsQ.questionPost === 189 &&
+   tsQ.choicePre === 302 && tsQ.choicePost === 344 && tsQ.explanations === 454 && tsQ.leaks === 0,
+  'real questions: terms tappable in questions/choices/explanations, 18 held back, zero answer leaks');
 ok(tsT.choicePre === 18 && tsT.choicePost === 106 && tsT.explanations === 187 && tsT.leaks === 0,
   'real tracings: bare diagnoses held back pre-answer (18), all link after (106), zero leaks');
 const indexHtml = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
@@ -175,37 +175,37 @@ ok(['Wagner et al. 2022', 'PTB-XL 1.0.3', '10.13026/kfzx-aw45', 'CC BY 4.0',
 
 /* ---------- flashcards (added Dec 11, 2026) ---------- */
 const cards = C.normalizeFlashcards(global.window.FLASHCARDS, data.chapters);
-const EXPECTED_CARDS = { ekg1: 17, ekg2: 22, ekg3: 21, cpt1: 9, cpt2: 9, cpt3: 8,
-  cpt4: 11, cpt5: 10, cpt6: 8, cpt7: 7 };
-ok(cards.length === 122 &&
-   cards.filter(c => c.subject === 'ekg').length === 60 &&
-   cards.filter(c => c.subject === 'phlebotomy').length === 62,
-  '122 flashcards, 60 electrocardiogram + 62 phlebotomy');
+const EXPECTED_CARDS = { ekg1: 18, ekg2: 22, ekg3: 21, cpt1: 14, cpt2: 13, cpt3: 12,
+  cpt4: 15, cpt5: 13, cpt6: 13, cpt7: 13 };
+ok(cards.length === 154 &&
+   cards.filter(c => c.subject === 'ekg').length === 61 &&
+   cards.filter(c => c.subject === 'phlebotomy').length === 93,
+  '154 flashcards, 61 electrocardiogram + 93 phlebotomy');
 ok(Object.keys(EXPECTED_CARDS).every(id =>
      C.flashcardDeck(cards, id, {}).length === EXPECTED_CARDS[id]) &&
    cards.every(c => EXPECTED_CARDS[c.chapter] && c.front && c.back &&
      c.subject === data.chapters.find(x => x.id === c.chapter).subject),
-  'card modules 17/22/21 and 9/9/8/11/10/8/7, subjects match modules');
-ok(new Set(cards.map(c => c.id)).size === 122 &&
+  'card modules 18/22/21 and 14/13/12/15/13/13/13, subjects match modules');
+ok(new Set(cards.map(c => c.id)).size === 154 &&
    cards.every(c => /^fc-(ekg|cpt)-[a-z0-9-]+$/.test(c.id)) &&
    !cards.some(c => data.questions.concat(realTracings).some(q => q.id === c.id)),
   'flashcard ids stable, unique, and clear of question and tracing ids');
-ok(C.flashcardDeck(cards, 'all', {}).length === 122 &&
-   C.flashcardDeck(cards, 'ekg', {}).length === 60 &&
-   C.flashcardDeck(cards, 'phlebotomy', {}).length === 62 &&
+ok(C.flashcardDeck(cards, 'all', {}).length === 154 &&
+   C.flashcardDeck(cards, 'ekg', {}).length === 61 &&
+   C.flashcardDeck(cards, 'phlebotomy', {}).length === 93 &&
    C.flashcardDeck(cards, 'learning', {}).length === 0 &&
    C.flashcardDeck(cards, 'learning',
      { 'fc-ekg-v1': 'learning', 'fc-cpt-gray': 'learning', 'fc-ekg-v2': 'know' })
      .map(c => c.id).join(',') === 'fc-ekg-v1,fc-cpt-gray',
   'filters: all, both subjects, module, and the still-learning review deck');
 const shuffled = C.shuffle(C.flashcardDeck(cards, 'ekg', {}), () => 0);
-ok(shuffled.length === 60 && new Set(shuffled.map(c => c.id)).size === 60 &&
+ok(shuffled.length === 61 && new Set(shuffled.map(c => c.id)).size === 61 &&
    shuffled.map(c => c.id).join() !== C.flashcardDeck(cards, 'ekg', {}).map(c => c.id).join(),
-  'shuffle is a real permutation: same 60 cards, different order');
+  'shuffle is a real permutation: same 61 cards, different order');
 let fs1 = C.defaultSave();
 C.markFlashcard(fs1, 'fc-ekg-v1', 'learning'); C.markFlashcard(fs1, 'fc-cpt-gray', 'know');
 ok(JSON.stringify(C.flashcardCounts(cards, fs1.flashcards)) ===
-     JSON.stringify({ total: 122, know: 1, learning: 1, unmarked: 120 }) &&
+     JSON.stringify({ total: 154, know: 1, learning: 1, unmarked: 152 }) &&
    C.decodeBackup(C.encodeBackup(fs1)).flashcards['fc-ekg-v1'] === 'learning',
   'know it / still learning counts, and marks ride in the backup code');
 /* A save and a backup code written before flashcards existed. */
@@ -231,15 +231,15 @@ cards.forEach(c => {
     if (g && sup[g.id]) cardLeaks++;
   });
 });
-console.log('   tappable terms, 122 flashcards: front ' + frontTerms + ', back ' + backTerms);
-ok(frontTerms === 9 && backTerms === 101 && cardLeaks === 0 &&
+console.log('   tappable terms, 154 flashcards: front ' + frontTerms + ', back ' + backTerms);
+ok(frontTerms === 12 && backTerms === 135 && cardLeaks === 0 &&
    !C.linkTerms(cards.find(c => c.id === 'fc-ekg-pr-interval').front, realIdx, realMatch,
       C.suppressedTermsForCard(cards.find(c => c.id === 'fc-ekg-pr-interval'), realIdx))
       .includes('data-action="term"') &&
    !C.linkTerms(cards.find(c => c.id === 'fc-cpt-order-of-draw').front, realIdx, realMatch,
       C.suppressedTermsForCard(cards.find(c => c.id === 'fc-cpt-order-of-draw'), realIdx))
       .includes('data-action="term"'),
-  'card fronts link only safe incidental terms (9), backs link in full (101), zero leaks');
+  'card fronts link only safe incidental terms (12), backs link in full (135), zero leaks');
 const stylesCss = fs.readFileSync(path.join(__dirname, 'styles.css'), 'utf8');
 ok(indexHtml.includes('id="tab-flashcards"') && indexHtml.includes('flashcards.js') &&
    stylesCss.includes('body.reduced-motion .flashcard{animation:none}') &&
@@ -250,9 +250,9 @@ ok(indexHtml.includes('id="tab-flashcards"') && indexHtml.includes('flashcards.j
 /* schematic diagrams and the visual leak rule */
 const VIS = global.window.QUIZ_VISUALS;
 const diagramIds = Object.keys(VIS.diagrams);
-ok(diagramIds.length === 36 && Object.keys(VIS.questions).length === 138 &&
-   Object.keys(VIS.flashcards).length === 89,
-  '36 original diagrams on 138 questions and 89 flashcards');
+ok(diagramIds.length === 36 && Object.keys(VIS.questions).length === 240 &&
+   Object.keys(VIS.flashcards).length === 119,
+  '36 original diagrams on 240 questions and 119 flashcards');
 ok(diagramIds.every(id => { const d = VIS.diagrams[id], L = d.svg(true), B = d.svg(false);
      return d.title && d.alt && d.blankAlt && d.caption &&
        L.startsWith('<svg viewBox="0 0 520 360"') && B.startsWith('<svg viewBox="0 0 520 360"') &&
@@ -388,7 +388,8 @@ function realCorrectIndex(html) {
 let storage = {};
 let site = makeSite(storage);
 ok(site.html().includes('Quick 10') && site.html().includes('Retry Missed') &&
-   site.html().includes('Skills Challenges') && site.html().includes('Real ECG Tracings') &&
+   site.html().includes('Original Skills Scenarios') &&
+   site.html().includes('not National Healthcareer Association challenge content') && site.html().includes('Real ECG Tracings') &&
    !site.html().includes('Placeholder questions'),
    'home modes with real data, tracing mode present, no placeholder notice');
 site.click({ action: 'start', mode: 'quick' });
@@ -433,10 +434,10 @@ ok(storage[C.SAVE_KEY] === before && site.els.stats.innerHTML.includes(String(JS
 
 /* real Study tab and a real tracing round, zoom included */
 site.click({ action: 'nav', screen: 'study' });
-ok(site.html().includes('108 clinical terms') &&
-   (site.html().match(/class="glossary-card"/g) || []).length === 108 &&
+ok(site.html().includes('159 clinical terms') &&
+   (site.html().match(/class="glossary-card"/g) || []).length === 159 &&
    site.html().includes('data-action="term"'),
-  'Study tab lists all 108 definitions with tappable terminology inside them');
+  'Study tab lists all 159 definitions with tappable terminology inside them');
 site.click({ action: 'nav', screen: 'home' });
 site.click({ action: 'start', mode: 'tracings' });
 ok(/tracings\/ecg-\d+\.png/.test(site.html()) && site.html().includes('Wagner et al. 2022') &&
@@ -562,8 +563,8 @@ ok(site.els['glossary-list'].innerHTML.includes('venous return') &&
 storage = {};
 site = makeSite(storage);
 site.click({ action: 'nav', screen: 'flashcards' });
-ok(site.html().includes('122 cards: 0 known, 0 still learning, 122 not marked yet') &&
-   site.html().includes('Card 1 of 122') && site.html().includes('two patient identifiers') &&
+ok(site.html().includes('154 cards: 0 known, 0 still learning, 154 not marked yet') &&
+   site.html().includes('Card 1 of 154') && site.html().includes('two patient identifiers') &&
    !site.html().includes('Full name and date of birth'),
   'flashcards open on a front only, the back is not in the page at all');
 site.click({ action: 'flash-filter', filter: 'learning' });
@@ -604,13 +605,13 @@ const flashBefore = storage[C.SAVE_KEY];
 site = makeSite(storage);
 site.click({ action: 'nav', screen: 'flashcards' });
 ok(storage[C.SAVE_KEY] === flashBefore &&
-   site.html().includes('122 cards: 1 known, 1 still learning, 120 not marked yet'),
+   site.html().includes('154 cards: 1 known, 1 still learning, 152 not marked yet'),
   'flashcard marks survive a reload');
 site.click({ action: 'flash-shuffle' });
-ok(site.html().includes('Card 1 of 122') && site.html().includes('>Front<'),
+ok(site.html().includes('Card 1 of 154') && site.html().includes('>Front<'),
   'shuffle keeps the whole deck, front up');
 site.click({ action: 'flash-filter', filter: 'phlebotomy' });
-ok(site.html().includes('Card 1 of 62') && site.html().includes('Serum or plasma'),
+ok(site.html().includes('Card 1 of 93') && site.html().includes('Serum or plasma'),
   'phlebotomy deck filter');
 
 

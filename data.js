@@ -1,7 +1,10 @@
 /* Original practice questions. Stable ids: never renumber or reuse an id;
    append new questions with new ids so saved progress keeps working.
    Glossary merges both subjects; the engine de-duplicates repeated terms
-   (HIPAA appears in both source lists, 109 entries become 108). */
+   (HIPAA appears in both source lists, 160 entries become 159).
+   cpt7 is original skills-style scenarios drawn from the earlier
+   phlebotomy modules, not claimed National Healthcareer Association
+   challenge content. */
 window.QUIZ_DATA = {
   "version": 1,
   "chapters": [
@@ -62,7 +65,7 @@ window.QUIZ_DATA = {
     {
       "id": "cpt7",
       "number": 7,
-      "title": "Skills Challenges",
+      "title": "Original Skills Scenarios",
       "subject": "phlebotomy"
     }
   ],
@@ -3906,6 +3909,2246 @@ window.QUIZ_DATA = {
         "Added back leads supplement the standard tracing; noise is fixed by skin preparation and a repeat, not new views.",
         null
       ]
+    },
+    {
+      "id": "ekg1-q28",
+      "chapter": "ekg1",
+      "subject": "ekg",
+      "q": "Properly repeated adult readings average 134 over 84 millimeters of mercury. Under American Heart Association categories, how is that average classified?",
+      "choices": [
+        "Elevated, since both numbers stay under 140/90",
+        "Normal, since the systolic is only mildly raised",
+        "Stage 1 hypertension, by both of the numbers",
+        "Stage 2, since diastolic pressure is over 80"
+      ],
+      "answer": 2,
+      "why": "Stage 1 is systolic 130 to 139 or diastolic 80 to 89. Diagnosis still belongs to the clinician using properly repeated readings.",
+      "wrong": [
+        "Elevated means systolic 120 to 129 with diastolic below 80.",
+        "Normal is below 120 systolic and below 80 diastolic.",
+        null,
+        "Stage 2 begins at 140 systolic or 90 diastolic."
+      ]
+    },
+    {
+      "id": "ekg1-q29",
+      "chapter": "ekg1",
+      "subject": "ekg",
+      "q": "Two clinicians count at the same time for one minute: apical rate 92, radial rate 78. What is the pulse deficit, and what should happen to it?",
+      "choices": [
+        "14 beats a minute; document and report it",
+        "14 beats a minute; average the two rates instead",
+        "170 beats a minute; document both counts together",
+        "7 beats a minute; repeat only the radial count"
+      ],
+      "answer": 0,
+      "why": "Pulse deficit is apical minus radial: 92 minus 78 equals 14. Some beats may be too weak to feel at the wrist, so both counts and the deficit are reported.",
+      "wrong": [
+        null,
+        "Averaging hides beats that did not produce a palpable radial pulse.",
+        "The counts are subtracted, not added together.",
+        "Half the difference is not the pulse deficit, and the finding should not be dropped."
+      ]
+    },
+    {
+      "id": "ekg1-q30",
+      "chapter": "ekg1",
+      "subject": "ekg",
+      "q": "A thermometer set to Celsius reads 38.5 degrees for an adult awaiting an EKG. What is that in Fahrenheit, and how should you treat it?",
+      "choices": [
+        "100.4 degrees; record it as a normal temperature",
+        "101.3 degrees; record and report the fever",
+        "102.2 degrees; repeat it only after the tracing",
+        "103.1 degrees; convert it again before recording"
+      ],
+      "answer": 1,
+      "why": "38.5 times 9/5 plus 32 equals 101.3 degrees Fahrenheit, a fever to document and report under policy.",
+      "wrong": [
+        "100.4 Fahrenheit is 38.0 Celsius, and that is already a fever threshold in many policies.",
+        null,
+        "102.2 Fahrenheit is 39.0 Celsius, and a fever is not parked until after the test.",
+        "103.1 Fahrenheit is 39.5 Celsius, so the conversion is off."
+      ]
+    },
+    {
+      "id": "cpt1-q14",
+      "chapter": "cpt1",
+      "subject": "phlebotomy",
+      "q": "After sending tubes, you realize you may have labeled one patient's specimen with another patient's label. What does ethical practice require?",
+      "choices": [
+        "Quietly relabel it from memory before any testing starts",
+        "Wait to see whether the results look abnormal first",
+        "Ask the other collector to decide whose blood it is",
+        "Report it at once so the specimen is handled by policy"
+      ],
+      "answer": 3,
+      "why": "Identity errors are disclosed immediately. The laboratory can quarantine or reject the specimen and arrange a recollect instead of reporting results on the wrong person.",
+      "wrong": [
+        "Memory is not identification, and quiet relabeling can put results on the wrong chart.",
+        "Plausible looking results can still belong to the wrong patient.",
+        "A coworker's guess cannot restore a broken identification chain.",
+        null
+      ]
+    },
+    {
+      "id": "cpt1-q15",
+      "chapter": "cpt1",
+      "subject": "phlebotomy",
+      "q": "Blood leaving the right ventricle is low in oxygen. Which route does it take next?",
+      "choices": [
+        "Aorta to the body, then back through the vena cava",
+        "Pulmonary artery, on to the lungs for oxygen",
+        "Pulmonary veins to the left atrium and ventricle",
+        "Coronary arteries into the heart muscle itself"
+      ],
+      "answer": 1,
+      "why": "The right ventricle pumps oxygen-poor blood through the pulmonary artery to the lungs. It is the exception to arteries carrying oxygen-rich blood.",
+      "wrong": [
+        "The aorta leaves the left ventricle with oxygen-rich blood.",
+        null,
+        "Pulmonary veins return oxygen-rich blood from the lungs to the left atrium.",
+        "Coronary arteries branch from the aorta to feed the heart muscle."
+      ]
+    },
+    {
+      "id": "cpt1-q16",
+      "chapter": "cpt1",
+      "subject": "phlebotomy",
+      "q": "A red blood cell has just delivered oxygen in a hand capillary. Which path returns it to the heart?",
+      "choices": [
+        "Arteriole, artery, aorta, then the left ventricle",
+        "Venule, pulmonary vein, then the left atrium",
+        "Capillary, coronary vein, then the right ventricle",
+        "Venule, vein, vena cava, then the right atrium"
+      ],
+      "answer": 3,
+      "why": "Systemic capillaries drain into venules and veins, then the vena cava delivers oxygen-poor blood to the right atrium.",
+      "wrong": [
+        "Arterioles and arteries carry blood toward tissues, not back from them.",
+        "Pulmonary veins drain the lungs, not the hand.",
+        "Coronary veins drain heart muscle, and blood enters the right atrium first.",
+        null
+      ]
+    },
+    {
+      "id": "cpt1-q17",
+      "chapter": "cpt1",
+      "subject": "phlebotomy",
+      "q": "Once an impulse reaches the ventricles, which fibers spread it rapidly so the muscle contracts in a coordinated way?",
+      "choices": [
+        "Purkinje fibers in the ventricular walls",
+        "Bachmann bundle across the two atria",
+        "Sinoatrial fibers in the right atrium",
+        "Atrioventricular nodal fibers just above them"
+      ],
+      "answer": 0,
+      "why": "Purkinje fibers are the fast final network through the ventricles, after the bundle of His and bundle branches.",
+      "wrong": [
+        null,
+        "The Bachmann bundle helps activate the left atrium.",
+        "The sinoatrial node starts the impulse; it does not distribute it in the ventricles.",
+        "The atrioventricular node deliberately slows conduction before the ventricles."
+      ]
+    },
+    {
+      "id": "cpt1-q18",
+      "chapter": "cpt1",
+      "subject": "phlebotomy",
+      "q": "Why does a vein collapse under tube vacuum more easily than an artery, and where does oxygen actually pass to tissues?",
+      "choices": [
+        "Veins have thicker walls; exchange happens in arterioles",
+        "Veins carry higher pressure; exchange happens in venules",
+        "Veins are low pressure and thin walled; exchange is in capillaries",
+        "Veins have no valves at all; exchange happens in large veins"
+      ],
+      "answer": 2,
+      "why": "Veins are low-pressure, thinner-walled vessels with valves that limit backflow. Capillaries, with walls one cell thick, are where gases and nutrients exchange.",
+      "wrong": [
+        "Arteries have the thicker, more elastic walls, and arterioles mainly regulate flow.",
+        "Venous pressure is much lower than arterial pressure.",
+        null,
+        "Many limb veins do have valves, and large veins are conduits, not exchange sites."
+      ]
+    },
+    {
+      "id": "cpt1-q19",
+      "chapter": "cpt1",
+      "subject": "phlebotomy",
+      "q": "Using a rough adult estimate of 70 milliliters of blood per kilogram, about how much blood does an 80 kilogram adult have?",
+      "choices": [
+        "About 3.6 liters in total",
+        "About 4.4 liters in total",
+        "About 7.0 liters in total",
+        "About 5.6 liters in total"
+      ],
+      "answer": 3,
+      "why": "80 kilograms times 70 milliliters equals 5,600 milliliters, or 5.6 liters. Real volume varies with sex, height, and body composition.",
+      "wrong": [
+        "3.6 liters would be only 45 milliliters per kilogram.",
+        "4.4 liters would be 55 milliliters per kilogram.",
+        "7.0 liters would require about 88 milliliters per kilogram.",
+        null
+      ]
+    },
+    {
+      "id": "cpt1-q20",
+      "chapter": "cpt1",
+      "subject": "phlebotomy",
+      "q": "A spun 10 milliliter blood sample has 4.2 milliliters of packed red cells under a thin buffy coat and plasma. What is the hematocrit?",
+      "choices": [
+        "58 percent, the plasma share of the sample",
+        "42 percent, the red cell share of the blood",
+        "4.2 percent, read straight off the tube",
+        "84 percent, red cells counted twice over"
+      ],
+      "answer": 1,
+      "why": "Hematocrit is packed red cell volume divided by total blood volume: 4.2 of 10 milliliters is 42 percent. The buffy coat holds white cells and platelets.",
+      "wrong": [
+        "That counts mostly the plasma above the cells, not the red cells.",
+        null,
+        "Milliliters must be divided by the total volume before becoming a percent.",
+        "Nothing in the calculation doubles the red cell volume."
+      ]
+    },
+    {
+      "id": "cpt1-q21",
+      "chapter": "cpt1",
+      "subject": "phlebotomy",
+      "q": "A differential in an acute bacterial infection shows a big rise in the most numerous circulating white blood cell, an early bacteria eater. Which cell is it?",
+      "choices": [
+        "Neutrophil, a multilobed granulocyte",
+        "Basophil, the rarest granulocyte seen",
+        "Eosinophil, with red staining granules",
+        "Lymphocyte, maker of specific immunity"
+      ],
+      "answer": 0,
+      "why": "Neutrophils are usually the most numerous white blood cells and arrive early to engulf bacteria.",
+      "wrong": [
+        null,
+        "Basophils are rare and release histamine in allergic responses.",
+        "Eosinophils rise more with parasites and some allergic conditions.",
+        "Lymphocytes drive specific immunity, including antibody production by B cells."
+      ]
+    },
+    {
+      "id": "cpt1-q22",
+      "chapter": "cpt1",
+      "subject": "phlebotomy",
+      "q": "A patient with a parasitic worm infection has a markedly raised white blood cell type whose granules stain red pink. Which type fits?",
+      "choices": [
+        "Monocyte, which becomes a tissue macrophage",
+        "Neutrophil, the early bacterial responder",
+        "Eosinophil, active against parasites and worms",
+        "Basophil, which releases histamine fast"
+      ],
+      "answer": 2,
+      "why": "Eosinophils help attack parasites too large to engulf and also take part in some allergic reactions.",
+      "wrong": [
+        "Monocytes mature into macrophages and clean up debris and microbes.",
+        "Neutrophils point more toward acute bacterial infection.",
+        null,
+        "Basophils release histamine but are not the classic antiparasite cell."
+      ]
+    },
+    {
+      "id": "cpt1-q23",
+      "chapter": "cpt1",
+      "subject": "phlebotomy",
+      "q": "A platelet count is low. Where do platelets come from, and what are they?",
+      "choices": [
+        "Fragments shed by megakaryocytes in marrow",
+        "Whole cells released by the spleen on demand",
+        "Red cells that have lost their hemoglobin",
+        "White cells that have given up their nucleus"
+      ],
+      "answer": 0,
+      "why": "Platelets are small, nucleus-free fragments of large bone marrow megakaryocytes. They adhere and aggregate at vessel injury.",
+      "wrong": [
+        null,
+        "The spleen stores some platelets but does not manufacture them as whole cells.",
+        "Red blood cells are a separate lineage and do not become platelets.",
+        "White blood cells keep their nuclei and belong to the immune system."
+      ]
+    },
+    {
+      "id": "cpt1-q24",
+      "chapter": "cpt1",
+      "subject": "phlebotomy",
+      "q": "A B positive patient needs red blood cells and no B positive unit is on the shelf. Which set is ABO and Rh compatible for red cells?",
+      "choices": [
+        "A positive, A negative, or O negative units",
+        "B negative, O positive, or O negative",
+        "AB positive, B negative, or O positive",
+        "AB negative, A negative, or O negative"
+      ],
+      "answer": 1,
+      "why": "A B positive patient has anti-A, so red cells must lack A antigen: B or O, positive or negative. The blood bank still types, screens, and crossmatches under policy.",
+      "wrong": [
+        "A units carry the A antigen that this patient's anti-A attacks.",
+        null,
+        "AB cells carry A antigen, so they are not compatible here.",
+        "AB and A cells both carry A antigen."
+      ]
+    },
+    {
+      "id": "cpt1-q25",
+      "chapter": "cpt1",
+      "subject": "phlebotomy",
+      "q": "A patient taking aspirin oozes longer after a draw even though clotting factors are normal. Which step of hemostasis is mainly impaired?",
+      "choices": [
+        "Fibrinolysis breaking the finished clot down",
+        "Vasoconstriction of the injured small vessel",
+        "Thrombin turning fibrinogen into fibrin",
+        "Platelet plug formation at the site of injury"
+      ],
+      "answer": 3,
+      "why": "Aspirin reduces platelet activation and aggregation, weakening the first platelet plug. Hold pressure longer and check the site before the patient leaves.",
+      "wrong": [
+        "Fibrinolysis is cleanup later; aspirin does not mainly speed it up.",
+        "The vessel can still narrow; the drug target is the platelet.",
+        "Fibrin can still form, but it has a weaker platelet plug to reinforce.",
+        null
+      ]
+    },
+    {
+      "id": "cpt1-q26",
+      "chapter": "cpt1",
+      "subject": "phlebotomy",
+      "q": "A tearful patient says the last draw was awful. Which reply is nontherapeutic?",
+      "choices": [
+        "Tell me what happened last time, if you want",
+        "We can pause, and you can look away",
+        "Do not worry, this will not hurt at all",
+        "I will explain each step before I start"
+      ],
+      "answer": 2,
+      "why": "Promising no pain is false reassurance. Open questions, choices, and honest explanation keep trust without guaranteeing an outcome.",
+      "wrong": [
+        "An open invitation lets the patient describe the real concern.",
+        "Offering a pause and a coping choice gives the patient some control.",
+        null,
+        "Explaining steps in advance reduces surprise and supports consent."
+      ]
+    },
+    {
+      "id": "cpt1-q27",
+      "chapter": "cpt1",
+      "subject": "phlebotomy",
+      "q": "An anxious patient who is angry at the long wait snaps, 'You staff are all furious with me, I can tell.' Which defense mechanism best fits?",
+      "choices": [
+        "Regression to earlier, childlike behavior",
+        "Rationalization with a tidy sounding excuse",
+        "Projection of their own anger onto staff",
+        "Denial that anything is wrong at all"
+      ],
+      "answer": 2,
+      "why": "Projection attributes your own feeling to other people. Stay calm, do not argue the label, and address the wait and the draw.",
+      "wrong": [
+        "Regression would be slipping into earlier behavior under stress.",
+        "Rationalization invents a plausible excuse for a feeling or action.",
+        null,
+        "Denial refuses to accept a painful reality."
+      ]
+    },
+    {
+      "id": "cpt1-q28",
+      "chapter": "cpt1",
+      "subject": "phlebotomy",
+      "q": "A Deaf patient who uses American Sign Language arrives for timed labs, and a relative offers to interpret. What is best?",
+      "choices": [
+        "Use a qualified interpreter and face the patient",
+        "Shout slowly while pointing at the tube labels",
+        "Let the relative interpret to save the waiting time",
+        "Write only the test names and start the draw"
+      ],
+      "answer": 0,
+      "why": "Qualified interpreters protect accuracy, privacy, and consent. Speak to the patient, not the interpreter, and confirm understanding.",
+      "wrong": [
+        null,
+        "Shouting does not make speech accessible and can feel demeaning.",
+        "Family interpreting risks errors, filtered information, and lost privacy.",
+        "Test names alone do not cover consent, allergies, or questions."
+      ]
+    },
+    {
+      "id": "cpt1-q29",
+      "chapter": "cpt1",
+      "subject": "phlebotomy",
+      "q": "A used needle punctures a collector's glove and skin. In the chain of infection, what did that puncture just provide?",
+      "choices": [
+        "A reservoir where the agent lives and multiplies",
+        "A susceptible host with lowered immunity only",
+        "An infectious agent that was not there before",
+        "A portal of entry into the collector"
+      ],
+      "answer": 3,
+      "why": "Broken skin is a portal of entry. Wash, report, and get exposure evaluation promptly under the exposure control plan.",
+      "wrong": [
+        "The reservoir is where the agent lives, such as infected blood.",
+        "Any collector can be a host; the puncture is the doorway in.",
+        "The needle carried whatever agent was present; it did not create one.",
+        null
+      ]
+    },
+    {
+      "id": "cpt1-q30",
+      "chapter": "cpt1",
+      "subject": "phlebotomy",
+      "q": "A patient with a urinary infection is newly confused, shivering, short of breath, and clammy with a fast pulse. What should the collector do?",
+      "choices": [
+        "Draw quietly and mention it at the end of the shift",
+        "Treat it as possible sepsis and alert staff now",
+        "Offer water and recheck after the next patient",
+        "Assume anxiety because the infection is urinary"
+      ],
+      "answer": 1,
+      "why": "Sepsis is the body's life threatening response to infection. Confusion, breathing trouble, clammy skin, and a fast pulse need immediate clinical escalation, not a routine draw first.",
+      "wrong": [
+        "Sepsis can worsen within hours, so end of shift is far too late.",
+        null,
+        "Water and delay do not address a possible medical emergency.",
+        "Urinary infections are a common source of sepsis."
+      ]
+    },
+    {
+      "id": "cpt2-q15",
+      "chapter": "cpt2",
+      "subject": "phlebotomy",
+      "q": "A new phlebotomist with occupational blood exposure finishes required training on day 2. What does OSHA require about hepatitis B vaccination?",
+      "choices": [
+        "Offer it after 90 days, once the probationary period ends",
+        "Make it available at no cost within 10 working days of assignment",
+        "Require the employee to buy it today before any patient contact begins",
+        "Offer it only after a documented needlestick exposure occurs"
+      ],
+      "answer": 1,
+      "why": "OSHA requires the vaccine series be made available at no cost, after training and within 10 working days of initial assignment, unless an exception applies. A worker who declines signs a declination and may accept later.",
+      "wrong": [
+        "There is no 90-day probationary waiting period in the standard.",
+        null,
+        "The employer, not the exposed employee, bears the cost.",
+        "Vaccination is preventive and is not withheld until an exposure."
+      ]
+    },
+    {
+      "id": "cpt2-q16",
+      "chapter": "cpt2",
+      "subject": "phlebotomy",
+      "q": "During the yearly review of an exposure control plan, managers pick a new safety needle without asking phlebotomists. What required element is missing?",
+      "choices": [
+        "A vote by patients on which needle brand feels most comfortable",
+        "Approval of the device by the hospital billing department first",
+        "Documented input from nonmanagerial staff who give direct care",
+        "A promise that the plan will never change after this review"
+      ],
+      "answer": 2,
+      "why": "The plan is reviewed at least annually, reflects safer-device technology, and documents input from nonmanagerial employees responsible for direct patient care who may be exposed.",
+      "wrong": [
+        "Patient comfort matters, but a patient vote is not the OSHA element.",
+        "Billing approval does not replace frontline clinical input.",
+        null,
+        "The plan must change when tasks, roles, or technology change."
+      ]
+    },
+    {
+      "id": "cpt2-q17",
+      "chapter": "cpt2",
+      "subject": "phlebotomy",
+      "q": "Which entry best fits a sharps injury log after a winged-set needlestick in the outpatient draw room?",
+      "choices": [
+        "Date, device type and brand, work area, and how it happened",
+        "Employee home address, diagnosis, insurance, and supervisor opinion",
+        "Patient full history, test results, room charge, and collector name",
+        "Only the month, because details could identify the injured worker"
+      ],
+      "answer": 0,
+      "why": "A sharps injury log records at least the date, type and brand of device, department or work area, and an explanation of how the injury occurred, while protecting confidentiality.",
+      "wrong": [
+        null,
+        "Private medical and home details do not belong in this log.",
+        "The log tracks the device and circumstances, not the patient's history.",
+        "Useful prevention needs specific device and circumstance details."
+      ]
+    },
+    {
+      "id": "cpt2-q18",
+      "chapter": "cpt2",
+      "subject": "phlebotomy",
+      "q": "A blood culture is ordered for a patient with a documented chlorhexidine allergy. How should skin preparation change?",
+      "choices": [
+        "Skip antisepsis, because any substitute would contaminate cultures",
+        "Use chlorhexidine anyway, then wipe it off with sterile gauze",
+        "Clean with water only, since culture bottles contain antiseptic",
+        "Use the facility-approved alternative antiseptic and let it dry"
+      ],
+      "answer": 3,
+      "why": "An allergy changes the product, not the need for strict antisepsis. Use an approved alternative, such as an iodine or alcohol based method under policy, and allow full contact and drying time.",
+      "wrong": [
+        "Skipping antisepsis invites skin flora into the culture.",
+        "A known allergy is not made safe by wiping the product off.",
+        "Water alone is not adequate culture site antisepsis.",
+        null
+      ]
+    },
+    {
+      "id": "cpt2-q19",
+      "chapter": "cpt2",
+      "subject": "phlebotomy",
+      "q": "A supervisor cites three rules: label specimens in the patient's presence, follow the venous order of draw, and use transmission precautions. Which source set fits best?",
+      "choices": [
+        "HIPAA for all three, because each rule protects patient privacy",
+        "CLIA for labeling, OSHA for tube order, and CLSI for isolation",
+        "Joint Commission, CLSI, and CDC guidance respectively",
+        "CDC for tube order, HIPAA for isolation, and OSHA for labels"
+      ],
+      "answer": 2,
+      "why": "Joint Commission laboratory goals require two identifiers and labeling in the patient's presence; CLSI sets collection standards such as order of draw; CDC guidance covers precautions.",
+      "wrong": [
+        "HIPAA governs privacy, not tube order or isolation technique.",
+        "Those bodies are matched to the wrong subjects.",
+        null,
+        "CDC, HIPAA, and OSHA do not own those three rules that way."
+      ]
+    },
+    {
+      "id": "cpt2-q20",
+      "chapter": "cpt2",
+      "subject": "phlebotomy",
+      "q": "A patient asks you to interpret yesterday's abnormal result and change today's ordered tests. What stays within a phlebotomist's scope?",
+      "choices": [
+        "Explain the collection, protect privacy, and refer questions onward",
+        "Interpret the result privately, since HIPAA allows quiet discussion",
+        "Remove a duplicate test yourself if the patient gives consent",
+        "Promise a diagnosis after today's specimen reaches the analyzer"
+      ],
+      "answer": 0,
+      "why": "Collecting, identifying, and explaining the procedure are in scope. Interpreting results, diagnosing, and changing orders belong to authorized clinicians; privacy still applies.",
+      "wrong": [
+        null,
+        "Speaking quietly does not expand scope of practice.",
+        "Patient consent does not authorize you to alter a clinician's order.",
+        "Diagnosis is outside the phlebotomist's role."
+      ]
+    },
+    {
+      "id": "cpt2-q21",
+      "chapter": "cpt2",
+      "subject": "phlebotomy",
+      "q": "Your facility allows two attempts per phlebotomist. A STAT draw fails twice, and the patient says, 'Just try once more.' What should you do?",
+      "choices": [
+        "Try a third time right away, because STAT orders override attempt limits",
+        "Try a third time in the foot, since that counts as a new site",
+        "Send the patient home and document the order as completed",
+        "Stop, get another qualified collector, and document the handoff"
+      ],
+      "answer": 3,
+      "why": "Attempt limits protect the patient even when a test is urgent. Escalate promptly to another qualified collector or supervisor under policy and document what happened.",
+      "wrong": [
+        "Urgency calls for faster escalation, not unlimited attempts.",
+        "A new site is still another attempt, and foot draws need authorization.",
+        "The specimen was not collected, so it cannot be charted as done.",
+        null
+      ]
+    },
+    {
+      "id": "cpt2-q22",
+      "chapter": "cpt2",
+      "subject": "phlebotomy",
+      "q": "A tube shatters while a centrifuge is spinning and you hear rattling. What is the safest immediate response?",
+      "choices": [
+        "Open the lid at once and pull out the remaining tubes by hand",
+        "Stop it, keep the lid closed, and follow the spill procedure",
+        "Speed it up briefly so glass settles to the bottom of the bowl",
+        "Add disinfectant through the lid while the rotor is still moving"
+      ],
+      "answer": 1,
+      "why": "Stop the centrifuge and keep it closed long enough for aerosols to settle under policy, then clean with required PPE and tools, never bare hands, and report the incident.",
+      "wrong": [
+        "Opening at once releases aerosols and risks glass injuries.",
+        null,
+        "Higher speed worsens aerosol and glass hazards.",
+        "Liquid is never added to a moving rotor."
+      ]
+    },
+    {
+      "id": "cpt2-q23",
+      "chapter": "cpt2",
+      "subject": "phlebotomy",
+      "q": "A CLIA-waived glucometer gets a new strip lot. Controls pass today, and the lab reviews glucose errors monthly. Which pairing is correct?",
+      "choices": [
+        "Controls are quality control; the monthly review is quality assurance",
+        "Controls are quality assurance; the monthly review is calibration",
+        "Both are calibration, because each one adjusts the meter reading",
+        "Neither matters at all, because waived tests have no quality requirements"
+      ],
+      "answer": 0,
+      "why": "Known controls check the test system now, which is quality control. Reviewing patterns and improving the whole process is quality assurance. Waived testing still follows manufacturer instructions, including controls and expiry dates.",
+      "wrong": [
+        null,
+        "The labels are reversed, and a review does not calibrate a meter.",
+        "Controls check performance; they do not by themselves adjust it.",
+        "Waived means simpler regulation, not no quality steps."
+      ]
+    },
+    {
+      "id": "cpt2-q24",
+      "chapter": "cpt2",
+      "subject": "phlebotomy",
+      "q": "After a draw, the nearest sharps container is across a crowded room and a coworker offers to recap your needle. What is safest?",
+      "choices": [
+        "Recap quickly with two hands so the needle is covered during the walk",
+        "Carry the exposed needle high, warning people as you cross",
+        "Set it on the tray and let housekeeping dispose of it later",
+        "Activate the safety device and bring a container to the point of use"
+      ],
+      "answer": 3,
+      "why": "Used sharps are not recapped by hand. Activate the engineered safety feature and dispose at the point of use in a closable, puncture resistant, leakproof, labeled container.",
+      "wrong": [
+        "Two-handed recapping is a classic needlestick mechanism.",
+        "Carrying an exposed sharp through people invites injury.",
+        "Leaving a sharp for others transfers the hazard to them.",
+        null
+      ]
+    },
+    {
+      "id": "cpt2-q25",
+      "chapter": "cpt2",
+      "subject": "phlebotomy",
+      "q": "You draw three isolation patients in a row: MRSA, VRE, then Clostridioides difficile diarrhea. What changes for the third room?",
+      "choices": [
+        "Switch from gown and gloves to a fit-tested respirator only",
+        "Keep contact precautions and wash with soap and water after care",
+        "Use airborne precautions, because C. difficile spreads by coughing",
+        "Skip hand hygiene if gloves stayed intact through the whole draw"
+      ],
+      "answer": 1,
+      "why": "MRSA, VRE, and C. difficile commonly use contact precautions with gown and gloves. Alcohol does not reliably remove C. difficile spores, so soap and water handwashing is used after care under policy.",
+      "wrong": [
+        "A respirator alone does not address contact and spore spread.",
+        null,
+        "C. difficile is mainly contact and environmental, not airborne.",
+        "Gloves never replace hand hygiene."
+      ]
+    },
+    {
+      "id": "cpt2-q26",
+      "chapter": "cpt2",
+      "subject": "phlebotomy",
+      "q": "You have a new cough and fever and are assigned a neutropenic transplant patient. What best protects this immunocompromised patient?",
+      "choices": [
+        "Draw quickly with gloves only, since speed lowers exposure time",
+        "Wear the same gown from the last room to reduce laundry waste",
+        "Tell the supervisor and be reassigned under infection policy",
+        "Ask the patient to hold their breath while you collect the tubes"
+      ],
+      "answer": 2,
+      "why": "Protective precautions vary by facility, but ill staff should not care for severely immunocompromised patients. Hand hygiene, clean equipment, and posted precautions also apply.",
+      "wrong": [
+        "Speed does not make a febrile worker safe for this patient.",
+        "Reused PPE can carry organisms between rooms.",
+        null,
+        "Breath holding is unsafe and does not control the source."
+      ]
+    },
+    {
+      "id": "cpt2-q27",
+      "chapter": "cpt2",
+      "subject": "phlebotomy",
+      "q": "An adult collapses, is unresponsive, and has no normal breathing. Help and an AED are coming. Which CPR target is current?",
+      "choices": [
+        "80 compressions a minute, about 1 inch deep, leaning between pushes",
+        "140 compressions a minute, over 3 inches deep, with long pulse checks",
+        "30 compressions total, then stop and wait quietly for the AED team",
+        "100 to 120 a minute, at least 2 inches deep, with full recoil"
+      ],
+      "answer": 3,
+      "why": "Adult compressions are 100 to 120 per minute and at least 2 inches, about 5 cm, deep while avoiding excessive depth over about 2.4 inches. Allow recoil and keep pauses under 10 seconds.",
+      "wrong": [
+        "That rate and depth are too slow and shallow for an adult.",
+        "Too fast and too deep, with pauses that drop blood flow.",
+        "Compressions continue until the AED or team is ready.",
+        null
+      ]
+    },
+    {
+      "id": "cpt2-q28",
+      "chapter": "cpt2",
+      "subject": "phlebotomy",
+      "q": "Mid-draw a patient becomes pale, sweaty, and confused with a rapid weak pulse, then starts convulsing. After removing the needle and calling for help, what fits?",
+      "choices": [
+        "Put a tongue blade in the mouth and hold the limbs firmly still",
+        "Protect the head, clear hazards, time it, and put nothing in the mouth",
+        "Give sweet juice during convulsions to treat possible low glucose",
+        "Sit the patient upright again and finish labeling before reassessing them"
+      ],
+      "answer": 1,
+      "why": "Pale, sweaty confusion with a rapid weak pulse can signal shock and needs urgent help. During a seizure, protect from injury, time it, turn on the side when safe, and never restrain or put anything in the mouth.",
+      "wrong": [
+        "Objects in the mouth and restraint can cause injury.",
+        null,
+        "Food or drink during convulsions can be aspirated.",
+        "The emergency comes before routine labeling and upright posture."
+      ]
+    },
+    {
+      "id": "cpt2-q29",
+      "chapter": "cpt2",
+      "subject": "phlebotomy",
+      "q": "Tiny red-purple spots appear below a tourniquet, and the puncture still oozes after several minutes of pressure. What should you do?",
+      "choices": [
+        "Call the spots a hematoma, apply heat, and redraw the same arm",
+        "Remove pressure to check every few seconds until clotting is visible",
+        "Keep firm pressure, notify the care team, and document the findings",
+        "Massage the spots away, because petechiae mean the vein collapsed"
+      ],
+      "answer": 2,
+      "why": "Petechiae are tiny pinpoint hemorrhages and can appear with tourniquet pressure or platelet or vessel problems. Persistent oozing needs continued pressure, prompt notification, and documentation.",
+      "wrong": [
+        "Petechiae are not a pooled hematoma, and heat is not the response.",
+        "Repeatedly lifting pressure disrupts clot formation.",
+        null,
+        "Massage does not treat petechiae or a collapsed vein."
+      ]
+    },
+    {
+      "id": "cpt2-q30",
+      "chapter": "cpt2",
+      "subject": "phlebotomy",
+      "q": "A legal specimen is sealed, but the transfer form lacks the time and the receiving person's signature. What is the correct documentation response?",
+      "choices": [
+        "Hold the transfer until each handoff is signed, dated, and timed",
+        "Backfill the missing time from memory at the end of the shift",
+        "Initial for the receiver, since the seal proves nobody opened it",
+        "Discard the form and rely on the barcode scan history alone"
+      ],
+      "answer": 0,
+      "why": "Chain of custody needs an unbroken record of who held the specimen and when. Missing links are resolved at the time under policy, never invented or signed for someone else.",
+      "wrong": [
+        null,
+        "Backfilled times from memory weaken legal reliability.",
+        "A seal does not replace the receiver's own signature.",
+        "A scan history does not replace required custody documentation."
+      ]
+    },
+    {
+      "id": "cpt3-q14",
+      "chapter": "cpt3",
+      "subject": "phlebotomy",
+      "q": "A paper requisition lists a name and 'labs' but no birth date, ordering clinician, specific tests, or collection instructions. What should happen before collection?",
+      "choices": [
+        "Draw extra tubes of every color so the lab can choose later",
+        "Use the room number as the second identifier and proceed now",
+        "Resolve the missing order fields with the ordering source first",
+        "Copy the details from a similar patient seen earlier that morning"
+      ],
+      "answer": 2,
+      "why": "A complete order identifies the patient with two identifiers, the ordering clinician, tests requested, priority or timing, and special instructions. Ambiguity is resolved before sticking the patient.",
+      "wrong": [
+        "Extra tubes waste blood and do not create a valid order.",
+        "Room number is not a patient identifier.",
+        null,
+        "Another patient's details must never be copied."
+      ]
+    },
+    {
+      "id": "cpt3-q15",
+      "chapter": "cpt3",
+      "subject": "phlebotomy",
+      "q": "At 08:00 you hold a routine draw, a timed 08:30 drug level, and a new STAT troponin. Which sequence best fits priority and timing?",
+      "choices": [
+        "STAT now, timed level at 08:30, routine when it fits safely",
+        "Routine first because it arrived first, then STAT, then timed",
+        "Timed level now so it is early, then routine, then STAT last",
+        "All three at 08:30, since one trip is most efficient for staff"
+      ],
+      "answer": 0,
+      "why": "STAT means urgent collection and delivery under policy. A timed specimen keeps its stated time, and routine work fits around both without delaying either.",
+      "wrong": [
+        null,
+        "Arrival order does not outrank clinical urgency.",
+        "Drawing a timed level 30 minutes early changes its meaning.",
+        "Efficiency cannot delay a STAT or move a timed draw."
+      ]
+    },
+    {
+      "id": "cpt3-q16",
+      "chapter": "cpt3",
+      "subject": "phlebotomy",
+      "q": "A basal-state morning specimen requires an 8 to 12 hour fast per the lab. The patient last ate at 9:00 p.m. and rested overnight. When is the earliest draw in that window?",
+      "choices": [
+        "1:00 a.m., four hours after the meal ended that evening",
+        "5:00 a.m., eight hours after the meal, if the lab allows it",
+        "9:00 p.m. the next night, a full calendar day after the last meal",
+        "Any time, because basal state refers only to lying flat"
+      ],
+      "answer": 1,
+      "why": "Eight hours after 9:00 p.m. is 5:00 a.m. Basal state is the resting, fasting morning state; exact fasting length and water or medicine rules follow the test and laboratory instructions.",
+      "wrong": [
+        "Four hours is short of the stated 8 to 12 hour fast.",
+        null,
+        "A 24 hour fast is longer than the stated window.",
+        "Basal state includes fasting and rest, not posture alone."
+      ]
+    },
+    {
+      "id": "cpt3-q17",
+      "chapter": "cpt3",
+      "subject": "phlebotomy",
+      "q": "A 15-year-old arrives alone, states their name and birth date, then says, 'I do not want this.' What is the safest course?",
+      "choices": [
+        "Draw anyway today, because minors cannot refuse a clinician's order",
+        "Ask a waiting-room adult to consent and hold the arm still",
+        "Use the stated identifiers only and skip checking the order",
+        "Pause, verify consent rules and the guardian, and notify the team"
+      ],
+      "answer": 3,
+      "why": "Identifiers are still matched to the order. Consent for minors depends on state law and facility policy, and a teenager's refusal or distress is escalated rather than forced.",
+      "wrong": [
+        "Minors' assent and refusal still matter clinically and ethically.",
+        "A stranger cannot consent or restrain the patient.",
+        "Stated identifiers must be checked against the order.",
+        null
+      ]
+    },
+    {
+      "id": "cpt3-q18",
+      "chapter": "cpt3",
+      "subject": "phlebotomy",
+      "q": "During the pre-draw interview a patient reports latex sensitivity, adhesive rash, and chlorhexidine allergy. What is the best setup?",
+      "choices": [
+        "Latex-free supplies, approved antiseptic, nonadhesive dressing",
+        "Standard gloves and tape, but remove both as quickly as possible",
+        "No gloves at all, since allergy history cancels standard precautions",
+        "Chlorhexidine first, then alcohol, so the allergen is washed away"
+      ],
+      "answer": 0,
+      "why": "Allergy screening changes supplies before contact: latex-free gloves and tourniquet, an approved antiseptic alternative, and gauze held with a nonadhesive wrap under policy.",
+      "wrong": [
+        null,
+        "Brief exposure can still trigger a reaction.",
+        "Standard precautions continue with substitute materials.",
+        "Washing after exposure does not prevent the reaction."
+      ]
+    },
+    {
+      "id": "cpt3-q19",
+      "chapter": "cpt3",
+      "subject": "phlebotomy",
+      "q": "A patient takes an anticoagulant, fainted at the last draw, and asks to sit on a high stool. Which preparation is best?",
+      "choices": [
+        "Use the stool, release pressure early, and walk them out at once",
+        "Skip pressure after, because anticoagulants make pressure useless",
+        "Tell them to stop the anticoagulant today without clinician input",
+        "Recline them, plan longer pressure, and check hemostasis before leaving"
+      ],
+      "answer": 3,
+      "why": "A fainting history calls for reclining and close observation. Anticoagulant use is noted, pressure is held longer as needed, and bleeding is checked; medicines are never stopped on your own.",
+      "wrong": [
+        "A high stool and early release raise fall and bleeding risk.",
+        "Pressure is still the first step for puncture bleeding.",
+        "Stopping prescribed anticoagulants needs clinician direction.",
+        null
+      ]
+    },
+    {
+      "id": "cpt3-q20",
+      "chapter": "cpt3",
+      "subject": "phlebotomy",
+      "q": "Before baseline labs a patient ran five miles, smoked, and drank alcohol last night. Why ask about these in the interview?",
+      "choices": [
+        "To decide whether the patient deserves the ordered testing today",
+        "Because each one changes which tube colors the lab will accept",
+        "Exercise, smoking, and alcohol can shift some analyte results",
+        "Only to complete billing fields, since results are never affected"
+      ],
+      "answer": 2,
+      "why": "Recent exercise can raise muscle enzymes and other analytes, smoking affects some blood values, and alcohol can affect glucose, lipids, and liver tests. Note or reschedule under test policy.",
+      "wrong": [
+        "The interview is about result quality, not deserving care.",
+        "Tube choice follows the test, not these habits.",
+        null,
+        "These factors can genuinely change results."
+      ]
+    },
+    {
+      "id": "cpt3-q21",
+      "chapter": "cpt3",
+      "subject": "phlebotomy",
+      "q": "Which aftercare teaching best covers common draw complications without alarming the patient?",
+      "choices": [
+        "Remove the bandage in one minute and lift weights to restore flow",
+        "Press until bleeding stops; report spreading bruise, pain, or numbness",
+        "Apply heat at once to any swelling and massage the puncture site",
+        "Expect electric pain for a day and ignore it unless fever develops"
+      ],
+      "answer": 1,
+      "why": "Firm pressure and a brief bandage limit hematoma. Increasing pain, swelling, numbness, weakness, or persistent bleeding should be reported; cold may be advised early under policy.",
+      "wrong": [
+        "Early bandage removal and lifting can restart bleeding.",
+        null,
+        "Heat and massage right away can enlarge a hematoma.",
+        "Electric or persistent nerve-type pain should be reported."
+      ]
+    },
+    {
+      "id": "cpt3-q22",
+      "chapter": "cpt3",
+      "subject": "phlebotomy",
+      "q": "An outpatient sits with the arm bent upward, unsupported, and the tourniquet at the wrist. What positioning correction is best?",
+      "choices": [
+        "Raise the arm overhead so gravity fills the antecubital veins",
+        "Keep the wrist tourniquet and ask for repeated fist pumping",
+        "Place the tourniquet over the puncture site to mark it clearly",
+        "Support the arm extended downward, tourniquet 3 to 4 inches above site"
+      ],
+      "answer": 3,
+      "why": "A supported, slightly downward extended arm helps veins fill and keeps the patient steady. The tourniquet sits 3 to 4 inches above the site and stays on under one minute.",
+      "wrong": [
+        "Overhead positioning drains rather than fills arm veins.",
+        "A wrist tourniquet and fist pumping distort the draw.",
+        "The tourniquet must not cover or contaminate the site.",
+        null
+      ]
+    },
+    {
+      "id": "cpt3-q23",
+      "chapter": "cpt3",
+      "subject": "phlebotomy",
+      "q": "You palpate a pulsing vessel medially, a bouncy refillable vein centrally, and a tendon laterally. Which choice and reason are correct?",
+      "choices": [
+        "The pulsing vessel, because strong flow fills tubes fastest",
+        "The bouncy central vein, likely median cubital and refillable",
+        "The tendon, because firm structures anchor the needle better",
+        "Any of them, since palpation cannot separate veins from arteries"
+      ],
+      "answer": 1,
+      "why": "A suitable vein feels bouncy and refills. The median cubital is usually preferred; a pulse warns of the brachial artery near the basilic vein and median nerve.",
+      "wrong": [
+        "A pulse means artery, not a routine venipuncture target.",
+        null,
+        "Tendons contain no blood to collect.",
+        "Palpation is exactly how these structures are separated."
+      ]
+    },
+    {
+      "id": "cpt3-q24",
+      "chapter": "cpt3",
+      "subject": "phlebotomy",
+      "q": "One arm has edema and a fresh hematoma; the other has a burn at the elbow but a healthy forearm vein. What is the best site decision?",
+      "choices": [
+        "Use the healthy forearm vein away from injured or swollen tissue",
+        "Draw through the hematoma, since blood is already pooled there",
+        "Use the edematous arm because fluid makes veins easier to feel",
+        "Puncture the burn edge, where skin is thinner and veins show"
+      ],
+      "answer": 0,
+      "why": "Hematoma, edema, burns, scars, and infected skin are avoided because they hurt, contaminate, or dilute the specimen. A healthy forearm or dorsal hand vein is assessed instead.",
+      "wrong": [
+        null,
+        "Pooled hematoma blood is not a valid circulating specimen.",
+        "Edema hides veins and can dilute the sample with tissue fluid.",
+        "Burned skin raises pain and infection risk."
+      ]
+    },
+    {
+      "id": "cpt3-q25",
+      "chapter": "cpt3",
+      "subject": "phlebotomy",
+      "q": "A toddler needs a small-volume test, an adult needs many large tubes, and another adult has good dorsal hand veins. Which matching fits?",
+      "choices": [
+        "Capillary for the large adult panel; heel stick for the toddler always",
+        "Dorsal hand for every patient, because hand veins never collapse",
+        "Capillary for small volume; venous for large volume; hand if suitable",
+        "Ankle veins first for all three, since feet are easiest to reach"
+      ],
+      "answer": 2,
+      "why": "Capillary collection suits small volumes and many pediatric tests, venous draws supply large panels, and dorsal hand veins are a reasonable alternative with a smaller device when suitable.",
+      "wrong": [
+        "Capillary volume is too small for many large tubes.",
+        "Hand veins are smaller and can roll or collapse.",
+        null,
+        "Foot and ankle sites are last resorts needing authorization."
+      ]
+    },
+    {
+      "id": "cpt3-q26",
+      "chapter": "cpt3",
+      "subject": "phlebotomy",
+      "q": "Arm veins cannot be felt in a patient with diabetes and poor circulation. A coworker suggests an ankle draw. What should happen first?",
+      "choices": [
+        "Proceed at the ankle, since diabetes makes foot veins larger",
+        "Use warming or approved vein visualization and escalate for authorization",
+        "Probe repeatedly in the arm until a vein is found by chance",
+        "Apply the tourniquet for five minutes to force the veins up"
+      ],
+      "answer": 1,
+      "why": "Foot and ankle draws carry higher complication risk, especially with diabetes or poor circulation, and generally need clinician authorization. Warming, positioning, and trained use of visualization or ultrasound under policy come first.",
+      "wrong": [
+        "Diabetes raises foot complication risk rather than making it safer.",
+        null,
+        "Blind probing injures tissue, nerves, and veins.",
+        "Prolonged tourniquet time causes hemoconcentration and pain."
+      ]
+    },
+    {
+      "id": "cpt3-q27",
+      "chapter": "cpt3",
+      "subject": "phlebotomy",
+      "q": "A vein rolls, another feels cordlike, and the patient says pain is becoming intolerable. Which response respects both vein quality and tolerance?",
+      "choices": [
+        "Chase the rolling vein with the needle already under the skin",
+        "Use the cordlike vein, because hard veins tolerate vacuum better",
+        "Continue silently, since stopping would waste the ordered tubes",
+        "Stop, reassess, anchor a suitable vein or hand off under policy"
+      ],
+      "answer": 3,
+      "why": "Rolling veins need firm anchoring before insertion, cordlike sclerosed or thrombosed veins are avoided, and intolerable pain is a reason to stop and reassess rather than push on.",
+      "wrong": [
+        "Moving a buried needle to chase a vein injures tissue.",
+        "Cordlike veins are sclerosed or thrombosed and unsuitable.",
+        "Patient tolerance and consent outrank tube waste.",
+        null
+      ]
+    },
+    {
+      "id": "cpt3-q28",
+      "chapter": "cpt3",
+      "subject": "phlebotomy",
+      "q": "A 24-hour urine collection starts Tuesday at 7:00 a.m. Which instruction is correct?",
+      "choices": [
+        "Save the 7:00 a.m. Tuesday void and discard Wednesday's final void",
+        "Collect only daytime voids and estimate the overnight volume later",
+        "Discard Tuesday 7:00 a.m., save every void through Wednesday 7:00 a.m.",
+        "Mix a random cup with a first-morning cup to equal a full day"
+      ],
+      "answer": 2,
+      "why": "Timed urine starts by emptying and discarding the bladder contents, then saving every void for 24 hours including the final void at the end time. Storage and preservative follow the laboratory.",
+      "wrong": [
+        "That reverses the discard and final-void steps.",
+        "Missing voids make total excretion inaccurate.",
+        null,
+        "Two spot specimens do not equal a timed collection."
+      ]
+    },
+    {
+      "id": "cpt3-q29",
+      "chapter": "cpt3",
+      "subject": "phlebotomy",
+      "q": "A first-morning urinalysis dipstick shows specific gravity, pH, protein, glucose, ketones, blood, leukocyte esterase, and nitrite. What does specific gravity add?",
+      "choices": [
+        "How concentrated the urine is compared with water",
+        "The exact bacterial species causing a urinary infection",
+        "The patient's blood type from pigments in the urine",
+        "A direct measure of liver enzymes excreted overnight"
+      ],
+      "answer": 0,
+      "why": "Specific gravity reflects urine concentration. A first-morning specimen is usually concentrated; dipstick pads screen several analytes, while culture identifies organisms.",
+      "wrong": [
+        null,
+        "Nitrite and leukocyte esterase screen, but culture identifies species.",
+        "Urinalysis does not determine blood type.",
+        "Dipsticks do not directly measure liver enzymes."
+      ]
+    },
+    {
+      "id": "cpt3-q30",
+      "chapter": "cpt3",
+      "subject": "phlebotomy",
+      "q": "Which nonblood collection set is matched correctly?",
+      "choices": [
+        "Stool occult blood in urine preservative; sputum after lunch; semen chilled",
+        "Sputum as saliva only; semen in a condom with spermicide; stool frozen always",
+        "Stool in a clean dry container; deep morning sputum; semen per lab timing",
+        "All three in one sterile cup if collected within the same hour"
+      ],
+      "answer": 2,
+      "why": "Stool avoids urine and toilet water, sputum should be a deep cough specimen rather than saliva and is often best in the morning, and semen abstinence, container, temperature, and delivery time follow the performing laboratory.",
+      "wrong": [
+        "Preservatives and chilling are test specific, not interchangeable.",
+        "Saliva and spermicide can invalidate sputum and semen testing.",
+        null,
+        "Specimens are never combined in one container."
+      ]
+    },
+    {
+      "id": "cpt4-q21",
+      "chapter": "cpt4",
+      "subject": "phlebotomy",
+      "q": "An older adult has a small hand vein that collapses under full tube vacuum. Which setup gives the most control?",
+      "choices": [
+        "A 21 gauge straight needle and large evacuated tubes",
+        "A winged set with a syringe, pulled gently",
+        "A 25 gauge needle with the plunger pulled back hard",
+        "A winged set with tubing pulled tight for stability"
+      ],
+      "answer": 1,
+      "why": "A 23 gauge winged (butterfly) set suits a small hand vein and shows flashback, while a syringe lets you ease the vacuum. Transfer with a safety transfer device and let each tube fill by its own vacuum. Evacuated holders are efficient for sturdy veins.",
+      "wrong": [
+        "Full vacuum from large tubes is what is collapsing this vein.",
+        null,
+        "A very narrow lumen plus hard pulling raises shear and hemolysis risk.",
+        "Tension on the tubing can dislodge the needle from a small vein."
+      ]
+    },
+    {
+      "id": "cpt4-q22",
+      "chapter": "cpt4",
+      "subject": "phlebotomy",
+      "q": "Orders call for trace zinc, a type and screen, human leukocyte antigen typing, and urgent serum chemistry. Which tube set fits, checking each label?",
+      "choices": [
+        "Light blue, lavender, yellow SPS culture, gray fluoride",
+        "Royal blue, red serum, green heparin, black citrate",
+        "Royal blue, pink EDTA, yellow ACD, orange rapid serum",
+        "Tan EDTA, pink EDTA, light blue citrate, gold gel"
+      ],
+      "answer": 2,
+      "why": "Royal blue tubes are certified for trace elements (the label states whether they hold EDTA, ethylenediaminetetraacetic acid, or no additive), pink EDTA is the blood bank tube, yellow acid citrate dextrose (ACD) preserves cells for typing, and an orange rapid serum tube uses thrombin and gel to clot in about 5 minutes. Colors vary by manufacturer.",
+      "wrong": [
+        "Citrate and fluoride do not fit, and yellow SPS is a culture tube, not ACD.",
+        "Heparin and the black sedimentation tube do not replace ACD or rapid serum.",
+        null,
+        "Tan is aimed at lead, and citrate will not preserve cells for typing."
+      ]
+    },
+    {
+      "id": "cpt4-q23",
+      "chapter": "cpt4",
+      "subject": "phlebotomy",
+      "q": "On your tray you find a tube past its expiry date, a needle with a broken seal, and a gel tube with gel smeared up the wall. What do you do before the draw?",
+      "choices": [
+        "Replace all three and note the faulty stock",
+        "Use the expired tube first while its vacuum lasts",
+        "Reseal the needle package and inspect the tip closely",
+        "Centrifuge the gel tube empty to settle it again"
+      ],
+      "answer": 0,
+      "why": "Expired tubes can lose vacuum and additive performance, a broken seal means sterility is not assured, and displaced gel signals mishandling. Quarantine or report faulty supplies under facility quality control policy instead of testing them on a patient.",
+      "wrong": [
+        null,
+        "Expiry is the limit of assured vacuum and additive performance, not a suggestion.",
+        "A broken seal cannot be undone by looking at the needle.",
+        "Spinning an empty tube does not restore a mishandled product to specification."
+      ]
+    },
+    {
+      "id": "cpt4-q24",
+      "chapter": "cpt4",
+      "subject": "phlebotomy",
+      "q": "The median cubital vein is not usable. Your procedure allows a blood pressure cuff at 40 mmHg for under a minute. What is the sound sequence?",
+      "choices": [
+        "Go straight to the basilic, clean, puncture while wet",
+        "Inflate the cuff to 120 mmHg to make veins stand out",
+        "Palpate again after cleaning to confirm the exact spot",
+        "Try cephalic before basilic, clean, let it dry"
+      ],
+      "answer": 3,
+      "why": "Site order is median cubital, then cephalic, then basilic, because the basilic lies near the brachial artery and median nerve. A tourniquet 3 to 4 inches above the site, or a cuff at the pressure your policy states, stays on under a minute; cleanse with 70% alcohol, let it dry, and do not repalpate.",
+      "wrong": [
+        "The basilic is last for safety, and wet alcohol stings and can hemolyze blood.",
+        "That pressure blocks arterial flow and is far above a venipuncture cuff setting.",
+        "Touching the cleaned site recontaminates it; clean again if you must feel it.",
+        null
+      ]
+    },
+    {
+      "id": "cpt4-q25",
+      "chapter": "cpt4",
+      "subject": "phlebotomy",
+      "q": "Blood flashes into the tubing, you advance farther at a steep angle, flow stops, and a swelling rises. What most likely happened?",
+      "choices": [
+        "The tube vacuum was too strong for the additive",
+        "The tourniquet was released a few seconds too early",
+        "The needle transfixed the vein's back wall",
+        "The bevel is facing up instead of down in the lumen"
+      ],
+      "answer": 2,
+      "why": "Transfixion means the bevel passed through the far wall, so the lumen no longer sits in the vein and blood leaks into tissue. Anchor skin taut below the site, enter bevel up at 15 to 30 degrees, lower the angle after entry, and advance only slightly. A bevel partly out of the vein leaks the same way.",
+      "wrong": [
+        "Vacuum does not explain flow stopping right after advancing, with swelling.",
+        "Early release slows flow but does not push blood into the tissue.",
+        null,
+        "Bevel up is correct technique, not the cause of the swelling."
+      ]
+    },
+    {
+      "id": "cpt4-q26",
+      "chapter": "cpt4",
+      "subject": "phlebotomy",
+      "q": "You collected with a syringe and must fill citrate, serum, EDTA, and gray tubes. How do you transfer the blood?",
+      "choices": [
+        "EDTA first so cells are preserved before they clump",
+        "That same order, by transfer device and tube vacuum",
+        "Gray first because glucose falls fastest in the syringe",
+        "Remove each stopper and squirt blood in quickly"
+      ],
+      "answer": 1,
+      "why": "Syringe transfer follows the venous order of draw so additive carryover stays controlled: citrate, serum, then EDTA, then fluoride. A safety transfer device lets each tube draw its own volume; never push blood through a needle or pop stoppers off.",
+      "wrong": [
+        "EDTA first risks potassium and chelator carryover into chemistry and citrate.",
+        null,
+        "Fluoride and oxalate carryover would threaten every tube filled after it.",
+        "Open stoppers and forced blood invite hemolysis, spills, and wrong volumes."
+      ]
+    },
+    {
+      "id": "cpt4-q27",
+      "chapter": "cpt4",
+      "subject": "phlebotomy",
+      "q": "A citrate tube holds 0.3 mL of citrate and should draw 2.7 mL of blood, but only 1.8 mL entered. What is the ratio and the right move?",
+      "choices": [
+        "9 to 1; invert it 3 to 4 times and send it",
+        "6 to 1; top it up from the serum tube you drew",
+        "3 to 1; shake it hard to use up the extra citrate",
+        "6 to 1; recollect a correctly filled tube"
+      ],
+      "answer": 3,
+      "why": "1.8 divided by 0.3 is 6, not the required 9 to 1 blood to citrate ratio, so excess citrate can falsely prolong clotting times. Gentle inversions, 3 to 4 for citrate, mix additive but cannot fix a short fill. Never pour tubes together.",
+      "wrong": [
+        "The intended 2.7 mL gives 9 to 1; 1.8 mL does not.",
+        "Pouring between tubes adds clot activator and destroys the coagulation specimen.",
+        "The math is 6 to 1, and shaking hemolyzes blood without removing citrate.",
+        null
+      ]
+    },
+    {
+      "id": "cpt4-q28",
+      "chapter": "cpt4",
+      "subject": "phlebotomy",
+      "q": "Mid-draw a seated patient turns pale and sweaty and says the room is spinning. What comes first?",
+      "choices": [
+        "Stop, remove the needle, press, recline them safely",
+        "Finish the last tube quickly before they faint",
+        "Sit them upright and walk them to fresh air at once",
+        "Leave to find a nurse while they hold the gauze"
+      ],
+      "answer": 0,
+      "why": "These are syncope warning signs. Release the tourniquet, remove the needle, apply pressure, lower or recline the patient so they cannot fall, call for help, and stay with them. Label what was collected in their presence once they are safe, check the site before bandaging, and document the event.",
+      "wrong": [
+        null,
+        "Continuing risks a fall, a torn vein, and a needle injury.",
+        "Standing a fainting patient invites collapse and head injury.",
+        "A patient about to faint must not be left alone in a chair."
+      ]
+    },
+    {
+      "id": "cpt4-q29",
+      "chapter": "cpt4",
+      "subject": "phlebotomy",
+      "q": "For capillary EDTA and serum microtubes on an adult with cold hands, which technique is right?",
+      "choices": [
+        "Use the thumb tip, where the pulse gives faster flow",
+        "Warm the hand, use the ring finger pad off center",
+        "Squeeze hard and scrape the microtube along the skin",
+        "Fill serum first while flow is strongest, EDTA last"
+      ],
+      "answer": 1,
+      "why": "Warm the site, puncture the fleshy pad of the middle or ring finger slightly off center and across the fingerprint, wipe away the first drop, and fill EDTA before serum without hard squeezing. Infants are punctured on the medial or lateral plantar heel instead.",
+      "wrong": [
+        "The thumb has a pulse and the tip tissue is thin; both are avoided.",
+        null,
+        "Hard squeezing adds tissue fluid and hemolysis, and scraping clots the sample.",
+        "Capillary order puts EDTA early, before platelets clump at the puncture."
+      ]
+    },
+    {
+      "id": "cpt4-q30",
+      "chapter": "cpt4",
+      "subject": "phlebotomy",
+      "q": "An infant capillary blood gas is ordered and the baby cries hard through collection. Which handling is best?",
+      "choices": [
+        "Skip warming so the gas stays at room temperature",
+        "Leave a small air bubble to keep blood from clotting",
+        "Wait an hour for the baby to settle before sending it",
+        "Warmed heel, no air bubbles, note the crying, send fast"
+      ],
+      "answer": 3,
+      "why": "Warm the heel with an infant warmer, no more than about 42 degrees Celsius for a few minutes, fill the heparinized capillary without air bubbles, cap and mix gently, and deliver at once. Crying and struggling can lower carbon dioxide, so document it with the site and time on the label.",
+      "wrong": [
+        "Warming arterializes the capillary bed; a cold heel gives a poorer gas.",
+        "Air in the capillary changes gas values; heparin, not air, prevents clotting.",
+        "Cells keep using oxygen and making carbon dioxide while the specimen sits.",
+        null
+      ]
+    },
+    {
+      "id": "cpt5-q17",
+      "chapter": "cpt5",
+      "subject": "phlebotomy",
+      "q": "A smear from blood with a very high hematocrit keeps coming out short and thick. What adjustment helps?",
+      "choices": [
+        "Lower the spreader angle and use a smaller drop",
+        "Raise the spreader to 60 degrees and push slower",
+        "Add a second drop on top to lengthen the film",
+        "Warm the slide so the blood flows to the edges"
+      ],
+      "answer": 0,
+      "why": "Thick, viscous blood needs a shallower spreader angle, toward 25 to 30 degrees instead of 45, to make a longer film with a readable feathered edge. Anemic blood is the opposite and takes a steeper angle. Air-dry and label the slide.",
+      "wrong": [
+        null,
+        "A steeper, slower spread makes a high hematocrit film even shorter and thicker.",
+        "Layering blood makes uneven thickness and cell artifacts.",
+        "Heat distorts cells, and blood at the slide edges is unreadable."
+      ]
+    },
+    {
+      "id": "cpt5-q18",
+      "chapter": "cpt5",
+      "subject": "phlebotomy",
+      "q": "Two adult blood culture sets are ordered, each bottle marked for 10 mL, drawn with a winged set. What total and bottle order are right?",
+      "choices": [
+        "20 mL in all; anaerobic bottle before aerobic",
+        "40 mL in all, but all of it from one venipuncture",
+        "40 mL in all; aerobic bottle before anaerobic",
+        "80 mL in all; overfill each bottle to its shoulder"
+      ],
+      "answer": 2,
+      "why": "Two sets of one aerobic and one anaerobic bottle at 10 mL each is 40 mL, inside the usual 40 to 60 mL for an episode. With a winged set the aerobic bottle goes first so tubing air does not enter the anaerobic bottle. Follow your bottle marks and policy.",
+      "wrong": [
+        "That halves the volume, and tubing air would reach the anaerobic bottle first.",
+        "Sets come from separately prepared sites so contaminants can be recognized.",
+        null,
+        "Overfilling upsets the blood to broth ratio the system was validated for."
+      ]
+    },
+    {
+      "id": "cpt5-q19",
+      "chapter": "cpt5",
+      "subject": "phlebotomy",
+      "q": "You are assisting a coworker with blood cultures before antibiotics. Which help protects the specimen?",
+      "choices": [
+        "Palpate the cleaned vein once more to guide them",
+        "Wipe bottle tops with iodine and puncture them wet",
+        "Draw the chemistry tubes first while bottles are readied",
+        "Disinfect bottle tops, hand bottles without touching septums"
+      ],
+      "answer": 3,
+      "why": "Scrub the skin with the approved antiseptic and let it dry, disinfect bottle septums with alcohol and let them dry, and never repalpate. An assistant stages bottles and labels without touching sterile surfaces. Collect before antibiotics when possible, without delaying urgent treatment.",
+      "wrong": [
+        "Repalpation after antisepsis is a classic contamination route.",
+        "Iodine can damage septums, and wet antiseptic should not be carried into broth.",
+        "Cultures go first, before nonsterile stoppers and additives.",
+        null
+      ]
+    },
+    {
+      "id": "cpt5-q20",
+      "chapter": "cpt5",
+      "subject": "phlebotomy",
+      "q": "A newborn is 30 hours old and due for dried blood spot screening. Which statement fits the program?",
+      "choices": [
+        "It must wait until one week so feeding is well established at home",
+        "It screens metabolic, endocrine, and hemoglobin conditions",
+        "It diagnoses every genetic condition in one card",
+        "A transfusion yesterday makes the card more accurate"
+      ],
+      "answer": 1,
+      "why": "Blood spot screening is usually collected at 24 to 48 hours and covers conditions such as phenylketonuria, congenital hypothyroidism, sickle cell disease, and cystic fibrosis, with panels set by each state. Babies screened early, transfused, or on parenteral nutrition may need repeat testing.",
+      "wrong": [
+        "Waiting a week delays treatment for conditions that harm in the first days.",
+        null,
+        "It is a screen for a state panel, and positives need diagnostic follow up.",
+        "Donor blood can mask the baby's own results and often means retesting."
+      ]
+    },
+    {
+      "id": "cpt5-q21",
+      "chapter": "cpt5",
+      "subject": "phlebotomy",
+      "q": "Your state card must dry flat at least 3 hours. Which card is acceptable to send?",
+      "choices": [
+        "Single drops soaked through, dried flat, untouched",
+        "Circles topped up after drying to look complete",
+        "A card dried quickly under a warm lamp on the bench for an hour",
+        "Spots with pale rings where serum spread outward"
+      ],
+      "answer": 0,
+      "why": "Clots, layered or smeared blood, incomplete saturation, serum rings, contaminated or damaged filter paper, and heat drying all cause rejection. One free-flowing drop per circle, soaked through to the back, air-dried flat away from heat and sunlight, is the goal.",
+      "wrong": [
+        null,
+        "Layering dried blood changes the concentration in every punched spot.",
+        "Heat can degrade analytes; cards air-dry flat for the stated time.",
+        "Serum separation means squeezing or slow flow, and the spot is uneven."
+      ]
+    },
+    {
+      "id": "cpt5-q22",
+      "chapter": "cpt5",
+      "subject": "phlebotomy",
+      "q": "A patient wants to bank their own blood before surgery and their hemoglobin is 11.4 g/dL. Which facts apply?",
+      "choices": [
+        "Directed donation, no order needed, extras go to general stock",
+        "Refused outright because donors must reach 13.0 g/dL",
+        "Autologous, physician order, unused blood is discarded",
+        "Collected the morning of surgery to keep it fresh"
+      ],
+      "answer": 2,
+      "why": "Autologous donation needs a signed physician order; the Red Cross accepts hemoglobin of at least 11.0 g/dL and weight of at least 110 pounds, with no age limit. Units not used for that patient are discarded, never given to someone else. Criteria vary by collector.",
+      "wrong": [
+        "Blood for yourself is autologous, and unused units cannot enter general stock.",
+        "That floor is for allogeneic male donors; autologous limits are lower.",
+        null,
+        "Collections are scheduled ahead, often finished at least days before surgery."
+      ]
+    },
+    {
+      "id": "cpt5-q23",
+      "chapter": "cpt5",
+      "subject": "phlebotomy",
+      "q": "Which pairing of procedure and purpose is correct?",
+      "choices": [
+        "Therapeutic phlebotomy for anemia; apheresis keeps everything",
+        "Therapeutic phlebotomy for iron overload; apheresis keeps platelets",
+        "Apheresis for iron overload; therapeutic draws return red cells",
+        "Both are routine donations a phlebotomist can order alone"
+      ],
+      "answer": 1,
+      "why": "Therapeutic phlebotomy removes ordered volumes of blood for conditions such as hemochromatosis and polycythemia vera. Apheresis separates one component, such as platelets, and returns most red cells and plasma, which is why platelet donors can return far sooner than whole blood donors.",
+      "wrong": [
+        "Removing blood worsens anemia, and apheresis returns most components.",
+        null,
+        "That swaps the two; therapeutic phlebotomy removes the red cells for good.",
+        "Therapeutic removal needs a provider order with volume and limits."
+      ]
+    },
+    {
+      "id": "cpt5-q24",
+      "chapter": "cpt5",
+      "subject": "phlebotomy",
+      "q": "A 10 kg child, blood volume estimated at 80 mL/kg, has a policy limit of 5% in 24 hours. 32 mL was already drawn today. How much room is left?",
+      "choices": [
+        "40 mL, because each draw gets its own limit",
+        "80 mL, because 5% of 800 mL is 80 mL",
+        "18 mL, because microtubes do not count toward limits",
+        "8 mL, so the team must prioritize tests"
+      ],
+      "answer": 3,
+      "why": "10 times 80 is 800 mL total blood volume, 5% is 40 mL, and 40 minus 32 leaves 8 mL. Limits near 1 to 5% in 24 hours and 10% over 8 weeks guard against iatrogenic anemia; your facility table and the child's condition govern.",
+      "wrong": [
+        "The limit covers the whole 24 hours, including the 32 mL already taken.",
+        "5% of 800 is 40 mL, not 80.",
+        "Every milliliter removed counts, whatever tube it left in.",
+        null
+      ]
+    },
+    {
+      "id": "cpt5-q25",
+      "chapter": "cpt5",
+      "subject": "phlebotomy",
+      "q": "A 75 g oral glucose tolerance test protocol times from the start of the drink. Fasting blood is drawn, the drink starts at 8:05, and finishes at 8:10. When is the 2 hour draw?",
+      "choices": [
+        "10:10, because timing always starts at the last sip",
+        "9:05, because the fasting draw counts as hour one",
+        "10:05, with drink and draw times recorded",
+        "Whenever the patient feels the drink has worn off"
+      ],
+      "answer": 2,
+      "why": "When the protocol times from the start of the glucose drink, 8:05 plus 2 hours is 10:05. Record fasting status, drink start and finish, and any vomiting or illness, because protocols differ and the laboratory procedure wins.",
+      "wrong": [
+        "This protocol states the start of the drink; always is the trap.",
+        "The fasting specimen is time zero, before any glucose is given.",
+        null,
+        "Tolerance testing is timed to the clock, not to symptoms."
+      ]
+    },
+    {
+      "id": "cpt5-q26",
+      "chapter": "cpt5",
+      "subject": "phlebotomy",
+      "q": "A 2 hour postprandial glucose is ordered. Breakfast begins at 12:10 in the cafeteria and ends at 12:40. What do you arrange?",
+      "choices": [
+        "Draw at 2:10, timed from the start of the meal",
+        "Draw at 2:40, timed from the last bite of breakfast",
+        "Draw at 1:10, since postprandial always means one hour",
+        "Skip it, because glucose can only be drawn fasting"
+      ],
+      "answer": 0,
+      "why": "Postprandial timing is generally measured from the beginning of the meal, so 12:10 plus 2 hours is 2:10. Record the meal start and follow your laboratory procedure; a meal test is not the same as a 75 g tolerance test.",
+      "wrong": [
+        null,
+        "Timing from the end of a long meal misses the standard window.",
+        "This order says 2 hour; the order and procedure set the interval.",
+        "Postprandial glucose is a standard timed test after eating."
+      ]
+    },
+    {
+      "id": "cpt5-q27",
+      "chapter": "cpt5",
+      "subject": "phlebotomy",
+      "q": "A 24 hour urine starts Tuesday at 7:00 after the first void is discarded. The patient flushes one void Wednesday at 3:00 a.m. What now?",
+      "choices": [
+        "Add an estimated 300 mL of water to replace the void",
+        "Extend collection to Thursday to average it out",
+        "Discard the final void too, so both ends match",
+        "The collection is incomplete; restart it per policy"
+      ],
+      "answer": 3,
+      "why": "A timed urine must hold every void in the window, ending with the 7:00 Wednesday void added, kept refrigerated, with start, finish, and total volume recorded. One missed void makes excretion results falsely low, so it is restarted, not estimated.",
+      "wrong": [
+        "Water dilutes analytes and invents volume the kidneys never made.",
+        "A longer, still incomplete collection is not a 24 hour specimen.",
+        "The final void belongs in the container; matching errors fixes nothing.",
+        null
+      ]
+    },
+    {
+      "id": "cpt5-q28",
+      "chapter": "cpt5",
+      "subject": "phlebotomy",
+      "q": "In a federal urine drug collection, the cup reads 86 degrees Fahrenheit within 4 minutes. What does the collector do?",
+      "choices": [
+        "Warm the cup in your hands until it reads 90 degrees",
+        "Remark it and follow the observed recollection procedure",
+        "Accept it, because room temperature urine is expected",
+        "Pour it out and tell the donor to return next week"
+      ],
+      "answer": 1,
+      "why": "Federal custody forms ask whether urine temperature, read within 4 minutes, is 90 to 100 degrees Fahrenheit. Out of range means documenting the remark and following the program procedure, usually an observed second collection, with seals initialed by the donor. Never quietly accept or discard it.",
+      "wrong": [
+        "Altering the specimen temperature falsifies a legal collection.",
+        null,
+        "Fresh urine should read near body temperature, not room temperature.",
+        "The specimen and the event are documented under chain of custody rules."
+      ]
+    },
+    {
+      "id": "cpt5-q29",
+      "chapter": "cpt5",
+      "subject": "phlebotomy",
+      "q": "Orders include sputum culture, a buccal swab, and a throat swab. Which set of instructions is right?",
+      "choices": [
+        "Spit saliva for sputum, swab the tongue, swab the cheeks",
+        "Deep cough sputum, buccal after lunch, throat after antibiotics",
+        "Deep cough sputum, inner cheek buccal, tonsils for throat",
+        "Sputum at bedtime, buccal on the gums, throat on the uvula"
+      ],
+      "answer": 2,
+      "why": "Sputum is coughed deeply from the lungs, ideally first thing in the morning, not saliva from the mouth. A buccal swab rubs the inner cheek under kit rules about eating and brushing, and a throat swab rubs both tonsillar areas and the posterior pharynx while avoiding tongue, teeth, and gums.",
+      "wrong": [
+        "Saliva and tongue flora are exactly what these specimens must avoid.",
+        "Food and antibiotics before collection can ruin buccal and culture results.",
+        null,
+        "Morning sputum is richest, and gums and uvula are the wrong surfaces."
+      ]
+    },
+    {
+      "id": "cpt5-q30",
+      "chapter": "cpt5",
+      "subject": "phlebotomy",
+      "q": "A patient takes home a stool kit and a semen analysis cup. Which instructions pair correctly?",
+      "choices": [
+        "Stool clear of urine and toilet water; semen in within an hour",
+        "Stool scooped from toilet water; semen refrigerated overnight",
+        "Stool with urine is fine; semen in a regular condom is fine",
+        "Both can wait a week if the cups are sealed tightly"
+      ],
+      "answer": 0,
+      "why": "Stool is caught in a clean dry container without urine, toilet water, or paper, following kit rules for occult blood or culture. Semen analysis usually follows 2 to 7 days of abstinence, the whole ejaculate in the lab container without lubricant, kept near body temperature and delivered within about an hour.",
+      "wrong": [
+        null,
+        "Toilet water contaminates stool, and cold delay kills sperm motility.",
+        "Urine interferes with stool tests, and condom powders harm sperm.",
+        "Bacteria, blood, and sperm all change with time; kits state real limits."
+      ]
+    },
+    {
+      "id": "cpt6-q18",
+      "chapter": "cpt6",
+      "subject": "phlebotomy",
+      "q": "A lab defines turnaround time as receipt to verified result. A tube was collected at 08:40, received at 09:12, and verified at 10:03 against a 60-minute target. What is reported?",
+      "choices": [
+        "83 minutes, so the target was missed by 23",
+        "51 minutes, so the target was met by 9",
+        "32 minutes, so the target was met by 28",
+        "71 minutes, so the target was missed by 11"
+      ],
+      "answer": 1,
+      "why": "From receipt at 09:12 to verification at 10:03 is 51 minutes. Other labs may define the start and end points differently, so use the stated policy.",
+      "wrong": [
+        "Eighty-three minutes starts at collection, not at the receipt time this lab uses.",
+        null,
+        "Thirty-two minutes is only collection to receipt, before testing and verification.",
+        "The receipt-to-verified interval is 51 minutes, not 71 minutes."
+      ]
+    },
+    {
+      "id": "cpt6-q19",
+      "chapter": "cpt6",
+      "subject": "phlebotomy",
+      "q": "Following a validated procedure, you mix 0.25 mL of a labeled serum aliquot with 0.75 mL of diluent. The diluted specimen reads 40 units. What are the dilution and corrected result?",
+      "choices": [
+        "1:3 dilution and a corrected result of 120",
+        "1:5 dilution and a corrected result of 200",
+        "1:4 dilution, corrected result of 160",
+        "3:4 dilution and a corrected result of 53"
+      ],
+      "answer": 2,
+      "why": "The total volume is 1.00 mL, so 0.25 mL in 1.00 mL is a 1:4 dilution. Multiply the reading by 4 to get 160, when the procedure allows this correction.",
+      "wrong": [
+        "That compares specimen with diluent only and forgets specimen in the total volume.",
+        "A 1:5 dilution would need 0.25 mL brought to 1.25 mL total.",
+        null,
+        "Three quarters is the diluent fraction, not the specimen dilution factor."
+      ]
+    },
+    {
+      "id": "cpt6-q20",
+      "chapter": "cpt6",
+      "subject": "phlebotomy",
+      "q": "A centrifuge tube broke. The run was stopped, the lid stayed closed for the spill wait, and decontamination is finished. What must happen next?",
+      "choices": [
+        "Hold affected tubes and clear it per policy",
+        "Rinse every intact label and rerun the whole load at once",
+        "Resume routine runs as soon as the bowl looks dry inside",
+        "Relabel the intact tubes from memory and release them all"
+      ],
+      "answer": 0,
+      "why": "The immediate spill response is not the finish. Potentially affected specimens stay held until the laboratory decides what is still valid, identity is verified rather than guessed, and the centrifuge is inspected and cleared for use under policy, with the incident documented.",
+      "wrong": [
+        null,
+        "Rinsing can destroy labels, and a rerun does not prove a contaminated or damaged specimen is still valid.",
+        "Looking dry is not clearance; the rotor and buckets still need the inspection and release policy requires.",
+        "Identity is never rebuilt from memory after a spill; unverifiable tubes are recollected."
+      ]
+    },
+    {
+      "id": "cpt6-q21",
+      "chapter": "cpt6",
+      "subject": "phlebotomy",
+      "q": "One tray holds ammonia, lactate, bilirubin, and cold agglutinin specimens. Which handling plan fits all four?",
+      "choices": [
+        "Warm the ammonia and lactate, ice the agglutinin, expose bilirubin",
+        "Ice all four tubes together and wrap the whole tray in foil",
+        "Keep all four at room temperature until the routine batch runs",
+        "Ice ammonia/lactate, shield bilirubin, agglutinin at 37 C"
+      ],
+      "answer": 3,
+      "why": "Ammonia and lactate are commonly chilled and processed promptly, bilirubin is protected from light, and a cold agglutinin specimen stays at 37 C until serum separation. The test directory controls details.",
+      "wrong": [
+        "That reverses the temperature needs and lets light degrade bilirubin.",
+        "Cooling a cold agglutinin specimen before separation can remove the antibody being measured.",
+        "Room temperature delay can change ammonia and lactate and exposes bilirubin.",
+        null
+      ]
+    },
+    {
+      "id": "cpt6-q22",
+      "chapter": "cpt6",
+      "subject": "phlebotomy",
+      "q": "You are sending a liquid plasma aliquot to a reference laboratory. Which package is built correctly?",
+      "choices": [
+        "Tube in a paper envelope, requisition taped over the cap",
+        "Tube loose in a rigid box, absorbent pad outside the box",
+        "Leakproof tube and secondary, absorbent, rigid outer",
+        "Leakproof tube inside the requisition, then a padded mailer"
+      ],
+      "answer": 2,
+      "why": "Liquid specimens use a leakproof primary container, absorbent material, a leakproof secondary container, and rigid outer packaging. Paperwork and required marks go where shipping rules and the reference lab direct.",
+      "wrong": [
+        "Paper and tape do not contain a leak or protect the tube from crushing.",
+        "A loose tube can break, and absorbent outside the box cannot contain a leak.",
+        null,
+        "A requisition is not leakproof secondary packaging, and a mailer is not rigid."
+      ]
+    },
+    {
+      "id": "cpt6-q23",
+      "chapter": "cpt6",
+      "subject": "phlebotomy",
+      "q": "During accessioning, a tube label and requisition share a name but show different birth dates. Your gloves are soiled. What should you do?",
+      "choices": [
+        "Hold testing, change gloves, clean hands, and resolve identity",
+        "Accession the name now and correct the birth date after testing",
+        "Copy the requisition birth date onto a fresh tube label at once",
+        "Use the room number to decide which birth date must be correct"
+      ],
+      "answer": 0,
+      "why": "A mismatch stops accessioning and testing until identity is resolved with the collector or care team under policy. Remove soiled gloves and perform hand hygiene before clean work.",
+      "wrong": [
+        null,
+        "Testing first can attach a result to the wrong patient.",
+        "Relabeling by assumption hides the mismatch instead of proving identity.",
+        "A room number is not a patient identifier and can change."
+      ]
+    },
+    {
+      "id": "cpt6-q24",
+      "chapter": "cpt6",
+      "subject": "phlebotomy",
+      "q": "Breakfast starts at 07:35 and ends at 07:55. An infusion ends at 11:10, its peak is ordered 30 minutes later, and the next dose is at 17:00. Which schedule is right?",
+      "choices": [
+        "Postprandial 09:55, peak 11:10, trough just after 17:00",
+        "Postprandial 09:35, peak 11:10, trough just before 17:00 dose",
+        "Postprandial 09:55, peak 11:40, trough just after 17:00",
+        "Postprandial 09:35, peak 11:40, trough just before 17:00"
+      ],
+      "answer": 3,
+      "why": "A 2-hour postprandial time is counted from the beginning of the meal, the ordered peak is 30 minutes after the infusion ends, and a trough is drawn just before the next dose. Drug timing still follows the specific order.",
+      "wrong": [
+        "That counts the meal from its end, skips the peak interval, and draws the trough late.",
+        "The meal and trough times fit, but 11:10 is the infusion end, not 30 minutes later.",
+        "The peak fits, but the meal is counted from its end and the trough is late.",
+        null
+      ]
+    },
+    {
+      "id": "cpt6-q25",
+      "chapter": "cpt6",
+      "subject": "phlebotomy",
+      "q": "An unpreserved urine culture will be delayed, blood culture bottles are ready, and a capped routine tube is approved for the pneumatic system. Which plan is best?",
+      "choices": [
+        "Refrigerate all three, then tube them together in one carrier",
+        "Refrigerate urine, cultures room temperature promptly, tube routine",
+        "Leave urine warm, refrigerate cultures, and hand carry routine",
+        "Freeze the urine, tube the bottles loose, and chill the routine"
+      ],
+      "answer": 1,
+      "why": "Delayed unpreserved urine is refrigerated or placed in preservative, blood cultures stay at room temperature and go promptly, and only validated, capped specimens in leakproof carriers use a pneumatic tube.",
+      "wrong": [
+        "Blood culture bottles should not be refrigerated, and unlike specimens may not travel together.",
+        null,
+        "Warm urine lets bacteria multiply, while cold can harm blood culture recovery.",
+        "Freezing urine and sending bottles loose can ruin specimens and create a leak risk."
+      ]
+    },
+    {
+      "id": "cpt6-q26",
+      "chapter": "cpt6",
+      "subject": "phlebotomy",
+      "q": "Which set needs chain-of-custody seals and transfer signatures because each was ordered for a legal or workplace purpose?",
+      "choices": [
+        "Forensic blood, workplace urine, legal neonatal meconium",
+        "Routine bilirubin, fasting glucose, and a newborn blood spot",
+        "Blood cultures, a lipid panel, and an inpatient urine culture",
+        "A blood count, type and screen, and a timed antibiotic level"
+      ],
+      "answer": 0,
+      "why": "The purpose and order decide custody needs. Forensic, workplace drug, and legally ordered neonatal specimens need tamper-evident seals and a documented record of every transfer.",
+      "wrong": [
+        null,
+        "These routine clinical tests need careful identification, not legal custody by default.",
+        "These are clinical specimens unless a legal order adds custody requirements.",
+        "Timing and transfusion checks matter here, but they are not custody by default."
+      ]
+    },
+    {
+      "id": "cpt6-q27",
+      "chapter": "cpt6",
+      "subject": "phlebotomy",
+      "q": "A barcode will not scan, an RFID tote reads a nearby tube, and a coworker offers their LIS password. What is the right move?",
+      "choices": [
+        "Accept the RFID read and finish under the coworker login",
+        "Type the room number into the EMR and skip the LIS check",
+        "Print a new barcode from the nearest order on the screen",
+        "Use your login and verify two identifiers before work"
+      ],
+      "answer": 3,
+      "why": "Barcodes and radio-frequency identification support, but never replace, patient identification. Use only your own credentials and resolve the unreadable label under policy.",
+      "wrong": [
+        "A nearby tube may be another patient's, and shared passwords destroy accountability.",
+        "A room number is not an identifier, and the record still needs the right specimen.",
+        "The nearest order is a guess and can mislabel the specimen.",
+        null
+      ]
+    },
+    {
+      "id": "cpt6-q28",
+      "chapter": "cpt6",
+      "subject": "phlebotomy",
+      "q": "A point-of-care meter gets a new strip lot, but the lot code on screen is old and no quality control is logged. A patient is waiting. What comes first?",
+      "choices": [
+        "Test the patient now and enter the new lot code afterward",
+        "Match the lot, check expiry, and pass required quality control",
+        "Run the patient twice and average the two meter readings",
+        "Use strips from an open vial because they worked last week"
+      ],
+      "answer": 1,
+      "why": "Follow the manufacturer instructions: correct lot coding, in-date and properly stored strips, and required quality control that passes before patient testing.",
+      "wrong": [
+        "A result made with the wrong lot setup cannot be fixed by paperwork later.",
+        null,
+        "Repeating an unchecked system can repeat the same error twice.",
+        "Past performance does not prove today's strips, storage, or meter are acceptable."
+      ]
+    },
+    {
+      "id": "cpt6-q29",
+      "chapter": "cpt6",
+      "subject": "phlebotomy",
+      "q": "You phone a critical potassium of 6.8, and the receiver reads back 5.8. What completes the notification safely?",
+      "choices": [
+        "Accept it because the patient name and test were correct",
+        "Send a routine message and close the critical value task",
+        "Correct it, get an accurate read-back, and document details",
+        "Ask the receiver to initial the chart at the end of shift"
+      ],
+      "answer": 2,
+      "why": "The value must be corrected and read back accurately. Document the result, receiver, caller, and date and time, plus any failed attempts or escalation required by policy.",
+      "wrong": [
+        "The wrong number can change treatment even when the patient is right.",
+        "A routine message does not replace direct, confirmed critical notification.",
+        null,
+        "A later initial does not prove the correct value was understood in time."
+      ]
+    },
+    {
+      "id": "cpt6-q30",
+      "chapter": "cpt6",
+      "subject": "phlebotomy",
+      "q": "A blood count tube is clotted, potassium serum is grossly hemolyzed, one test is QNS, and another arrived in the wrong tube. What is the sound response?",
+      "choices": [
+        "Remove the clot, dilute the short tube, and pour off the rest",
+        "Spin everything longer so the analyzer can accept each tube",
+        "Combine leftover specimens until every test has enough volume",
+        "Reject or recollect each affected test by lab policy"
+      ],
+      "answer": 3,
+      "why": "Clots, gross hemolysis for potassium, quantity not sufficient, and a wrong additive can each invalidate a test. Document the reason and arrange recollection; acceptable limits are test and policy specific.",
+      "wrong": [
+        "Removing clots, unapproved dilution, and pouring between additives create false results.",
+        "Longer centrifugation cannot undo clotting, hemolysis, low volume, or wrong additive.",
+        "Combining specimens can mix additives, patients, or collection times.",
+        null
+      ]
+    },
+    {
+      "id": "cpt7-q09",
+      "chapter": "cpt7",
+      "subject": "phlebotomy",
+      "q": "The tourniquet has been on for nearly a minute, the arm is cold, and no vein is palpable. What is the safest reset?",
+      "choices": [
+        "Keep it tight, have the patient pump the fist, and palpate for another minute",
+        "Release it, warm and lower the arm, then palpate both arms before choosing",
+        "Tighten it, choose the deepest basilic area, and probe gently after entry there",
+        "Leave it on under a warm pack, then use the first vein that becomes visible"
+      ],
+      "answer": 1,
+      "why": "A tourniquet is limited to about one minute. Release it, use warmth and gravity, and select by feel rather than probing or fist pumping.",
+      "wrong": [
+        "Prolonged stasis and fist pumping can distort results, especially potassium.",
+        null,
+        "The basilic area is near artery and nerve, and blind probing risks injury.",
+        "Heat does not make prolonged tourniquet time safe, and visibility is not enough."
+      ]
+    },
+    {
+      "id": "cpt7-q10",
+      "chapter": "cpt7",
+      "subject": "phlebotomy",
+      "q": "After a near-faint the needle is out and the patient, reclined, feels better in two minutes and wants to stand and drive home now. What is safest?",
+      "choices": [
+        "Let them stand quickly and drive home if the gauze stays dry",
+        "Finish the remaining tubes with them standing at the counter",
+        "Send them to the waiting room alone until the room stops moving",
+        "Keep them reclined, observed, and cleared before standing"
+      ],
+      "answer": 3,
+      "why": "Syncope symptoms can return when a patient stands too soon. Keep them reclined and observed, notify the clinician under facility policy, raise them gradually only when cleared, and document the event; driving waits for that clearance, and any redraw is a separate decision.",
+      "wrong": [
+        "A dry gauze says nothing about fall risk, and driving minutes after a near-faint is unsafe.",
+        "Standing for more tubes invites a second, harder fall; the draw does not resume this way.",
+        "Alone and upright is exactly how a recurrence becomes an injury. They stay observed.",
+        null
+      ]
+    },
+    {
+      "id": "cpt7-q11",
+      "chapter": "cpt7",
+      "subject": "phlebotomy",
+      "q": "A patient taking an anticoagulant develops a rapidly expanding swelling while a citrate tube is half full. What should you do?",
+      "choices": [
+        "Stop the draw, hold firm pressure with the arm straight, reassess, and report it",
+        "Bend the elbow tightly over gauze, add ice, and finish the tube from that same site at once",
+        "Advance the needle slightly to reenter the vein, then slow the tube filling",
+        "Release the tourniquet, keep drawing into a smaller tube, and watch the area"
+      ],
+      "answer": 0,
+      "why": "An expanding hematoma ends that attempt. Direct pressure with a straight arm, reassessment, and reporting matter more; an underfilled citrate tube also has the wrong ratio.",
+      "wrong": [
+        null,
+        "Bending the elbow can let blood collect in tissue, and the site should not be reused.",
+        "Advancing through a hematoma can enlarge the injury and gives a poor specimen.",
+        "Continuing the draw can expand the hematoma, especially with anticoagulation."
+      ]
+    },
+    {
+      "id": "cpt7-q12",
+      "chapter": "cpt7",
+      "subject": "phlebotomy",
+      "q": "After you remove the needle for electric pain, tingling into the fingers persists. What is the best next plan?",
+      "choices": [
+        "Try the same arm lower down once the tingling feels a little less intense",
+        "Reassure the patient it always resolves, finish the labels, and discharge them today",
+        "Notify the clinician, document the symptoms, avoid that arm, and arrange follow up",
+        "Apply a tourniquet again to see whether pressure changes the tingling pattern"
+      ],
+      "answer": 2,
+      "why": "Persistent tingling may indicate nerve contact or injury. It needs clinical notification, clear documentation, and follow up, not another attempt in that arm.",
+      "wrong": [
+        "Another stick in the affected arm could worsen symptoms and confuse assessment.",
+        "Nerve symptoms do not always resolve immediately and should not be dismissed.",
+        null,
+        "Reapplying pressure is not a phlebotomy test for nerve injury."
+      ]
+    },
+    {
+      "id": "cpt7-q13",
+      "chapter": "cpt7",
+      "subject": "phlebotomy",
+      "q": "Bright red blood pulses rapidly into the first tube and a swelling begins. The patient takes a blood thinner. What fits?",
+      "choices": [
+        "Loosen the tourniquet, redirect the needle, and continue if the flow darkens",
+        "Finish all remaining tubes quickly, then use ordinary pressure for just one minute total",
+        "Remove the tube, bend the arm, and send the specimen as a routine venous draw",
+        "Remove the needle, hold prolonged firm pressure, assess the site, and notify the team"
+      ],
+      "answer": 3,
+      "why": "Pulsing bright red blood suggests arterial puncture. Stop, apply prolonged firm pressure until bleeding is controlled per policy, reassess, and notify the team.",
+      "wrong": [
+        "Redirecting an arterial puncture can enlarge the injury.",
+        "More tubes and brief pressure risk a large hematoma, especially with a blood thinner.",
+        "Bending the arm is poor pressure, and the specimen must not be misrepresented.",
+        null
+      ]
+    },
+    {
+      "id": "cpt7-q14",
+      "chapter": "cpt7",
+      "subject": "phlebotomy",
+      "q": "A fresh tube has vacuum, there is no swelling, and still no blood flows after entry. What is the limited safe response?",
+      "choices": [
+        "Sweep the needle side to side under the skin until a clear flash of blood appears",
+        "Make one small trained depth or bevel adjustment, then stop if no flow returns",
+        "Push steadily deeper toward the pulse, then withdraw slowly with a large tube attached",
+        "Retighten the tourniquet and ask for repeated fist pumping to force the blood flow"
+      ],
+      "answer": 1,
+      "why": "After equipment checks, only a small adjustment within training is reasonable. If flow does not return, stop and reassess rather than probing.",
+      "wrong": [
+        "Side to side probing risks nerves, arteries, and hematoma.",
+        null,
+        "Going deeper toward a pulse is dangerous, and more vacuum does not fix placement.",
+        "Fist pumping and prolonged stasis distort results and do not safely locate a vein."
+      ]
+    },
+    {
+      "id": "cpt7-q15",
+      "chapter": "cpt7",
+      "subject": "phlebotomy",
+      "q": "A fragile hand vein gives a brief flow, then collapses under a large evacuated tube. What is the best retry plan?",
+      "choices": [
+        "Use a tighter tourniquet and the same large tube so vacuum overcomes the collapse",
+        "Ask the patient to pump the fist hard while you squeeze above the puncture",
+        "Stop, then use a smaller volume or gentle syringe draw at another suitable vein",
+        "Shake the partly filled tube to mix it, then top it up from a second puncture"
+      ],
+      "answer": 2,
+      "why": "Excess vacuum can collapse a fragile vein. A smaller volume system or gentle syringe technique at a suitable new site protects vein and specimen.",
+      "wrong": [
+        "More pressure and vacuum make collapse and injury more likely.",
+        "Pumping and squeezing can hemolyze blood and distort potassium.",
+        null,
+        "Shaking causes hemolysis, and combining punctures in one tube is not acceptable practice."
+      ]
+    },
+    {
+      "id": "cpt7-q16",
+      "chapter": "cpt7",
+      "subject": "phlebotomy",
+      "q": "Dextrose is infusing in the left arm, the right arm is in a cast, and a vein below the infusion is available. What should happen?",
+      "choices": [
+        "Ask the nurse to pause it per policy, draw below the site, and document the fluid",
+        "Turn the pump off yourself, draw above the site, and restart it when finished",
+        "Leave it running, draw above the site, and discard the first tube as a rinse",
+        "Collect from the infusion tubing, then note that the cast left no other choice today"
+      ],
+      "answer": 0,
+      "why": "The opposite arm is preferred. If the infusion arm is unavoidable, nursing manages the infusion, collection is generally below the site after the policy wait, and the fluid and site are documented.",
+      "wrong": [
+        null,
+        "Phlebotomists do not independently adjust infusion pumps, and above the site risks contamination.",
+        "Running dextrose can dilute blood and falsely raise glucose despite a discard.",
+        "Tubing blood is contaminated by infusate and is outside routine phlebotomy scope."
+      ]
+    },
+    {
+      "id": "cpt7-q17",
+      "chapter": "cpt7",
+      "subject": "phlebotomy",
+      "q": "One arm has a dialysis fistula and the other is on the side of a mastectomy with lymph node removal. Veins look easy in both. What now?",
+      "choices": [
+        "Use a hand vein on the fistula side because it is below the dialysis access",
+        "Use the mastectomy side because surgery was years ago and the vein is large",
+        "Escalate to the provider and dialysis team for an approved collection plan",
+        "Choose a foot vein on your own because both arms have a reason to avoid them"
+      ],
+      "answer": 2,
+      "why": "Neither protected arm should be chosen unilaterally. The provider, dialysis team, and facility policy decide whether an exception or another access plan is appropriate.",
+      "wrong": [
+        "The whole fistula arm is protected unless the dialysis team directs otherwise.",
+        "Time since surgery does not by itself clear lymph node removal risk.",
+        null,
+        "Lower extremity collection usually needs specific approval and policy support."
+      ]
+    },
+    {
+      "id": "cpt7-q18",
+      "chapter": "cpt7",
+      "subject": "phlebotomy",
+      "q": "A frightened 9 kilogram child has orders that would fill several adult tubes and may exceed the weight limit. What is best?",
+      "choices": [
+        "Fill the adult tubes because the laboratory can discard any blood it does not need later",
+        "Check the limit with the laboratory, prioritize microvolumes, and use a comfort hold",
+        "Skip the complete blood count on your own and collect only the largest chemistry tube",
+        "Restrain the child alone for speed, then decide afterward which tubes were truly essential"
+      ],
+      "answer": 1,
+      "why": "Children have weight based volume limits to prevent iatrogenic anemia. The laboratory helps prioritize and reduce volume, and a caregiver comfort hold is safer than force.",
+      "wrong": [
+        "Blood already removed cannot be returned, so extra volume is the harm.",
+        null,
+        "Test priority is a laboratory and clinical decision, not a silent collector choice.",
+        "Solo restraint risks injury and does nothing to solve the volume limit."
+      ]
+    },
+    {
+      "id": "cpt7-q19",
+      "chapter": "cpt7",
+      "subject": "phlebotomy",
+      "q": "An older adult has fragile rolling veins, thin skin, and latex and adhesive allergies. Which setup fits best?",
+      "choices": [
+        "A tight latex tourniquet, firm skin pull, large tube, and adhesive pressure dressing",
+        "Alcohol soaked gauze under the tourniquet, a deep stick, and tape over the site",
+        "No tourniquet or anchor at all, repeated probing, and a bandage once flow stops",
+        "Latex free supplies, gentle anchor, winged set, and gauze pressure without adhesive"
+      ],
+      "answer": 3,
+      "why": "Allergy safe supplies, gentle anchoring, a winged set with modest vacuum, and nonadhesive pressure suit fragile skin and rolling veins.",
+      "wrong": [
+        "Latex, adhesive, tight pressure, and large vacuum all work against this patient.",
+        "Wet alcohol and a deep stick increase injury, and tape ignores the allergy.",
+        "No anchor lets the vein roll, and probing is never the solution.",
+        null
+      ]
+    },
+    {
+      "id": "cpt7-q20",
+      "chapter": "cpt7",
+      "subject": "phlebotomy",
+      "q": "Blood cultures, citrate, serum, and EDTA are ordered, and antibiotics are due. Which sequence protects all of them?",
+      "choices": [
+        "Antisepsis and dry, cultures first before antibiotics if no urgent delay, then citrate, serum, EDTA",
+        "Citrate first to protect clotting, antibiotics next, then cultures, serum, and EDTA afterward",
+        "EDTA first while flow is strongest, cultures second, then serum and citrate at the end",
+        "Serum first, cultures through the same holder next, then EDTA before the citrate tube"
+      ],
+      "answer": 0,
+      "why": "Cultures need strict antisepsis, adequate volume, and collection before antibiotics when possible without delaying urgent therapy. The venous order then continues citrate, serum, heparin if ordered, EDTA, gray.",
+      "wrong": [
+        null,
+        "A tube before cultures risks contamination, and antibiotics first can reduce culture yield.",
+        "EDTA carryover can spoil later tubes, and cultures lose sterility protection.",
+        "Serum first compromises culture sterility, and EDTA before citrate can distort clotting."
+      ]
+    },
+    {
+      "id": "cpt7-q21",
+      "chapter": "cpt7",
+      "subject": "phlebotomy",
+      "q": "A patient ate breakfast before fasting tests, but a drug trough is due now before the next dose. What should you do?",
+      "choices": [
+        "Cancel everything until tomorrow so all of the specimens can travel together",
+        "Draw everything now and mark the whole set fasting because the order says so",
+        "Collect the trough on schedule, clarify the fasting tests, and document the meal",
+        "Delay the trough until the fasting tests are valid, even if the dose is given first"
+      ],
+      "answer": 2,
+      "why": "The timed trough should not be sacrificed for a fasting problem. Collect it correctly and let the laboratory or provider decide whether fasting tests are redrawn, rescheduled, or reported with the meal noted.",
+      "wrong": [
+        "Cancelling the trough loses a time critical level that food did not invalidate.",
+        "Calling a fed specimen fasting misrepresents it and can mislead care.",
+        null,
+        "After the dose it is no longer a trough, however valid the fasting tests become."
+      ]
+    },
+    {
+      "id": "cpt7-q22",
+      "chapter": "cpt7",
+      "subject": "phlebotomy",
+      "q": "Two confused roommates have similar names, and the wristband birth date does not match the order. What is the safe move?",
+      "choices": [
+        "Ask the roommate which bed is correct, then draw using the order labels",
+        "Use the room and bed number as identifiers because the schedule is current",
+        "Draw now and let the laboratory match the specimen by exact collection time later",
+        "Stop until nursing or registration resolves the wristband and order mismatch"
+      ],
+      "answer": 3,
+      "why": "Identification must be resolved before puncture with two identifiers. Room, bed, schedule, and another confused patient are not substitutes.",
+      "wrong": [
+        "A confused roommate cannot verify identity.",
+        "Rooms and beds change and are never patient identifiers.",
+        "Collection time cannot prove whose blood is in the tube.",
+        null
+      ]
+    },
+    {
+      "id": "cpt7-q23",
+      "chapter": "cpt7",
+      "subject": "phlebotomy",
+      "q": "After transport, you realize two routine patients' tube sets may have swapped labels. You think you remember which is which. What now?",
+      "choices": [
+        "Swap the labels back from memory and initial the correction on both sets",
+        "Notify the laboratory, quarantine and recollect per policy, and report the incident",
+        "Test both and assign them by whichever results look closer to prior values",
+        "Relabel only the set you feel sure about and discard the other set without any report"
+      ],
+      "answer": 1,
+      "why": "Once identity is uncertain, memory and result matching cannot restore it. The laboratory controls quarantine or rejection, specimens are recollected, and the error is reported so the process can be fixed.",
+      "wrong": [
+        "Memory after transport is not positive identification.",
+        null,
+        "Results can change, and using them to name a specimen is circular and unsafe.",
+        "Confidence is not certainty, and hiding the event prevents correction."
+      ]
+    },
+    {
+      "id": "cpt7-q24",
+      "chapter": "cpt7",
+      "subject": "phlebotomy",
+      "q": "A hemolyzed specimen gave a critical potassium and a redraw is ordered from a small vein. Which technique gives it the best chance?",
+      "choices": [
+        "Dry site, suitable gauge, gentle flow and transfer, gentle inversions, prompt delivery",
+        "Very small needle, hard syringe pull, fist pumping, and vigorous tube shaking",
+        "Wet alcohol, prolonged tourniquet, forced syringe transfer, and a delayed trip",
+        "Large vacuum tube, probing for faster flow, and topping up from another stick"
+      ],
+      "answer": 0,
+      "why": "Hemolysis releases potassium from red cells. A dry site, appropriate gauge, gentle collection and transfer, gentle mixing, and prompt handling reduce a repeat false critical value.",
+      "wrong": [
+        null,
+        "Narrow bore shear, hard pulling, pumping, and shaking all promote hemolysis.",
+        "Wet antiseptic, stasis, forced transfer, and delay all damage the specimen.",
+        "Excess vacuum and probing hemolyze blood, and punctures are not combined."
+      ]
+    },
+    {
+      "id": "cpt7-q25",
+      "chapter": "cpt7",
+      "subject": "phlebotomy",
+      "q": "A cold, crying infant needs a capillary blood gas and EDTA microtube. Which approach best protects the results?",
+      "choices": [
+        "Puncture the back of the heel at once and milk it hard so crying ends sooner",
+        "Warm and calm if possible, use a safe heel area, wipe the first drop, avoid milking, gas first",
+        "Collect EDTA first, scrape blood from the skin, and squeeze until the gas tube fills",
+        "Use a fingertip, leave alcohol wet for flow, and layer drops until both tubes look full"
+      ],
+      "answer": 1,
+      "why": "Warming improves capillary flow, the medial or lateral plantar heel avoids bone, the first drop is wiped, and milking is avoided. Blood gases come before EDTA in capillary order.",
+      "wrong": [
+        "The posterior heel risks bone injury, and milking adds tissue fluid and hemolysis.",
+        null,
+        "Gases go first, and scraping or squeezing damages the specimen.",
+        "Infant fingertips and wet alcohol are unsafe, and layering is poor collection."
+      ]
+    },
+    {
+      "id": "cpt7-q26",
+      "chapter": "cpt7",
+      "subject": "phlebotomy",
+      "q": "A contact precautions sign for Clostridioides difficile says gown, gloves, and soap and water. How do you collect?",
+      "choices": [
+        "Wear a respirator only, take the full tray in, and use alcohol rub on leaving",
+        "Use gloves alone, set tubes on the bed, and carry them out in a pocket",
+        "Gown and gloves, minimal supplies, bag the specimen, wash with soap and water",
+        "Skip precautions because blood is inside closed tubes and the draw will be brief"
+      ],
+      "answer": 2,
+      "why": "Follow the room sign and facility policy: gown and gloves, minimal supplies, safe specimen bagging, careful removal of protective equipment, and soap and water where required.",
+      "wrong": [
+        "A respirator does not replace contact precautions, and the sign requires washing.",
+        "Gloves alone and bed or pocket transport spread contamination.",
+        null,
+        "Closed tubes do not protect hands, clothing, or equipment from the room."
+      ]
+    },
+    {
+      "id": "cpt7-q27",
+      "chapter": "cpt7",
+      "subject": "phlebotomy",
+      "q": "The safety device fails and a used needle sticks your finger just after the draw. What is the right sequence?",
+      "choices": [
+        "Secure the patient and sharps, wash with soap and water, report, and seek urgent evaluation",
+        "Squeeze the wound hard, pour bleach on it, finish the shift, and report tomorrow",
+        "Recap the needle carefully, change gloves, and decide later whether it broke skin",
+        "Ask the patient about infections, skip occupational health if they say they are healthy"
+      ],
+      "answer": 0,
+      "why": "Make the scene safe, wash promptly with soap and water, and report at once for urgent occupational health evaluation because preventive treatment can be time sensitive.",
+      "wrong": [
+        null,
+        "Squeezing and bleach are not recommended, and delay can miss treatment windows.",
+        "Recapping risks another stick, and any possible exposure needs reporting.",
+        "A patient's reassurance does not replace confidential exposure evaluation."
+      ]
+    },
+    {
+      "id": "cpt7-q28",
+      "chapter": "cpt7",
+      "subject": "phlebotomy",
+      "q": "You arrive for a trough level and learn the antibiotic dose started 15 minutes ago. What should happen?",
+      "choices": [
+        "Draw it now and record the scheduled trough time so the result is not rejected later",
+        "Wait one hour, draw it then, and label it trough because the dose is finished",
+        "Discard the order quietly because a level after the dose can never be useful",
+        "Pause it, notify the laboratory or provider, and document dose and actual times"
+      ],
+      "answer": 3,
+      "why": "After the dose begins it is not a trough. The clinical team decides whether a differently timed level is wanted, with dose and collection times documented honestly.",
+      "wrong": [
+        "Backdating a collection is falsification and can cause a wrong dose decision.",
+        "An hour after a dose is still not just before the next dose.",
+        "The team may still want a timed level, and silent cancellation hides the problem.",
+        null
+      ]
+    },
+    {
+      "id": "cpt7-q29",
+      "chapter": "cpt7",
+      "subject": "phlebotomy",
+      "q": "A capable adult withdraws consent after the tourniquet is placed, while family members urge you to continue. What fits?",
+      "choices": [
+        "Continue because the family agrees and the tourniquet means the draw has started",
+        "Remove the tourniquet, listen, notify the care team, and document the refusal",
+        "Distract the patient with conversation and insert the needle before they notice",
+        "Ask family to hold the arm still, then collect only the most urgent tube"
+      ],
+      "answer": 1,
+      "why": "Consent can be withdrawn at any point. A capable adult's refusal stops the draw; explore concerns without pressure, notify the team, and document.",
+      "wrong": [
+        "Family agreement and a tourniquet do not override the patient.",
+        null,
+        "A surprise stick after refusal violates consent and trust.",
+        "Holding a refusing capable adult for a routine draw is not acceptable."
+      ]
+    },
+    {
+      "id": "cpt7-q30",
+      "chapter": "cpt7",
+      "subject": "phlebotomy",
+      "q": "A legal blood alcohol specimen is ordered and an officer is waiting to receive it. Which chain is defensible?",
+      "choices": [
+        "Alcohol prep, prelabelled tubes, and a verbal handoff because the officer watched",
+        "Collect first, sign blank custody forms later, and seal the kit at the laboratory",
+        "Verify identity, use approved nonalcohol prep, seal and sign, and document every handoff",
+        "Give the officer an extra unlabeled tube as a backup in case the seal is questioned"
+      ],
+      "answer": 2,
+      "why": "Legal collection follows the kit and policy exactly: positive identification, approved preparation, intact seals, signatures, and a documented transfer for every handler.",
+      "wrong": [
+        "Alcohol prep may violate the kit, and watching is not a documented handoff.",
+        "Blank signatures and late sealing break custody.",
+        null,
+        "An unlabeled backup tube destroys identity and custody rather than protecting them."
+      ]
     }
   ],
   "glossary": [
@@ -4847,6 +7090,463 @@ window.QUIZ_DATA = {
       "full": "",
       "def": "Extra chest views, V7 to V9, recorded from the back to examine the heart's posterior wall.",
       "example": "A clinician may order posterior leads after the standard tracing."
+    },
+    {
+      "id": "hypertension",
+      "term": "hypertension",
+      "aliases": [],
+      "full": "hypertension",
+      "def": "Persistently high arterial blood pressure, judged from properly repeated readings.",
+      "example": "134 over 84 falls in stage 1 hypertension."
+    },
+    {
+      "id": "pulse-deficit",
+      "term": "pulse deficit",
+      "aliases": [],
+      "full": "pulse deficit",
+      "def": "Apical rate minus radial rate counted at the same time.",
+      "example": "92 apical and 78 radial give a pulse deficit of 14."
+    },
+    {
+      "id": "hematocrit",
+      "term": "hematocrit",
+      "aliases": [
+        "Hct"
+      ],
+      "full": "hematocrit",
+      "def": "The percentage of blood volume made up of red blood cells.",
+      "example": "4.2 milliliters of red cells in 10 is a hematocrit of 42 percent."
+    },
+    {
+      "id": "neutrophil",
+      "term": "neutrophil",
+      "aliases": [
+        "neutrophils"
+      ],
+      "full": "neutrophil",
+      "def": "The most numerous white blood cell, an early responder that engulfs bacteria.",
+      "example": "Neutrophils rise in many acute bacterial infections."
+    },
+    {
+      "id": "eosinophil",
+      "term": "eosinophil",
+      "aliases": [
+        "eosinophils"
+      ],
+      "full": "eosinophil",
+      "def": "A white blood cell active against parasites and in some allergic reactions.",
+      "example": "Eosinophils can rise sharply with parasitic worms."
+    },
+    {
+      "id": "platelet",
+      "term": "platelet",
+      "aliases": [
+        "platelets",
+        "thrombocyte"
+      ],
+      "full": "platelet",
+      "def": "A small marrow cell fragment that plugs injured vessels.",
+      "example": "Aspirin weakens platelet plug formation."
+    },
+    {
+      "id": "megakaryocyte",
+      "term": "megakaryocyte",
+      "aliases": [
+        "megakaryocytes"
+      ],
+      "full": "megakaryocyte",
+      "def": "A large bone marrow cell that sheds platelets.",
+      "example": "One megakaryocyte releases many platelets."
+    },
+    {
+      "id": "capillary-vessel",
+      "term": "capillary",
+      "aliases": [
+        "capillaries"
+      ],
+      "full": "capillary",
+      "def": "A one cell thick vessel where gases, nutrients, and wastes exchange.",
+      "example": "Oxygen leaves blood in tissue capillaries."
+    },
+    {
+      "id": "sepsis",
+      "term": "sepsis",
+      "aliases": [],
+      "full": "sepsis",
+      "def": "A life threatening body wide response to infection that can damage organs.",
+      "example": "New confusion with an infection can signal sepsis."
+    },
+    {
+      "id": "projection",
+      "term": "projection",
+      "aliases": [],
+      "full": "projection",
+      "def": "A defense mechanism that attributes your own feelings to other people.",
+      "example": "An angry patient insisting staff are furious may be using projection."
+    },
+    {
+      "id": "inflammation",
+      "term": "inflammation",
+      "aliases": [],
+      "full": "inflammation",
+      "def": "A tissue response to injury or infection with redness, heat, swelling, and pain.",
+      "example": "A hot, swollen puncture site shows inflammation."
+    },
+    {
+      "id": "asepsis",
+      "term": "asepsis",
+      "aliases": [],
+      "full": "asepsis",
+      "def": "Practices that reduce or eliminate microbes to prevent infection.",
+      "example": "Hand hygiene and skin antisepsis are medical asepsis."
+    },
+    {
+      "id": "exposure-control-plan",
+      "term": "exposure control plan",
+      "aliases": [
+        "ECP"
+      ],
+      "full": "exposure control plan",
+      "def": "An employer's written plan to eliminate or minimize worker exposure to blood and other potentially infectious materials.",
+      "example": "It is reviewed at least annually with frontline input on safer devices."
+    },
+    {
+      "id": "sharps-injury-log",
+      "term": "sharps injury log",
+      "aliases": [],
+      "full": "sharps injury log",
+      "def": "A confidential record of sharps injuries, including date, device type and brand, work area, and how the injury happened.",
+      "example": "Patterns in the log can reveal an unsafe device."
+    },
+    {
+      "id": "quality-assurance",
+      "term": "quality assurance",
+      "aliases": [
+        "QA"
+      ],
+      "full": "quality assurance",
+      "def": "System-wide review and improvement of a process, such as tracking hemolysis or glucose errors over time.",
+      "example": "Controls check today; quality assurance studies the pattern."
+    },
+    {
+      "id": "mrsa",
+      "term": "MRSA",
+      "aliases": [],
+      "full": "methicillin-resistant Staphylococcus aureus",
+      "def": "A staph bacterium resistant to methicillin-type antibiotics, commonly managed with contact precautions.",
+      "example": "Gown and gloves are worn on entering the room."
+    },
+    {
+      "id": "vre",
+      "term": "VRE",
+      "aliases": [],
+      "full": "vancomycin-resistant enterococcus",
+      "def": "Enterococcus bacteria resistant to vancomycin, commonly managed with contact precautions.",
+      "example": "Dedicated equipment helps limit spread."
+    },
+    {
+      "id": "c-difficile",
+      "term": "C. difficile",
+      "aliases": [
+        "Clostridioides difficile",
+        "C diff"
+      ],
+      "full": "Clostridioides difficile",
+      "def": "A spore-forming bacterium that can cause diarrhea; soap and water handwashing follows care under policy.",
+      "example": "Alcohol rub does not reliably remove its spores."
+    },
+    {
+      "id": "petechiae",
+      "term": "petechiae",
+      "aliases": [],
+      "full": "petechiae",
+      "def": "Tiny pinpoint red or purple spots from small amounts of blood under the skin.",
+      "example": "They may appear below a tourniquet."
+    },
+    {
+      "id": "basal-state",
+      "term": "basal state",
+      "aliases": [],
+      "full": "basal state",
+      "def": "The rested, fasting state, usually in the morning, used to standardize some laboratory results.",
+      "example": "A basal draw follows the laboratory's fasting instructions."
+    },
+    {
+      "id": "requisition",
+      "term": "requisition",
+      "aliases": [
+        "lab order"
+      ],
+      "full": "laboratory requisition",
+      "def": "The order record naming the patient, ordering clinician, tests, timing, and special collection instructions.",
+      "example": "Missing identifiers are resolved before collection."
+    },
+    {
+      "id": "specific-gravity",
+      "term": "specific gravity",
+      "aliases": [],
+      "full": "urine specific gravity",
+      "def": "A measure of how concentrated urine is compared with water.",
+      "example": "First-morning urine is usually more concentrated."
+    },
+    {
+      "id": "neutropenic",
+      "term": "neutropenic",
+      "aliases": [
+        "neutropenia"
+      ],
+      "full": "neutropenic",
+      "def": "Having too few neutrophils, a key infection-fighting white blood cell, so infection risk is high.",
+      "example": "Ill staff should not draw a neutropenic patient."
+    },
+    {
+      "id": "vein-visualization",
+      "term": "vein visualization",
+      "aliases": [
+        "transillumination"
+      ],
+      "full": "vein visualization",
+      "def": "Approved light or ultrasound technology used by trained staff to help locate veins.",
+      "example": "It supplements, and does not replace, palpation and policy."
+    },
+    {
+      "id": "apheresis",
+      "term": "apheresis",
+      "aliases": [],
+      "full": "apheresis",
+      "def": "Separating blood, keeping one component such as platelets, and returning the rest to the donor.",
+      "example": "Platelet apheresis returns most red cells."
+    },
+    {
+      "id": "autologous",
+      "term": "autologous",
+      "aliases": [],
+      "full": "autologous",
+      "def": "Blood a patient donates ahead of time for their own use.",
+      "example": "Unused autologous units are discarded."
+    },
+    {
+      "id": "bevel",
+      "term": "bevel",
+      "aliases": [],
+      "full": "bevel",
+      "def": "The slanted opening at a needle tip.",
+      "example": "Enter a vein bevel up."
+    },
+    {
+      "id": "lumen",
+      "term": "lumen",
+      "aliases": [],
+      "full": "lumen",
+      "def": "The hollow channel inside a needle or vessel.",
+      "example": "A narrow lumen raises hemolysis risk."
+    },
+    {
+      "id": "transfixion",
+      "term": "transfixion",
+      "aliases": [
+        "transfixed"
+      ],
+      "full": "transfixion",
+      "def": "Passing the needle through the far wall of a vein.",
+      "example": "Transfixion leaks blood into tissue."
+    },
+    {
+      "id": "acid-citrate-dextrose",
+      "term": "ACD",
+      "aliases": [
+        "acid citrate dextrose"
+      ],
+      "full": "acid citrate dextrose",
+      "def": "A yellow tube additive that preserves cells for typing and cell studies.",
+      "example": "ACD is not the yellow culture tube."
+    },
+    {
+      "id": "rapid-serum-tube",
+      "term": "rapid serum tube",
+      "aliases": [
+        "RST"
+      ],
+      "full": "rapid serum tube",
+      "def": "An orange thrombin and gel tube that clots serum in about 5 minutes.",
+      "example": "Rapid serum tubes serve urgent chemistry."
+    },
+    {
+      "id": "postprandial",
+      "term": "postprandial",
+      "aliases": [],
+      "full": "postprandial",
+      "def": "After a meal, usually timed from when the meal began.",
+      "example": "A 2 hour postprandial glucose starts at the first bite."
+    },
+    {
+      "id": "iatrogenic-anemia",
+      "term": "iatrogenic anemia",
+      "aliases": [],
+      "full": "iatrogenic anemia",
+      "def": "Anemia caused by medical care itself, such as too much blood drawn for testing.",
+      "example": "Weight based limits prevent iatrogenic anemia."
+    },
+    {
+      "id": "buccal",
+      "term": "buccal",
+      "aliases": [],
+      "full": "buccal",
+      "def": "Relating to the inner cheek.",
+      "example": "A buccal swab rubs the inner cheek."
+    },
+    {
+      "id": "sputum",
+      "term": "sputum",
+      "aliases": [],
+      "full": "sputum",
+      "def": "Mucus coughed up from the lower airways, not saliva.",
+      "example": "Morning sputum suits culture best."
+    },
+    {
+      "id": "therapeutic-phlebotomy",
+      "term": "therapeutic phlebotomy",
+      "aliases": [],
+      "full": "therapeutic phlebotomy",
+      "def": "Ordered removal of blood to treat conditions such as iron overload.",
+      "example": "Hemochromatosis is treated by therapeutic phlebotomy."
+    },
+    {
+      "id": "trace-element",
+      "term": "trace element",
+      "aliases": [
+        "trace elements"
+      ],
+      "full": "trace element",
+      "def": "A mineral present in tiny amounts, such as zinc, needing contamination free tubes.",
+      "example": "Royal blue tubes suit trace elements."
+    },
+    {
+      "id": "evacuated-tube",
+      "term": "evacuated tube",
+      "aliases": [],
+      "full": "evacuated tube",
+      "def": "A sealed tube with preset vacuum that draws a stated volume of blood.",
+      "example": "Expired evacuated tubes can lose vacuum."
+    },
+    {
+      "id": "turnaround-time",
+      "term": "turnaround time",
+      "aliases": [
+        "TAT"
+      ],
+      "full": "turnaround time",
+      "def": "The time a lab takes between defined start and end points, such as receipt and verified result.",
+      "example": "A 51-minute turnaround time meets a 60-minute target."
+    },
+    {
+      "id": "diluent",
+      "term": "diluent",
+      "aliases": [],
+      "full": "diluent",
+      "def": "A specified liquid used to dilute a specimen or reagent.",
+      "example": "The procedure adds 0.75 mL of diluent."
+    },
+    {
+      "id": "reference-laboratory",
+      "term": "reference laboratory",
+      "aliases": [
+        "reference lab"
+      ],
+      "full": "reference laboratory",
+      "def": "An outside laboratory that performs tests sent from another facility.",
+      "example": "The frozen aliquot goes to a reference laboratory."
+    },
+    {
+      "id": "peak-level",
+      "term": "peak level",
+      "aliases": [],
+      "full": "peak level",
+      "def": "A drug level drawn at the ordered time when concentration is expected to be high after a dose.",
+      "example": "The peak is 30 minutes after the infusion."
+    },
+    {
+      "id": "pneumatic-tube-system",
+      "term": "pneumatic tube system",
+      "aliases": [
+        "pneumatic system"
+      ],
+      "full": "pneumatic tube system",
+      "def": "A pressurized carrier system that moves approved specimens through a facility.",
+      "example": "Only validated specimens ride the pneumatic tube system."
+    },
+    {
+      "id": "rfid",
+      "term": "RFID",
+      "aliases": [
+        "radio-frequency identification"
+      ],
+      "full": "radio-frequency identification",
+      "def": "Tags read by radio waves to track items such as specimen totes.",
+      "example": "RFID tracking does not replace two identifiers."
+    },
+    {
+      "id": "emr",
+      "term": "EMR",
+      "aliases": [
+        "electronic medical record"
+      ],
+      "full": "electronic medical record",
+      "def": "The digital patient chart used by a health care organization.",
+      "example": "The order appears in the EMR."
+    },
+    {
+      "id": "point-of-care-testing",
+      "term": "point-of-care testing",
+      "aliases": [
+        "point-of-care",
+        "POCT"
+      ],
+      "full": "point-of-care testing",
+      "def": "Testing done at or near the patient instead of in a central laboratory.",
+      "example": "A bedside glucose meter is point-of-care testing."
+    },
+    {
+      "id": "vasovagal-reaction",
+      "term": "vasovagal reaction",
+      "aliases": [],
+      "full": "vasovagal reaction",
+      "def": "A fainting response with pallor, sweating, nausea, or lightheadedness when blood pressure and pulse fall.",
+      "example": "A pale, sweaty patient who says the room is spinning needs the draw stopped and the chair reclined."
+    },
+    {
+      "id": "dialysis-fistula",
+      "term": "dialysis fistula",
+      "aliases": [
+        "fistula"
+      ],
+      "full": "dialysis fistula",
+      "def": "A surgically created connection between an artery and vein used for dialysis access; the arm is protected from routine draws.",
+      "example": "Easy veins on the fistula arm do not make it an approved site."
+    },
+    {
+      "id": "lymphedema",
+      "term": "lymphedema",
+      "aliases": [],
+      "full": "lymphedema",
+      "def": "Swelling from lymph fluid that drains poorly, a risk after lymph node removal.",
+      "example": "The arm on the side of lymph node removal is avoided unless cleared."
+    },
+    {
+      "id": "contact-precautions",
+      "term": "contact precautions",
+      "aliases": [],
+      "full": "contact precautions",
+      "def": "Gown, gloves, and equipment controls used when infection spreads by direct or indirect contact.",
+      "example": "Bring only needed supplies into a contact precautions room."
+    },
+    {
+      "id": "antisepsis",
+      "term": "antisepsis",
+      "aliases": [],
+      "full": "antisepsis",
+      "def": "Cleaning skin with an approved agent to reduce microbes before puncture.",
+      "example": "Blood culture antisepsis must be allowed to dry."
     }
   ]
 };
