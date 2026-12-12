@@ -1,5 +1,5 @@
 'use strict';
-/* Clinical Skills Quiz service worker.
+/* NHA Study Guide service worker.
    Strategy: network-first for pages, scripts, styles, and data.js, so a
    deploy that adds new questions shows up on the next online visit, with
    the cache as the offline fallback. Icons are cache-first because they
@@ -8,7 +8,7 @@
    on activate. Adding questions to data.js does NOT need a version bump,
    because data.js is network-first. All paths are relative so this works
    under any project subpath. */
-const VERSION = 'nha-clinical-quiz-v6';
+const VERSION = 'nha-clinical-quiz-v7';
 const PRECACHE = [
   '.',
   'index.html',

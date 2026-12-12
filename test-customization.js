@@ -1,10 +1,11 @@
 'use strict';
 /* Character customization and bottom-bar checks: node test-customization.js
-   The three hashes below were captured from the site BEFORE
-   customization existed (Dec 11, 2026), with fixed uids so they are
-   deterministic. An old save, an explicit default, the old button
+   The three hashes below were recaptured Dec 11, 2026 after the
+   requested realism redraw of the clinician (the originals pinned the
+   pre-customization art), with fixed uids so they are deterministic.
+   An old save, an explicit default, the old button
    values for that default, and no appearance at all must each render
-   the clinician byte for byte as first drawn, through the slider,
+   the redrawn default clinician byte for byte, through the slider,
    shape, and facial-hair changes as well. No data.js/flashcards.js/
    visuals.js counts are used, so this runs while question files are
    being edited. */
@@ -24,18 +25,18 @@ const oldSave = Q.sanitizeSave({ version: 1, lifetimeXP: 1234, coins: 87,
   ownedItems: ['top-navy'], equipped: { top: 'top-navy' } });
 const baseline = [
   [Q.characterSVG({ ...E }, { uid: 'base1' }),
-   '6aa2eca273852509a6757731d222d2344d9d2e21bb6951a6169f8ca7a806ad36'],
+   '7ff9fb56a17cfadcc71cffc578342aac7311dd202c0deefda253527687e9f55b'],
   [Q.characterSVG({ ...E, top: 'top-geo', bottom: 'bottom-mint', coat: 'coat-lab',
       head: 'head-teal', accessory: 'kit-mentor', bag: 'bag-pack', shoes: 'shoes-pulse' },
       { uid: 'base2', appearance: { ...D } }),
-   '1f36b55e784f1dbf15bb4b07cbfb08dc62b8cb1c7436090d5705e7a3f45e1e14'],
+   '5ef8c9dca8f2a2a6775260f295e39e22c5a79baa77183790fed458423612c480'],
   [Q.characterSVG({ ...E, top: 'top-honours', coat: 'coat-senior', head: 'head-honours',
       accessory: 'kit-clipboard', bag: 'bag-tote', background: 'bg-hall', effect: 'fx-pulse' },
       { uid: 'base3', appearance: oldSave.appearance }),
-   '2a7f94b34e65b2dd905bf6f19c09232c73c5de7a6e04a2580195c3838891bb6d']
+   '98498fd1d457404ec46896877d6cb1701ab43fdd2cb0fe2ef87528aa52845205']
 ];
 baseline.forEach(([svg, hash], i) =>
-  ok(sha(svg) === hash, 'default render ' + i + ' byte-identical to pre-feature capture'));
+  ok(sha(svg) === hash, 'default render ' + i + ' byte-identical to the realism-redraw capture'));
 /* The button-days spelling of the same default migrates onto it. */
 ok(sha(Q.characterSVG({ ...E }, { uid: 'base1', appearance: { skin: 'tone-7',
      hairStyle: 'short', hairColor: 'black', body: 'masculine', build: 'lean',
@@ -362,7 +363,7 @@ ok(css.includes('.swatch.selected') && css.includes('min-height:44px') &&
    css.includes('height:44px') && css.includes('.appearance-step{width:44px;height:44px') &&
    css.includes('grid-template-columns:44px minmax(0,1fr) 44px'),
    'swatch, 44px slider and step targets, phone grid, reduced motion');
-ok(fs.readFileSync(path.join(__dirname, 'sw.js'), 'utf8').includes('nha-clinical-quiz-v6'),
+ok(fs.readFileSync(path.join(__dirname, 'sw.js'), 'utf8').includes('nha-clinical-quiz-v7'),
    'service worker cache bumped');
 
 /* Bottom action bar, the Healthcare Core Facts pattern in this site's
@@ -373,7 +374,7 @@ ok(nav, 'bottom bar is a labelled nav');
 const tabs = [...nav[1].matchAll(
   /<button type="button" data-action="nav" data-screen="([^"]+)" id="tab-([^"]+)">[\s\S]*?<span>([^<]+)<\/span>/g)]
   .map(m => [m[1], m[2], m[3]]);
-eq(tabs, [['home', 'home', 'Quiz'], ['study', 'study', 'Study'],
+eq(tabs, [['home', 'home', 'Practice'], ['study', 'study', 'Study'],
   ['flashcards', 'flashcards', 'Flashcards'], ['shop', 'shop', 'Shop'],
   ['profile', 'profile', 'Progress']],
   'five bar items in order, Flashcards included, ids matching screens');
@@ -384,7 +385,7 @@ ok(app.includes("['home','study','flashcards','shop','profile']") &&
    app.includes("tab.classList.toggle('active', on)") &&
    app.includes("setAttribute('aria-current', 'page')") &&
    app.includes("removeAttribute('aria-current')"),
-   'every screen lights its tab, quiz and results count as Quiz, aria-current set');
+   'every screen lights its tab, quiz and results count as Practice, aria-current set');
 tabs.forEach(([screen]) =>
   ok(screen === 'home' || app.includes("screen === '" + screen + "'"),
      screen + ' is a real screen the bar can reach'));
@@ -400,4 +401,4 @@ ok(!/plum|#1c0f26|24,11,36|197,163,220/.test(css),
 console.log(n + ' checks passed · 315 body/build/height/hair combinations · ' +
   '81 slider steps · 486 bound combinations · 152 item/extreme renders · ' +
   worn + ' worn item/body renders · 5-item bottom bar · ' +
-  'default byte-identical to the pre-feature site');
+  'default byte-identical to the realism-redraw capture');

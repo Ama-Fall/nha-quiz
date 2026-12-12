@@ -179,7 +179,7 @@ button:disabled{cursor:not-allowed}
 /* tracings */
 .tracing-meta{display:flex;justify-content:space-between;gap:8px 18px;flex-wrap:wrap;color:var(--muted);
   font-size:.88rem;font-weight:760;margin-bottom:10px}
-.tracing-frame{overflow:hidden;border-radius:16px;border:2px solid var(--line);background:#f7f2ea;
+.tracing-frame{overflow:hidden;border-radius:10px;border:1px solid rgba(140,110,90,.6);background:linear-gradient(180deg,#fdf6ec,#ecdcc4);box-shadow:0 14px 30px rgba(2,10,14,.45),inset 0 1px 0 rgba(255,252,244,.8);
   touch-action:none;cursor:grab;line-height:0;max-height:72vh;display:grid;place-items:center}
 .tracing-frame:active{cursor:grabbing}
 .tracing-frame img{width:100%;height:auto;max-height:72vh;object-fit:contain;transform-origin:center;

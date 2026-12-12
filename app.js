@@ -1,5 +1,5 @@
 'use strict';
-/* Clinical Skills Quiz: electrocardiogram (EKG) and phlebotomy refresher.
+/* NHA Study Guide: electrocardiogram (EKG) and phlebotomy refresher.
    Plain JavaScript, no dependencies. Data-driven from window.QUIZ_DATA
    (data.js) and, only when present and non-empty, window.TRACINGS
    (tracings.js). Progress is keyed by stable question identifiers, so
@@ -904,6 +904,33 @@
     }
     return out;
   }
+  /* Modeled light for the clinician (Dec 11 realism pass): colours are
+     mixed toward shade or light so every shop colour keeps its identity
+     while gaining a lit crown and shaded edges, and soft ellipses fade
+     to nothing the way real shadow does. Gradients, not blur filters,
+     so every renderer shows the same thing. */
+  function mixHex(a, b, t) {
+    function n(h, i) { return parseInt(String(h).replace('#', '').slice(i, i + 2), 16) || 0; }
+    var out = '#', i, v;
+    for (i = 0; i < 6; i += 2) {
+      v = Math.round(n(a, i) + (n(b, i) - n(a, i)) * t);
+      out += (v < 16 ? '0' : '') + v.toString(16);
+    }
+    return out;
+  }
+  function clothGrad(id, c) {
+    return '<linearGradient id="' + id + '" x1="0" y1="0" x2="1" y2="0">' +
+      '<stop offset="0" stop-color="' + mixHex(c, '#060d12', .48) + '"/>' +
+      '<stop offset=".18" stop-color="' + mixHex(c, '#ffffff', .16) + '"/>' +
+      '<stop offset=".38" stop-color="' + c + '"/>' +
+      '<stop offset=".72" stop-color="' + mixHex(c, '#060d12', .18) + '"/>' +
+      '<stop offset="1" stop-color="' + mixHex(c, '#060d12', .55) + '"/></linearGradient>';
+  }
+  function softC(u, x, y, rx, ry, kind, op, rot) {
+    return '<ellipse cx="' + x + '" cy="' + y + '" rx="' + rx + '" ry="' + ry +
+      '" fill="url(#' + kind + u + ')" opacity="' + (op == null ? 1 : op) + '"' +
+      (rot ? ' transform="rotate(' + rot + ' ' + x + ' ' + y + ')"' : '') + '/>';
+  }
   function bgSVG(item, u) {
     var c1 = item.c1, c2 = item.c2, kind = item.art, extra = '', i;
     var base = '<defs><linearGradient id="bg' + u + '" x1="0" y1="0" x2="0" y2="1">' +
@@ -913,7 +940,10 @@
     if (kind === 'clinic') {
       extra = '<rect x="22" y="42" width="92" height="128" rx="10" fill="#bfe9e4" opacity=".9"/>' +
         '<path d="M68 42v128M22 106h92" stroke="#0d4250" stroke-width="6"/>' +
-        '<circle cx="48" cy="72" r="15" fill="#ffc857"/><path d="M22 170l34-34 26 20 32-28v42z" fill="#17856a"/>' +
+        '<rect x="22" y="42" width="92" height="128" fill="#9fc4c8" opacity=".55"/>' +
+        '<path d="M22 170V132h24v38M52 170V118h28v52M86 170V138h28v32" fill="#5d7d84" opacity=".8"/>' +
+        '<g stroke="#dfe9e4" stroke-width="3" opacity=".75"><path d="M22 56h92M22 70h92M22 84h92M22 98h92"/></g>' +
+        '<path d="M30 170L74 42h18L48 170z" fill="#ffffff" opacity=".16"/>' +
         '<rect x="218" y="52" width="78" height="58" rx="8" fill="#072a38"/><path d="' + pulsePath(226,86,62,30) + '" fill="none" stroke="' + c2 + '" stroke-width="3" stroke-linejoin="round"/>' +
         '<rect x="226" y="132" width="70" height="104" rx="7" fill="#d8e6e2"/><path d="M238 156h46M238 184h46M238 212h46" stroke="#7fa3a8" stroke-width="5" stroke-linecap="round"/>' +
         '<rect x="12" y="330" width="112" height="18" rx="9" fill="#e8f1ef"/><rect x="18" y="310" width="42" height="24" rx="10" fill="#fff"/>' +
@@ -979,7 +1009,16 @@
             if ((i + wj + wy) % 3) extra += '<rect x="' + (wx+6+wj*12) + '" y="' + wy + '" width="7" height="10" rx="1.5" fill="' + (kind==='dawn'?'#ffd9a0':'#ffc857') + '" opacity=".9"/>';
       }
     }
-    return base + extra;
+    /* one light over every room: bright upper left, floor in shade,
+       so backdrops sit behind the person instead of reading as stickers */
+    return base + extra +
+      '<defs><linearGradient id="room' + u + '" x1="0" y1="0" x2="1" y2="1">' +
+      '<stop offset="0" stop-color="#ffe9d2" stop-opacity=".14"/>' +
+      '<stop offset=".45" stop-color="#06202b" stop-opacity="0"/>' +
+      '<stop offset="1" stop-color="#04141c" stop-opacity=".46"/></linearGradient></defs>' +
+      '<rect width="320" height="480" fill="url(#room' + u + ')"/>' +
+      '<rect y="438" width="320" height="42" fill="#04141c" opacity=".3"/>' +
+      '<ellipse cx="160" cy="458" rx="104" ry="14" fill="#000" opacity=".3"/>';
   }
   function effectSVG(item) {
     var out = '', i, x, y;
@@ -1383,7 +1422,11 @@
         '<path d="M130 38 C137 25 147 19 156 19 C145 23 137 31 133 45 Z" fill="' + c.hi + '" opacity=".7"/>';
     }
     /* short hair, as first drawn */
-    return '<path d="M124 52q-4-36 36-38q40 2 36 38q-4-18-16-22q-20-7-40 0q-12 4-16 22z" fill="' + c.main + '"/>';
+    return '<path d="M124 52q-4-36 36-38q40 2 36 38q-4-18-16-22q-20-7-40 0q-12 4-16 22z" fill="' + c.main + '"/>' +
+      '<g fill="none" stroke="' + c.hi + '" stroke-width="1.6" stroke-linecap="round" opacity=".55">' +
+      '<path d="M134 34q8-12 24-14M140 42q8-13 26-15M152 30q14-6 28 0M132 46q4-10 12-16"/></g>' +
+      '<g fill="none" stroke="' + c.line + '" stroke-width="1.4" stroke-linecap="round" opacity=".7">' +
+      '<path d="M128 50q2-16 12-26M192 50q-2-16-12-26M146 32q6-8 16-10"/></g>';
   }
 
   /* Facial hair, six ways, in the picked hair colour. The short beard
@@ -1423,7 +1466,10 @@
         '<path d="M160 108 C160 114 160 120 160 125"/><path d="M150 106 C150 112 152 118 155 123"/>' +
         '<path d="M170 106 C170 112 168 118 165 123"/></g>';
     if (style === 'short-beard')
-      return '<path d="M132 96q6 14 28 16q22-2 28-16q-4 20-28 21q-24-1-28-21z" fill="' + c.beard + '" opacity=".88"/>';
+      return '<path d="M131 82q-1 22 9 31q8 7 20 7t20-7q10-9 9-31q-3 12-11 17q-7 4-18 4t-18-4q-8-5-11-17z" fill="' + c.beard + '" opacity=".88"/>' +
+        mustache('.9') +
+        '<g fill="none" stroke="' + c.hi + '" stroke-width="1.5" stroke-linecap="round" opacity=".55">' +
+        '<path d="M140 100q2 8 8 13M180 100q-2 8-8 13M160 108v9"/></g>';
     return '';   // none
   }
 
@@ -1440,6 +1486,22 @@
     var hairC = appearanceOption('hairColor', appearance.hairColor);
     var skin = tone.base, skinD = tone.shade;
     var backdrop = bgSVG(it('background'), u) + effectSVG(it('effect'));
+    var artDefs = '<defs>' +
+      '<radialGradient id="shade' + u + '"><stop offset="0" stop-color="#140c08" stop-opacity=".62"/>' +
+      '<stop offset=".55" stop-color="#140c08" stop-opacity=".32"/>' +
+      '<stop offset="1" stop-color="#140c08" stop-opacity="0"/></radialGradient>' +
+      '<radialGradient id="hi' + u + '"><stop offset="0" stop-color="#ffe9d2" stop-opacity=".72"/>' +
+      '<stop offset=".55" stop-color="#ffe9d2" stop-opacity=".3"/>' +
+      '<stop offset="1" stop-color="#ffe9d2" stop-opacity="0"/></radialGradient>' +
+      '<radialGradient id="glare' + u + '"><stop offset="0" stop-color="#eaf6f8" stop-opacity=".85"/>' +
+      '<stop offset="1" stop-color="#eaf6f8" stop-opacity="0"/></radialGradient>' +
+      '<linearGradient id="skin' + u + '" x1="0" y1="0" x2="1" y2="0">' +
+      '<stop offset="0" stop-color="' + skinD + '"/>' +
+      '<stop offset=".22" stop-color="' + tone.hi + '"/>' +
+      '<stop offset=".48" stop-color="' + skin + '"/>' +
+      '<stop offset="1" stop-color="' + mixHex(skinD, '#140c08', .3) + '"/></linearGradient>' +
+      clothGrad('top' + u, top.c1) + clothGrad('bot' + u, bot.c1) +
+      clothGrad('coat' + u, coat.c1) + clothGrad('hair' + u, hairC.main) + '</defs>';
     var s = '', bagBack = '', bagFront = '';
 
     /* bag behind the body */
@@ -1456,7 +1518,13 @@
         '<path d="M244 252q-8-70 24-118" fill="none" stroke="' + bag.c1 + '" stroke-width="8"/>';
 
     /* scrubs trousers: waistband, drawstring, pockets, seams, cuffs */
-    s += '<path d="M102 238h116l8 196q0 10-11 10h-34q-9 0-10-9l-11-128-11 128q-1 9-10 9h-34q-11 0-11-10z" fill="' + bot.c1 + '"/>' +
+    s += '<path d="M104 238h112q4 44 2 92q-2 56-6 106q-1 8-9 8h-30q-8 0-9-8q-2-58-4-128q-2 70-4 128q-1 8-9 8h-30q-8 0-9-8q-4-50-6-106q-2-48 2-92z" fill="url(#bot' + u + ')"/>' +
+      softC(u, 128, 300, 17, 62, 'hi', .3, 3) + softC(u, 192, 300, 16, 62, 'hi', .2, -3) +
+      softC(u, 160, 340, 13, 86, 'shade', .8) + softC(u, 128, 250, 46, 14, 'shade', .55) +
+      softC(u, 126, 388, 18, 10, 'shade', .5) + softC(u, 194, 388, 18, 10, 'shade', .55) +
+      '<g fill="none" stroke="#060d12" stroke-width="1.6" stroke-linecap="round" opacity=".38">' +
+      '<path d="M116 282q-2 60 2 122M142 300q2 56 0 112M178 300q-2 56 0 112M204 282q2 60-2 122"/>' +
+      '<path d="M112 402q16 6 34 2M174 404q18 4 34-2M118 272q14 10 30 12M202 272q-14 10-30 12"/></g>' +
       '<path d="M160 238v70M102 258h116" stroke="#000" stroke-width="3" opacity=".22"/>' +
       '<path d="M150 248q10 8 20 0M156 252l-5 24M165 252l6 22" fill="none" stroke="' + bot.c2 + '" stroke-width="3.4" stroke-linecap="round"/>' +
       '<circle cx="151" cy="279" r="3.4" fill="' + bot.c2 + '"/><circle cx="171" cy="277" r="3.4" fill="' + bot.c2 + '"/>' +
@@ -1474,13 +1542,19 @@
     /* shoes */
     [0, 1].forEach(function (side) {
       var x = side ? 168 : 96, dir = side ? 1 : -1;
-      s += '<path d="M' + (x+4) + ' 448q-2-20 14-24h16q16 2 24 12q6 8-4 12z" fill="' + shoes.c1 + '"/>' +
-        '<path d="M' + (x+2) + ' 452h56" stroke="#eef4f2" stroke-width="8" stroke-linecap="round"/>' +
-        '<path d="M' + (x+16) + ' 430l16 4M' + (x+18) + ' 438l16 3" stroke="' + shoes.c2 + '" stroke-width="3.4" stroke-linecap="round"/>';
+      s += '<ellipse cx="' + (x+29) + '" cy="460" rx="32" ry="6" fill="url(#shade' + u + ')"/>' +
+        '<path d="M' + (x+11) + ' 454q-2-11 5-17q6-6 15-6q10 0 16 6q7 6 6 17z" fill="' + shoes.c1 + '"/>' +
+        '<path d="M' + (x+11) + ' 454q-2-11 5-17q6-6 15-6q10 0 16 6q7 6 6 17z" fill="#060d12" opacity=".14"/>' +
+        softC(u, x + 24, 440, 11, 7, 'hi', .45, -18) + softC(u, x + 48, 448, 8, 10, 'shade', .6) +
+        '<path d="M' + (x+17) + ' 433q13-5 26 1l-2 6q-11-5-22-1z" fill="#060d12" opacity=".42"/>' +
+        '<g fill="none" stroke="' + shoes.c2 + '" stroke-width="2.6" stroke-linecap="round">' +
+        '<path d="M' + (x+21) + ' 440l18 2M' + (x+20) + ' 445l20 2M' + (x+20) + ' 450l20 1"/></g>' +
+        '<path d="M' + (x+8) + ' 454h48q2 6-4 7h-40q-6-1-4-7z" fill="#dfe6e2"/>' +
+        '<path d="M' + (x+8) + ' 458h48" stroke="#8fa3a8" stroke-width="2"/>';
       if (shoes.art === 'cushion' || shoes.art === 'honours')
-        s += '<path d="M' + (x+6) + ' 446h48" stroke="' + shoes.c2 + '" stroke-width="5" stroke-linecap="round" stroke-dasharray="7 6"/>';
+        s += '<path d="M' + (x+12) + ' 452h40" stroke="' + shoes.c2 + '" stroke-width="5" stroke-linecap="round" stroke-dasharray="7 6"/>';
       if (shoes.art === 'pulse')
-        s += '<path d="' + pulsePath(x+8, 440, 44, 13) + '" fill="none" stroke="' + shoes.c2 + '" stroke-width="2.6"/>';
+        s += '<path d="' + pulsePath(x+14, 448, 36, 10) + '" fill="none" stroke="' + shoes.c2 + '" stroke-width="2.6"/>';
     });
 
     /* arms: scrub sleeves at the shoulder, forearms, hands.
@@ -1493,20 +1567,52 @@
                'Z" fill="' + fill + '" stroke="' + fill + '" stroke-width="10" stroke-linejoin="round"/>';
       }
       var longSleeve = coat.art === 'lab' || coat.art === 'senior' || coat.art === 'jacket';
-      s += poly([[50,188],[76,184],[82,278],[62,286]], skin) +
-        '<ellipse cx="' + X(72) + '" cy="298" rx="12" ry="18" fill="' + skin + '"/>' +
-        '<path d="M' + X(66) + ' 306v11M' + X(73) + ' 308v11M' + X(80) + ' 304v10" stroke="' + skinD + '" stroke-width="2.4" stroke-linecap="round"/>' +
-        poly([[34,114],[58,118],[73,140],[79,188],[45,195],[37,142]], longSleeve ? coat.c1 : top.c1) +
-        '<path d="M' + X(45) + ' 192L' + X(79) + ' 186" stroke="#000" stroke-width="3" opacity=".22"/>';
+      /* forearm tapering to the wrist, a hand with fingers and thumb,
+         then the sleeve over the deltoid and upper arm. Absolute
+         mirrored points throughout, so both sides match exactly. */
+      function P(pts) { return pts.map(function (q, i) {
+        return (i ? 'L' : 'M') + X(q[0]) + ' ' + q[1]; }).join(' ') + 'Z'; }
+      s += '<path d="' + P([[47,186],[62,181,'C'],[72,181],[78,184],[80,218,'C'],[82,248],[80,272],
+          [76,282],[66,284,'C'],[60,284],[57,278],[53,252,'C'],[49,224],[47,204]]) +
+        '" fill="url(#skin' + u + ')"/>' +
+        softC(u, X(66), 222, 9, 40, 'hi', .42, m * 5) + softC(u, X(52), 232, 7, 42, 'shade', .6, m * 4) +
+        '<path d="' + P([[60,276],[58,292,'C'],[58,306],[61,316],[66,320,'C'],[70,322],[73,320],
+          [76,322],[82,320,'C'],[86,316],[86,306],[85,292,'C'],[84,284],[82,278],[72,274,'C'],[66,273],[60,276]]) +
+        '" fill="url(#skin' + u + ')"/>' +
+        '<path d="' + P([[60,286],[52,290,'C'],[50,298],[52,306],[58,310,'C'],[62,304],[63,296]]) +
+        '" fill="' + skin + '"/>' +
+        '<g fill="none" stroke="' + skinD + '" stroke-width="1.7" stroke-linecap="round" opacity=".85">' +
+        '<path d="M' + X(68) + ' 302L' + X(68) + ' 317M' + X(75) + ' 303L' + X(75) + ' 318M' +
+        X(82) + ' 300L' + X(82) + ' 314M' + X(61) + ' 289C' + X(68) + ' 293 ' + X(78) + ' 293 ' + X(84) + ' 289"/></g>' +
+        '<path d="' + P([[36,112],[52,108,'C'],[64,110],[72,118],[80,136,'C'],[84,160],[84,188],
+          [68,196,'C'],[56,199],[46,198],[41,172,'C'],[37,148],[35,130]]) +
+        '" fill="url(#' + (longSleeve ? 'coat' : 'top') + u + ')"/>' +
+        softC(u, X(64), 134, 14, 30, 'hi', .34, m * 10) + softC(u, X(42), 158, 9, 38, 'shade', .68, m * 5) +
+        '<g fill="none" stroke="#060d12" stroke-width="1.6" stroke-linecap="round" opacity=".4">' +
+        '<path d="M' + X(50) + ' 128C' + X(55) + ' 152 ' + X(55) + ' 172 ' + X(52) + ' 192M' +
+        X(72) + ' 136C' + X(76) + ' 158 ' + X(76) + ' 176 ' + X(74) + ' 190"/></g>' +
+        '<path d="M' + X(44) + ' 195C' + X(58) + ' 199 ' + X(72) + ' 196 ' + X(84) + ' 188" fill="none" stroke="#000" stroke-width="3.4" opacity=".3"/>';
       if (longSleeve)
-        s += poly([[48,188],[78,184],[84,272],[60,280]], coat.c1) +
-             '<path d="M' + X(60) + ' 272L' + X(84) + ' 266" stroke="' + coat.c2 + '" stroke-width="4"/>';
+        s += '<path d="' + P([[44,188],[60,182,'C'],[74,181],[83,184],[86,218,'C'],[88,248],[86,272],
+            [74,278,'C'],[66,280],[59,278],[53,252,'C'],[48,222],[44,204]]) +
+             '" fill="url(#coat' + u + ')"/>' +
+             softC(u, X(68), 226, 10, 42, 'hi', .3, m * 5) + softC(u, X(52), 234, 7, 42, 'shade', .62, m * 4) +
+             '<g fill="none" stroke="#060d12" stroke-width="1.6" stroke-linecap="round" opacity=".38">' +
+             '<path d="M' + X(58) + ' 200C' + X(62) + ' 230 ' + X(65) + ' 254 ' + X(67) + ' 272M' +
+             X(78) + ' 206C' + X(81) + ' 232 ' + X(82) + ' 252 ' + X(81) + ' 268"/></g>' +
+             '<path d="M' + X(58) + ' 273C' + X(68) + ' 278 ' + X(78) + ' 276 ' + X(87) + ' 270" fill="none" stroke="' + coat.c2 + '" stroke-width="4"/>';
     });
 
     /* scrubs top: shoulders, V-neck band, seams, chest and patch pockets */
-    s += '<path d="M104 118q56-18 112 0l10 132q-66 14-132 0z" fill="' + top.c1 + '"/>' +
+    s += '<path d="M104 118q56-18 112 0l10 132q-66 14-132 0z" fill="url(#top' + u + ')"/>' +
+      softC(u, 138, 158, 38, 44, 'hi', .34, -8) + softC(u, 160, 122, 42, 13, 'shade', .55) +
+      softC(u, 102, 186, 14, 62, 'shade', .72) + softC(u, 220, 186, 14, 62, 'shade', .8) +
+      softC(u, 160, 246, 58, 13, 'shade', .6) +
+      '<g fill="none" stroke="#060d12" stroke-width="1.7" stroke-linecap="round" opacity=".36">' +
+      '<path d="M118 150q-4 42 2 92M140 176q-2 34 2 68M182 176q2 34-2 68M204 150q4 42-2 92"/>' +
+      '<path d="M110 132q12 12 14 30M212 132q-12 12-14 30M126 228q34 8 70 0"/></g>' +
       '<path d="M104 118q10 66 4 132M216 118q-10 66-4 132" fill="none" stroke="#000" stroke-width="3" opacity=".18"/>' +
-      '<path d="M132 108l28 38 28-38q-28-10-56 0z" fill="' + skin + '"/>' +
+      '<path d="M132 108l28 38 28-38q-28-10-56 0z" fill="url(#skin' + u + ')"/>' + softC(u, 160, 112, 22, 10, 'shade', .6) +
       '<path d="M128 106l32 44 32-44" fill="none" stroke="' + top.c2 + '" stroke-width="7" stroke-linejoin="round"/>' +
       '<path d="M128 106l32 44 32-44" fill="none" stroke="#000" stroke-width="2" opacity=".22" stroke-linejoin="round"/>' +
       topDetail(top, u) +
@@ -1517,8 +1623,8 @@
 
     /* coat or layer, worn open over the scrubs */
     if (coat.art === 'lab' || coat.art === 'senior') {
-      s += '<path d="M132 104l-34 12-8 196q26 10 52 6l6-150-22-38z" fill="' + coat.c1 + '"/>' +
-        '<path d="M188 104l34 12 8 196q-26 10-52 6l-6-150 22-38z" fill="' + coat.c1 + '"/>' +
+      s += '<path d="M132 104l-34 12-8 196q26 10 52 6l6-150-22-38z" fill="url(#coat' + u + ')"/>' +
+        '<path d="M188 104l34 12 8 196q-26 10-52 6l-6-150 22-38z" fill="url(#coat' + u + ')"/>' +
         '<path d="M132 104l-6 26 22 38-14-58zM188 104l6 26-22 38 14-58z" fill="#d5dedb"/>' +
         '<path d="M126 130l22 38M194 130l-22 38" fill="none" stroke="' + coat.c2 + '" stroke-width="3.4"/>' +
         '<rect x="98" y="252" width="38" height="44" rx="6" fill="#000" opacity=".08"/>' +
@@ -1529,28 +1635,47 @@
         s += '<path d="M104 150h24M192 150h24" stroke="' + coat.c2 + '" stroke-width="5"/>' +
              '<circle cx="206" cy="176" r="10" fill="' + coat.c2 + '"/><path d="M206 170v12M200 176h12" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/>';
     } else if (coat.art === 'vest' || coat.art === 'jacket') {
-      s += '<path d="M130 106l-32 12-6 140q28 10 54 4l4-104-24-34z" fill="' + coat.c1 + '"/>' +
-        '<path d="M190 106l32 12 6 140q-28 10-54 4l-4-104 24-34z" fill="' + coat.c1 + '"/>' +
+      s += '<path d="M130 106l-32 12-6 140q28 10 54 4l4-104-24-34z" fill="url(#coat' + u + ')"/>' +
+        '<path d="M190 106l32 12 6 140q-28 10-54 4l-4-104 24-34z" fill="url(#coat' + u + ')"/>' +
         '<path d="M150 158l-4 104M170 158l4 104" stroke="' + coat.c2 + '" stroke-width="4" stroke-dasharray="6 5"/>' +
         '<rect x="128" y="176" width="7" height="16" rx="3" fill="' + coat.c2 + '"/>' +
         '<path d="M104 226l30-10M216 226l-30-10" stroke="#000" stroke-width="4" opacity=".25"/>' +
-        '<path d="M126 104q34-14 68 0l-8 18q-26-10-52 0z" fill="' + coat.c1 + '"/>';
+        '<path d="M126 104q34-14 68 0l-8 18q-26-10-52 0z" fill="url(#coat' + u + ')"/>';
     }
 
     /* hair behind the face, then neck, head, hair, face. A hijab
        covers the neck and ears; every other style keeps them. */
     s += hairBackSVG(appearance.hairStyle, hairC) +
       (appearance.hairStyle === 'hijab' ? '' :
-      '<rect x="146" y="82" width="28" height="34" rx="10" fill="' + skin + '"/>' +
+      '<rect x="146" y="82" width="28" height="34" rx="10" fill="url(#skin' + u + ')"/>' + softC(u, 160, 92, 17, 12, 'shade', .85) +
       '<path d="M146 92q14 10 28 0v14q-14 8-28 0z" fill="' + skinD + '" opacity=".55"/>' +
       '<ellipse cx="124" cy="66" rx="7" ry="11" fill="' + skin + '"/><ellipse cx="196" cy="66" rx="7" ry="11" fill="' + skin + '"/>') +
-      '<path d="M126 44q0-24 34-24t34 24q2 34-10 50q-10 12-24 12t-24-12q-12-16-10-50z" fill="' + skin + '"/>' +
+      '<path d="M126 44q0-24 34-24t34 24q2 34-10 50q-10 12-24 12t-24-12q-12-16-10-50z" fill="url(#skin' + u + ')"/>' +
+      /* a face in tone: forehead and cheek planes, sockets, almond
+         eyes with irises, tapered brows, a nose with a bridge, tip
+         and nostrils, and lips rather than a smile line */
+      softC(u, 152, 40, 24, 16, 'hi', .55) + softC(u, 130, 70, 10, 30, 'shade', .5) +
+      softC(u, 192, 72, 9, 30, 'shade', .62) + softC(u, 160, 104, 20, 9, 'shade', .45) +
+      softC(u, 140, 80, 13, 9, 'hi', .42, -14) + softC(u, 181, 80, 13, 9, 'hi', .3, 14) +
+      softC(u, 144, 66, 11, 6, 'shade', .62) + softC(u, 176, 66, 11, 6, 'shade', .62) +
       hairFrontSVG(appearance.hairStyle, hairC, tone) +
-      '<path d="M136 58q8-5 16-1M168 57q8-4 16 1" fill="none" stroke="' + hairC.brow + '" stroke-width="4" stroke-linecap="round"/>' +
-      '<ellipse cx="144" cy="68" rx="5.4" ry="6.4" fill="#1b120c"/><ellipse cx="176" cy="68" rx="5.4" ry="6.4" fill="#1b120c"/>' +
-      '<circle cx="146" cy="65.6" r="1.7" fill="#fff"/><circle cx="178" cy="65.6" r="1.7" fill="#fff"/>' +
-      '<path d="M160 68q4 10 0 15q-3 3-7 1" fill="none" stroke="' + skinD + '" stroke-width="3" stroke-linecap="round"/>' +
-      '<path d="M146 94q14 9 28 0" fill="none" stroke="' + tone.lip + '" stroke-width="4" stroke-linecap="round"/>' +
+      '<path d="M134 59q9-6 20-3q-9 4-20 6zM186 59q-9-6-20-3q9 4 20 6z" fill="' + hairC.brow + '"/>' +
+      '<path d="M136 68q8-6 16 0q-8 5-16 0zM168 68q8-6 16 0q-8 5-16 0z" fill="#e9e0d4"/>' +
+      '<circle cx="144" cy="67.6" r="3.6" fill="#3a2415"/><circle cx="176" cy="67.6" r="3.6" fill="#3a2415"/>' +
+      '<circle cx="144" cy="67.6" r="1.8" fill="#120a06"/><circle cx="176" cy="67.6" r="1.8" fill="#120a06"/>' +
+      '<circle cx="145.4" cy="66.2" r="1" fill="#fff" opacity=".9"/><circle cx="177.4" cy="66.2" r="1" fill="#fff" opacity=".9"/>' +
+      '<g fill="none" stroke="#1c110a" stroke-width="2.2" stroke-linecap="round">' +
+      '<path d="M135.5 68q8.5-7 17 0M167.5 68q8.5-7 17 0"/></g>' +
+      '<g fill="none" stroke="' + skinD + '" stroke-width="1.4" stroke-linecap="round" opacity=".75">' +
+      '<path d="M137 71.5q7 4 14 0M169 71.5q7 4 14 0M136 62q8-3 16 0M168 62q8-3 16 0"/></g>' +
+      '<path d="M160 66q-2 10-3 16" fill="none" stroke="#ffe9d2" stroke-width="2.6" stroke-linecap="round" opacity=".2"/>' +
+      softC(u, 160, 85, 9, 5, 'shade', .68) + softC(u, 158, 80, 6, 5, 'hi', .5) +
+      '<ellipse cx="154.5" cy="85.5" rx="2.2" ry="1.5" fill="#241209" opacity=".85"/>' +
+      '<ellipse cx="165.5" cy="85.5" rx="2.2" ry="1.5" fill="#241209" opacity=".85"/>' +
+      '<path d="M151 82q-3 4 1 7M169 82q3 4-1 7" fill="none" stroke="' + skinD + '" stroke-width="1.8" stroke-linecap="round"/>' +
+      '<path d="M147 94.5q6-4 10-1.5q2 1.2 3 1.2q1 0 3-1.2q4-2.5 10 1.5q-5 7-13 7q-8 0-13-7z" fill="' + tone.lip + '"/>' +
+      '<path d="M148 94.8q12 3.4 24 0" fill="none" stroke="#241209" stroke-width="1.8" stroke-linecap="round" opacity=".8"/>' +
+      softC(u, 160, 99, 8, 3, 'hi', .45) +
       (appearance.hairStyle !== 'hijab'
         ? facialHairSVG(appearance.facialHair, hairC) : '');
 
@@ -1600,13 +1725,14 @@
         '<rect x="64" y="222" width="24" height="16" rx="6" fill="#9fc2c4"/>' +
         '<path d="M57 258h38M57 274h38M57 290h26" stroke="#7fa3a8" stroke-width="4" stroke-linecap="round"/>' +
         '<path d="' + pulsePath(55,318,42,20) + '" fill="none" stroke="#0e7c86" stroke-width="3"/></g>';
+    s += softC(u, 160, 132, 52, 14, 'shade', .32);
     if (bag.art === 'pack' || bag.art === 'geopack')
       bagFront += '<path d="M204 118q22 42 10 104" fill="none" stroke="' + bag.c1 + '" stroke-width="13"/>' +
            '<path d="M204 118q22 42 10 104" fill="none" stroke="' + bag.c2 + '" stroke-width="3.4" stroke-dasharray="8 7"/>';
 
     return '<svg viewBox="' + (opts.viewBox || '0 0 320 480') + '" role="img" aria-label="' +
       escapeHtml(opts.label || 'Your clinician in scrubs') + '" xmlns="http://www.w3.org/2000/svg">' +
-      backdrop + warpSVG(bagBack, bagShapeFor(shape)) + warpSVG(s, shape) +
+      artDefs + backdrop + warpSVG(bagBack, bagShapeFor(shape)) + warpSVG(s, shape) +
       warpSVG(bagFront, bagShapeFor(shape)) + '</svg>';
   }
 
@@ -1850,7 +1976,7 @@
       '<button type="button" class="btn btn-ghost" data-action="zoom-in" aria-label="Zoom in">+</button>' +
       '<button type="button" class="btn btn-ghost" data-action="zoom-reset">Reset view</button></div>' +
       '<p class="small muted">Drag to pan. Pinch, or use the buttons, to zoom. Double tap the tracing to zoom in or back out.</p>' +
-      '<p class="small muted tracing-credit">' + terms('Real ECGs from PTB-XL 1.0.3 (Wagner et al. 2022, PhysioNet, DOI 10.13026/kfzx-aw45), CC BY 4.0. Tracings rendered for this quiz; explanations are original, state standard criteria, and were not reviewed by a cardiologist for this site. Study only, never a diagnosis.', suppressed) + '</p>';
+      '<p class="small muted tracing-credit">' + terms('Real ECGs from PTB-XL 1.0.3 (Wagner et al. 2022, PhysioNet, DOI 10.13026/kfzx-aw45), CC BY 4.0. Tracings rendered for this study guide; explanations are original, state standard criteria, and were not reviewed by a cardiologist for this site. Study only, never a diagnosis.', suppressed) + '</p>';
   }
   function answerTeaching(entry) {
     var item = entry.item, chosenOriginal = entry.order[quiz.chosen];

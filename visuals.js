@@ -1,5 +1,5 @@
 'use strict';
-/* Original schematic diagrams for the Clinical Skills Quiz, drawn as
+/* Original schematic diagrams for the NHA Study Guide, drawn as
    inline SVG in the site style. No copied textbook or National
    Healthcareer Association (NHA) images. Real electrocardiograms live
    in tracing mode (PTB-XL); everything here is a labelled schematic.
@@ -46,9 +46,17 @@
   function arrow(x1,y1,x2,y2,color,w){var a=Math.atan2(y2-y1,x2-x1),L=9;
     return ln(x1,y1,x2,y2,color,w||2.5)+poly(x2+','+y2+' '+(x2-L*Math.cos(a-.45))+','+
       (y2-L*Math.sin(a-.45))+' '+(x2-L*Math.cos(a+.45))+','+(y2-L*Math.sin(a+.45)),color,'none');}
-  function gridPaper(x,y,w,h,small){var s=rect(x,y,w,h,8,C.paper,'none',0),i;
-    for(i=0;i*small<=w;i++)s+=ln(x+i*small,y,x+i*small,y+h,i%5?C.grid:C.grid2,i%5?.7:1.4);
-    for(i=0;i*small<=h;i++)s+=ln(x,y+i*small,x+w,y+i*small,i%5?C.grid:C.grid2,i%5?.7:1.4);
+  /* Real ECG thermal paper: warm stock, fine pink 1 mm grid with the
+     heavier 5 mm lines, a soft shadow where the sheet lifts, and a
+     slightly darker worn lower edge. Grid spacing is unchanged, so
+     every box still means what the caption says it means. */
+  function gridPaper(x,y,w,h,small){
+    var s='<ellipse cx="'+(x+w/2)+'" cy="'+(y+h+4)+'" rx="'+(w/2)+'" ry="7" fill="url(#cqCool)"/>'+
+      rect(x,y,w,h,6,'url(#cqPaper)','rgba(140,110,90,.55)',1),i;
+    for(i=0;i*small<=w;i++)s+=ln(x+i*small,y+1,x+i*small,y+h-1,i%5?'rgba(219,138,130,.52)':'rgba(196,92,86,.78)',i%5?.6:1.3);
+    for(i=0;i*small<=h;i++)s+=ln(x+1,y+i*small,x+w-1,y+i*small,i%5?'rgba(219,138,130,.52)':'rgba(196,92,86,.78)',i%5?.6:1.3);
+    s+=rect(x,y,w,7,6,'rgba(255,252,244,.55)','none',0)+
+      rect(x,y+h-6,w,6,6,'rgba(150,116,88,.20)','none',0);
     return s;}
   /* ---- clinical art helpers (Dec 11, 2026 refinement) ----
      Original inline SVG, muted shading and thin outlines. Anatomy is
@@ -64,7 +72,7 @@
   function defs() {
     return '<defs>' +
       '<linearGradient id="cqSkin" x1="0" y1="0" x2="1" y2="0">' +
-      '<stop offset="0" stop-color="#7d5138"/><stop offset=".24" stop-color="#b07d5b"/>' +
+      '<stop offset="0" stop-color="#6f4a33"/><stop offset=".16" stop-color="#a97655"/><stop offset=".30" stop-color="#d2a67f"/>' +
       '<stop offset=".5" stop-color="#c99a76"/><stop offset=".78" stop-color="#a97655"/>' +
       '<stop offset="1" stop-color="#755034"/></linearGradient>' +
       '<linearGradient id="cqSkinV" x1="0" y1="0" x2="0" y2="1">' +
@@ -87,6 +95,65 @@
       '<radialGradient id="cqRbc" cx=".5" cy=".5" r=".5">' +
       '<stop offset="0" stop-color="#c07a72"/><stop offset=".55" stop-color="#a85455"/>' +
       '<stop offset=".86" stop-color="#7e383e"/><stop offset="1" stop-color="#653038"/></radialGradient>' +
+      /* Modeled light (Dec 11 realism pass): soft shadow and highlight
+         that fade to nothing, cylinder shading for tubes and limbs,
+         ECG thermal paper, screen glass, glove and cloth. Gradients,
+         not blur filters, so every renderer shows the same thing. */
+      '<radialGradient id="cqShade" cx=".5" cy=".5" r=".5">' +
+      '<stop offset="0" stop-color="#2a1710" stop-opacity=".62"/>' +
+      '<stop offset=".55" stop-color="#2a1710" stop-opacity=".34"/>' +
+      '<stop offset="1" stop-color="#2a1710" stop-opacity="0"/></radialGradient>' +
+      '<radialGradient id="cqCool" cx=".5" cy=".5" r=".5">' +
+      '<stop offset="0" stop-color="#08151c" stop-opacity=".66"/>' +
+      '<stop offset=".55" stop-color="#08151c" stop-opacity=".34"/>' +
+      '<stop offset="1" stop-color="#08151c" stop-opacity="0"/></radialGradient>' +
+      '<radialGradient id="cqHi" cx=".5" cy=".5" r=".5">' +
+      '<stop offset="0" stop-color="#ffe9d2" stop-opacity=".75"/>' +
+      '<stop offset=".55" stop-color="#ffe9d2" stop-opacity=".32"/>' +
+      '<stop offset="1" stop-color="#ffe9d2" stop-opacity="0"/></radialGradient>' +
+      '<radialGradient id="cqGlare" cx=".5" cy=".5" r=".5">' +
+      '<stop offset="0" stop-color="#eaf6f8" stop-opacity=".8"/>' +
+      '<stop offset="1" stop-color="#eaf6f8" stop-opacity="0"/></radialGradient>' +
+      /* overlay for any upright cylinder: dark limb edges, one lit band */
+      '<linearGradient id="cqCyl" x1="0" y1="0" x2="1" y2="0">' +
+      '<stop offset="0" stop-color="#10181c" stop-opacity=".5"/>' +
+      '<stop offset=".14" stop-color="#ffffff" stop-opacity=".34"/>' +
+      '<stop offset=".30" stop-color="#ffffff" stop-opacity=".05"/>' +
+      '<stop offset=".62" stop-color="#10181c" stop-opacity=".06"/>' +
+      '<stop offset=".86" stop-color="#10181c" stop-opacity=".34"/>' +
+      '<stop offset="1" stop-color="#10181c" stop-opacity=".55"/></linearGradient>' +
+      /* overlay for a limb lying across the frame, lit from above */
+      '<linearGradient id="cqCylV" x1="0" y1="0" x2="0" y2="1">' +
+      '<stop offset="0" stop-color="#2a1710" stop-opacity=".42"/>' +
+      '<stop offset=".16" stop-color="#ffe9d2" stop-opacity=".38"/>' +
+      '<stop offset=".42" stop-color="#ffe9d2" stop-opacity=".04"/>' +
+      '<stop offset=".78" stop-color="#2a1710" stop-opacity=".22"/>' +
+      '<stop offset="1" stop-color="#2a1710" stop-opacity=".58"/></linearGradient>' +
+      '<linearGradient id="cqArm" x1="0" y1="0" x2="0" y2="1">' +
+      '<stop offset="0" stop-color="#8a5f42"/><stop offset=".18" stop-color="#c99a76"/>' +
+      '<stop offset=".42" stop-color="#bb8a66"/><stop offset=".74" stop-color="#9a6c4e"/>' +
+      '<stop offset="1" stop-color="#6f4a33"/></linearGradient>' +
+      '<linearGradient id="cqPaper" x1="0" y1="0" x2="0" y2="1">' +
+      '<stop offset="0" stop-color="#fdf6ec"/><stop offset=".5" stop-color="#f7ecdc"/>' +
+      '<stop offset="1" stop-color="#ecdcc4"/></linearGradient>' +
+      '<linearGradient id="cqScreen" x1="0" y1="0" x2="1" y2="1">' +
+      '<stop offset="0" stop-color="#1d3542"/><stop offset=".35" stop-color="#0b1c26"/>' +
+      '<stop offset="1" stop-color="#07141c"/></linearGradient>' +
+      '<linearGradient id="cqPlastic" x1="0" y1="0" x2="1" y2="1">' +
+      '<stop offset="0" stop-color="#44626e"/><stop offset=".45" stop-color="#2b4652"/>' +
+      '<stop offset="1" stop-color="#182c36"/></linearGradient>' +
+      '<linearGradient id="cqGlove" x1="0" y1="0" x2="1" y2="0">' +
+      '<stop offset="0" stop-color="#3c626b"/><stop offset=".22" stop-color="#7fa8ae"/>' +
+      '<stop offset=".5" stop-color="#5e8f96"/><stop offset="1" stop-color="#33545d"/></linearGradient>' +
+      '<linearGradient id="cqCloth" x1="0" y1="0" x2="1" y2="0">' +
+      '<stop offset="0" stop-color="#223a46"/><stop offset=".25" stop-color="#3d5c6a"/>' +
+      '<stop offset=".6" stop-color="#33525f"/><stop offset="1" stop-color="#1c303b"/></linearGradient>' +
+      '<linearGradient id="cqBone" x1="0" y1="0" x2="1" y2="0">' +
+      '<stop offset="0" stop-color="#b3a58c"/><stop offset=".3" stop-color="#ece2cc"/>' +
+      '<stop offset=".7" stop-color="#ded3bf"/><stop offset="1" stop-color="#a08e72"/></linearGradient>' +
+      '<clipPath id="cqHeartClip"><path d="M58 62 C34 70 20 96 20 132 C20 176 46 214 92 234 ' +
+      'C108 241 126 246 140 248 C148 232 162 206 172 178 C184 144 186 108 174 84 ' +
+      'C162 60 136 48 108 50 C88 51 72 55 58 62 Z"/></clipPath>' +
       '</defs>';
   }
   function ell(x, y, rx, ry, fill, stroke, w, extra) {
@@ -95,6 +162,21 @@
       '" stroke-width="' + (w || 0) + '" ' + (extra || '') + '/>';
   }
   function grp(t, inner) { return '<g transform="' + t + '">' + inner + '</g>'; }
+  /* Soft modeled light: a fading ellipse of shadow or highlight.
+     kind is cqShade (warm), cqCool, cqHi or cqGlare. */
+  function soft(x, y, rx, ry, kind, op, rot) {
+    return ell(x, y, rx, ry, 'url(#' + (kind || 'cqShade') + ')', 'none', 0,
+      'opacity="' + (op == null ? 1 : op) + '"' +
+      (rot ? ' transform="rotate(' + rot + ' ' + x + ' ' + y + ')"' : ''));
+  }
+  /* Ground contact shadow, soft at the edges like a real one. */
+  function contact(x, y, rx, ry, op) { return soft(x, y, rx, ry || 8, 'cqCool', op == null ? .9 : op); }
+  /* Fine surface strokes (muscle fibre, hair, fabric) along a list. */
+  function grain(ds, col, w, op) {
+    return '<g fill="none" stroke="' + col + '" stroke-width="' + (w || 1) +
+      '" stroke-linecap="round" opacity="' + (op == null ? .5 : op) + '">' +
+      ds.map(function (d) { return '<path d="' + d + '"/>'; }).join('') + '</g>';
+  }
   /* Bone: dark rim, ivory body, faint highlight. */
   function bone(d, w, op) {
     return path(d, 'rgba(60,38,26,.45)', w + 1.6, 'none', 'opacity="' + (op || 1) + '"') +
@@ -103,9 +185,14 @@
   }
   /* Blood vessel under or on skin: soft wall, lumen, specular line. */
   function vessel(d, col, w, op) {
-    return path(d, 'rgba(52,32,24,.35)', w + 1.5, 'none', 'opacity="' + (op || 1) + '"') +
-      path(d, col, w, 'none', 'opacity="' + (op || 1) + '"') +
-      path(d, 'rgba(235,245,245,.28)', Math.max(.8, w * .26), 'none', 'opacity="' + (op || 1) + '"');
+    var o = 'opacity="' + (op || 1) + '"';
+    /* the blue-grey bloom a vein makes through skin, then the wall in
+       shade, the lumen, and one specular line along the crown */
+    return path(d, 'rgba(70,100,125,.13)', w * 1.7, 'none', o) +
+      path(d, 'rgba(46,28,20,.5)', w + 1.6, 'none', o) +
+      path(d, col, w, 'none', o) +
+      path(d, 'rgba(20,30,40,.28)', w * .55, 'none', o) +
+      path(d, 'rgba(235,245,245,.34)', Math.max(.7, w * .18), 'none', o);
   }
   /* Foam ECG electrode: adhesive pad, gel ring, metal snap, lead dot. */
   function pad(x, y, r, col) {
@@ -113,7 +200,9 @@
       circ(x, y, r, 'url(#cqPad)', '#8d7f68', .8) +
       circ(x, y, r * .62, 'none', 'rgba(141,127,104,.65)', .8) +
       circ(x, y, r * .34, 'url(#cqMetal)', K.steelD, .8) +
-      circ(x, y, r * .15, col || K.steelD, 'none', 0);
+      circ(x, y, r * .15, col || K.steelD, 'none', 0) +
+      soft(x - r * .34, y - r * .4, r * .62, r * .42, 'cqGlare', .55, -30) +
+      soft(x + r * .4, y + r * .52, r * .7, r * .4, 'cqCool', .5, -30);
   }
   function cable(d, col) {
     return path(d, 'rgba(10,18,22,.55)', 3.4, 'none', '') +
@@ -163,6 +252,18 @@
         path('M' + X(23) + ' 312 L' + X(37) + ' 312 C' + X(42) + ' 314 ' + X(44) + ' 318 ' +
         X(42) + ' 321 L' + X(22) + ' 321 C' + X(20) + ' 318 ' + X(20) + ' 315 ' + X(23) + ' 312 Z',
         line, .8, skin, '');
+      /* modeled limbs: lit crown, shaded inner edge, deltoid and
+         forearm bellies, quadriceps, calf, knee and ankle hollows */
+      s += soft(X(72), 92, 13, 30, 'cqHi', .55, m * 8) +
+        soft(X(58), 128, 8, 42, 'cqShade', .62, m * 6) +
+        soft(X(80), 176, 10, 30, 'cqHi', .45, m * 5) +
+        soft(X(70), 190, 7, 26, 'cqShade', .5) +
+        soft(X(36), 228, 15, 34, 'cqHi', .5, m * 4) +
+        soft(X(15), 236, 8, 40, 'cqShade', .66) +
+        soft(X(30), 260, 11, 8, 'cqShade', .55) +
+        soft(X(34), 284, 10, 22, 'cqHi', .42) +
+        soft(X(24), 292, 6, 22, 'cqShade', .55) +
+        soft(X(84), 218, 8, 14, 'cqHi', .4);
     });
     /* neck, head, ears, hair */
     s += path('M90 34 L90 54 C90 60 84 62 76 64 L124 64 C116 62 110 60 110 54 L110 34 ' +
@@ -172,10 +273,39 @@
       path('M84.5 18 C84 4 92 -1 100 -1 C109 -1 116 5 115.5 18 C112 9 107 6 100 6 ' +
       'C92 6 87 10 84.5 18 Z', 'none', 0, '#2c211c', '') +
       path('M92 36 C96 39 104 39 108 36', 'rgba(70,42,28,.3)', 1, 'none', '');
+    /* A real head, not a mannequin ball: brow and cheek planes, eye
+       sockets, nose bridge and lips in tone rather than outline, and
+       hair with a lit crown. From behind, hair covers the skull. */
+    if (o.back) {
+      s += path('M84.5 26 C84 8 91 -1 100 -1 C110 -1 116 9 115.5 26 C115 36 112 42 108 45 ' +
+          'C103 41 97 41 92 45 C88 42 85 36 84.5 26 Z', 'none', 0, '#2c211c', '') +
+        soft(93, 12, 10, 13, 'cqHi', .38, -18) +
+        grain(['M90 4 C88 16 88 30 91 42', 'M100 2 C99 16 99 30 100 41',
+          'M110 4 C112 16 112 30 109 42'], 'rgba(220,190,160,.5)', .8, .55);
+    } else {
+      s += soft(100, 46, 11, 6, 'cqShade', .55) +          /* under the jaw */
+        soft(88, 26, 6, 13, 'cqShade', .42) + soft(113, 27, 5, 12, 'cqShade', .5) +
+        soft(97, 14, 9, 8, 'cqHi', .6) +                   /* forehead */
+        soft(91, 21, 4.6, 2.6, 'cqShade', .7) + soft(109, 21, 4.6, 2.6, 'cqShade', .7) +
+        path('M86.5 17.5 C89 16 93 16 95.5 17.2 M104.5 17.2 C107 16 111 16 113.5 17.5',
+          'rgba(44,30,22,.85)', 1.5, 'none', '') +          /* brows */
+        ell(91, 21.5, 2.8, 1.4, 'rgba(216,198,180,.75)', 'none', 0) + ell(109, 21.5, 2.8, 1.4, 'rgba(216,198,180,.75)', 'none', 0) +
+        circ(91, 21.5, 1.55, '#2a1a12', 'none', 0) + circ(109, 21.5, 1.55, '#2a1a12', 'none', 0) +
+        path('M87.8 20.6 C90 19.4 92.5 19.4 94.4 20.6 M105.6 20.6 C108 19.4 110.5 19.4 112.2 20.6',
+          'rgba(44,30,22,.8)', .9, 'none', '') +            /* lash lines */
+        path('M100 20 L99 28', 'rgba(255,233,210,.55)', 1.8, 'none', '') +
+        soft(100, 30.5, 4, 2.2, 'cqShade', .65) +           /* nose base */
+        soft(89, 29, 5, 4, 'cqHi', .45) + soft(111, 29, 5, 4, 'cqHi', .35) +
+        path('M94.5 35.5 C97 34.2 99 34.6 100 35.2 C101 34.6 103 34.2 105.5 35.5 ' +
+          'C103 38.4 97 38.4 94.5 35.5 Z', 'none', 0, 'rgba(122,74,66,.85)', '') +
+        soft(93, 8, 9, 7, 'cqHi', .4, -20) +
+        grain(['M90 3 C94 1 100 0 106 2', 'M88 7 C93 4 102 3 110 6'],
+          'rgba(220,190,160,.55)', .8, .6);
+    }
     /* torso: shoulders, chest, waist, pelvis */
     s += path('M100 54 C82 52 60 54 46 60 C36 65 33 76 35 92 C37 112 42 130 47 148 ' +
-      'C50 162 50 176 46 190 C44 200 48 206 58 208 L142 208 C152 206 156 200 154 190 ' +
-      'C150 176 150 162 153 148 C158 130 163 112 165 92 C167 76 164 65 154 60 ' +
+      'C52 162 54 174 50 190 C48 200 52 206 60 208 L140 208 C148 206 152 200 150 190 ' +
+      'C146 174 148 162 153 148 C158 130 163 112 165 92 C167 76 164 65 154 60 ' +
       'C140 54 118 52 100 54 Z', line, 1.1, skin, '');
     /* trapezius, pectoral folds, sternocleidomastoid, umbilicus */
     s += path('M90 44 L97 58 M110 44 L103 58', 'rgba(70,42,28,.3)', 1.2, 'none', '') +
@@ -184,9 +314,27 @@
       path('M58 150 C54 166 54 180 58 192 M142 150 C146 166 146 180 142 192',
         'rgba(70,42,28,.18)', 1.2, 'none', '') +
       ell(100, 168, 2.2, 3, 'rgba(70,42,28,.4)', 'none', 0);
+    /* torso volume: trapezius slope, pectoral crowns and the shadow
+       under them, sternum hollow, abdominal planes, iliac crests */
+    if (!o.shirt) {
+      s += soft(100, 60, 30, 9, 'cqShade', .5) +
+        soft(72, 92, 24, 20, 'cqHi', .58, -10) + soft(128, 92, 24, 20, 'cqHi', .46, 10) +
+        soft(72, 114, 24, 8, 'cqShade', .66, -6) + soft(128, 114, 24, 8, 'cqShade', .66, 6) +
+        soft(100, 96, 7, 30, 'cqShade', .42) +
+        soft(44, 120, 10, 44, 'cqShade', .6) + soft(156, 120, 10, 44, 'cqShade', .68) +
+        soft(86, 144, 13, 17, 'cqHi', .4) + soft(114, 144, 13, 17, 'cqHi', .32) +
+        soft(86, 172, 12, 15, 'cqHi', .34) + soft(114, 172, 12, 15, 'cqHi', .27) +
+        soft(100, 156, 4, 34, 'cqShade', .4) +
+        soft(58, 186, 13, 7, 'cqShade', .5, -18) + soft(142, 186, 13, 7, 'cqShade', .5, 18);
+      if (!o.back) s += circ(74, 106, 2.4, 'rgba(110,70,58,.8)', 'none', 0) +
+        circ(126, 106, 2.4, 'rgba(110,70,58,.8)', 'none', 0) +
+        path('M88 132 C94 136 106 136 112 132', 'rgba(70,42,28,.22)', 1.2, 'none', '');
+    }
     if (o.shorts !== false) {
       s += path('M46 184 L154 184 C156 200 154 214 150 226 L112 226 C106 216 102 208 100 202 ' +
-        'C98 208 94 216 88 226 L50 226 C46 214 44 200 46 184 Z', K.clothD, 1, K.cloth, '') +
+        'C98 208 94 216 88 226 L50 226 C46 214 44 200 46 184 Z', K.clothD, 1, 'url(#cqCloth)', '') +
+        soft(72, 206, 22, 18, 'cqCool', .55) + soft(132, 206, 20, 18, 'cqCool', .65) +
+        grain(['M58 194 C56 206 58 216 62 224','M84 196 C82 206 82 216 85 224','M118 196 C120 206 120 216 117 224','M144 194 C146 206 144 216 140 224'], 'rgba(10,20,26,.7)', 1.2, .6) +
         path('M46 190 L154 190', 'rgba(230,242,242,.18)', 1.2, 'none', '') +
         path('M100 190 L100 202 M62 190 C60 202 60 214 62 226 M138 190 C140 202 140 214 138 226',
           'rgba(16,28,34,.45)', 1, 'none', '');
@@ -198,6 +346,18 @@
         path('M86 54 C92 64 108 64 114 54 C108 58 92 58 86 54 Z', 'none', 0, 'rgba(16,28,34,.35)', '') +
         path('M48 58 C36 62 28 74 24 92 L22 112 C32 116 42 116 50 112 C48 92 47 74 48 58 Z', 'rgba(16,28,34,.5)', .9, o.shirt, '') +
         path('M152 58 C164 62 172 74 176 92 L178 112 C168 116 158 116 150 112 C152 92 153 74 152 58 Z', 'rgba(16,28,34,.5)', .9, o.shirt, '');
+      /* cotton over a body: chest and shoulder light, armpit and waist
+         shadow, hanging folds, collar rib and hem stitching */
+      s += soft(78, 94, 30, 30, 'cqHi', .34) + soft(100, 62, 26, 8, 'cqCool', .55) +
+        soft(46, 128, 11, 46, 'cqCool', .68) + soft(154, 128, 11, 46, 'cqCool', .78) +
+        soft(100, 178, 44, 10, 'cqCool', .5) +
+        soft(30, 92, 10, 22, 'cqCool', .6) + soft(172, 92, 10, 22, 'cqCool', .7) +
+        grain(['M62 116 C60 140 62 162 66 180','M82 128 C80 148 82 166 86 180',
+          'M120 128 C122 148 120 166 116 180','M140 116 C142 140 140 162 136 180',
+          'M54 92 C58 104 58 114 54 126','M146 92 C142 104 142 114 146 126'],
+          'rgba(8,16,22,.75)', 1.3, .55) +
+        path('M86 54 C92 65 108 65 114 54', 'rgba(8,16,22,.55)', 2.4, 'none', '') +
+        path('M50 180 L150 180', 'rgba(230,242,242,.22)', 1, 'none', 'stroke-dasharray="3 3"');
     }
     return s;
   }
@@ -226,7 +386,7 @@
     /* sternum: manubrium, angle, body, xiphoid */
     s += path('M91 57 C95 55 105 55 109 57 L111 68 C111 73 109 76 107 78 L106 126 ' +
       'C106 132 103 135 100 135 C97 135 94 132 94 126 L93 78 C91 76 89 73 89 68 Z',
-      K.boneD, 1, K.bone, 'opacity="' + op + '"') +
+      K.boneD, 1, 'url(#cqBone)', 'opacity="' + op + '"') +
       path('M92 77 L108 77', 'rgba(120,102,78,.8)', 1.4, 'none', '') +
       path('M97 135 L103 135 L100 144 Z', K.boneD, .8, K.cartilage, 'opacity="' + op + '"') +
       path('M100 62 L100 130', 'rgba(255,252,242,.55)', 2, 'none', '');
@@ -236,7 +396,7 @@
      fold. Scapulae and spine are added only where a diagram earns them. */
   function bodyBack(o) {
     o = o || {};
-    var s = bodyFront({ shorts: o.shorts, skin: o.skin });
+    var s = bodyFront({ shorts: o.shorts, skin: o.skin, back: true });
     s += path('M100 46 L64 62 C76 84 88 104 100 128 C112 104 124 84 136 62 Z',
         'none', 0, 'rgba(70,42,28,.10)', '') +
       path('M100 128 C82 122 62 128 50 142 C54 164 66 180 84 188 L100 190 Z',
@@ -303,6 +463,32 @@
         neutral ? 'rgba(222,232,232,.3)' : 'rgba(226,204,160,.5)', 3.4, 'none', '') +
       path('M40 160 C58 198 92 224 128 236', 'rgba(255,220,200,.10)', 14, 'none', '') +
       path('M168 110 C172 148 160 194 142 232', 'rgba(40,16,22,.18)', 10, 'none', '');
+    /* Wet muscle, not a symbol: a lit right-ventricular crown, the
+       left ventricle falling into shade toward its border, fibre
+       direction sweeping to the apex, epicardial fat along the
+       grooves, small surface veins, and specular sheen. Neutral
+       hearts get the same modelling in grey, so blank art leaks
+       nothing by colour. */
+    s += '<g clip-path="url(#cqHeartClip)">' + soft(72, 168, 52, 66, 'cqHi', neutral ? .3 : .42, -14) +
+      soft(168, 168, 34, 82, 'cqShade', .72, 10) +
+      soft(28, 150, 20, 70, 'cqShade', .6) +
+      soft(100, 238, 56, 20, 'cqShade', .55) +
+      soft(56, 92, 30, 26, 'cqHi', .3, -20) +
+      grain(['M34 150 C52 188 84 220 124 240','M44 132 C62 176 94 214 132 238',
+        'M66 128 C82 172 108 212 138 240','M128 120 C140 160 144 202 140 240',
+        'M152 116 C162 156 160 200 146 234','M36 178 C58 210 92 234 128 246',
+        'M92 126 C104 168 120 210 140 242'],
+        neutral ? 'rgba(20,34,42,.8)' : 'rgba(70,30,36,.85)', 1.5, .38) +
+      grain(['M52 142 C70 182 100 218 134 240','M116 122 C128 164 136 206 140 242',
+        'M162 128 C168 168 162 210 148 238'],
+        'rgba(255,220,200,.8)', 1.2, .3) +
+      grain(['M30 122 C58 136 92 140 124 134','M104 134 C112 172 124 212 138 243'],
+        neutral ? 'rgba(200,212,214,.8)' : 'rgba(232,208,160,.9)', 5.5, .5) +
+      vessel('M60 138 C54 168 58 198 74 224', neutral ? '#4d6672' : '#6d5a72', 2.4, .65) +
+      vessel('M148 128 C156 160 154 196 142 228', neutral ? '#4d6672' : '#6d5a72', 2.2, .6) +
+      soft(66, 140, 30, 13, 'cqGlare', .5, -32) +
+      soft(52, 196, 18, 8, 'cqGlare', .32, -46) +
+      soft(132, 78, 22, 9, 'cqGlare', .3, 18) + '</g>';
     return s;
   }
   /* Evacuated tube: ridged safety cap with a rubber stopper, glass
@@ -334,6 +520,8 @@
       s += rect(bx + bw * .16 + i * lw * .075, lyy + lh - 13, i % 3 ? 1.2 : 2.4, 9, 0,
         'rgba(50,58,62,.75)', 'none', 0);
     }
+    s += path(body, 'none', 0, 'url(#cqCyl)', '') +
+      soft(x + w / 2, y + h - 4, bw * .42, 7, 'cqCool', .55);
     s += path('M' + (bx + bw * .16) + ' ' + (by + 5) + ' L' + (bx + bw * .16) + ' ' +
       (y + h - r * .7), 'rgba(255,255,255,.5)', 2.4, 'none', '') +
       path('M' + (bx + bw * .86) + ' ' + (by + 6) + ' L' + (bx + bw * .86) + ' ' +
@@ -347,6 +535,7 @@
     }
     s += rect(x + w * .1, y + 6, w * .14, capH - 8, 3, 'rgba(255,255,255,.28)', 'none', 0) +
       rect(x - 1, y + capH - 4, w + 2, 4, 2, cap, 'rgba(20,26,30,.4)', .7);
+    s += rect(x, y + 3, w, capH - 1, 4, 'url(#cqCyl)', 'none', 0);
     return s;
   }
   /* Blood culture bottle: flip cap, septum neck, glass, broth, label. */
@@ -380,6 +569,8 @@
     }
     s += path('M' + (x + w * .14) + ' ' + (shoulder + 16) + ' L' + (x + w * .14) + ' ' +
       (y + h - 14), 'rgba(255,255,255,.45)', 3, 'none', '');
+    s += rect(x + 2, shoulder + 14, w - 4, h - h * .2 - 16, 12, 'url(#cqCyl)', 'none', 0) +
+      soft(x + w * .3, shoulder + 22, w * .2, 9, 'cqGlare', .5, -24);
     /* aluminium crimp and flip-off cap */
     s += rect(nx - 3, y + h * .055, neckW + 6, h * .075, 3, 'url(#cqMetal)', K.steelD, .8) +
       rect(nx - 5, y, neckW + 10, h * .065, 5, capCol || '#4d646e', 'rgba(20,26,30,.45)', .9) +
@@ -536,7 +727,7 @@ var EKG_DIAGRAMS = (function () {
         /* P 90-140, QRS 185-260, ST 260-310, T 310-390, baseline 200 */
         s += path('M40 200 L90 200 C102 200 104 168 115 168 C126 168 128 200 140 200 L185 200 ' +
           'L198 214 L222 68 L246 226 L260 200 L310 200 C326 200 330 152 350 152 C370 152 374 200 390 200 L480 200',
-          C.dark, 3.5, 'none', '');
+          '#1c2226', 2.7, 'none', '');
         if (!labeled) return s + '</svg>';
         s += pill(115, 146, 'P', C.bg, C.teal, 15);
         s += pill(222, 46, 'QRS', C.bg, C.coral, 15);
@@ -563,7 +754,7 @@ var EKG_DIAGRAMS = (function () {
       svg: function (labeled) {
         var s = open() + gridPaper(20, 30, 300, 250, 10) + rect(20, 30, 300, 250, 8, 'none', C.line, 1.5);
         /* calibration pulse: 100 px tall where 10 px = 1 mm, so 10 mm */
-        s += path('M38 256 L72 256 L72 156 L118 156 L118 256 L158 256', C.dark, 3.5, 'none', '');
+        s += path('M38 256 L72 256 L72 156 L118 156 L118 256 L158 256', '#1c2226', 2.7, 'none', '');
         if (!labeled) return s + '</svg>';
         s += rect(170, 80, 50, 50, 2, 'rgba(47,212,196,0.35)', '#0b7a6e', 3);
         s += rect(260, 170, 10, 10, 1, C.coral, '#c2483a', 2);
@@ -774,6 +965,12 @@ var EKG_DIAGRAMS = (function () {
           path('M118 120 C126 130 133 131 137 124 C142 131 149 129 154 120', flap, 2.6, 'none', '') +
           path('M78 102 C84 110 90 110 96 102', flap, 2.6, 'none', '') +
           path('M98 82 C104 90 110 90 116 82', flap, 2.6, 'none', '');
+        h += '<g clip-path="url(#cqHeartClip)">' +
+          soft(58, 104, 30, 36, 'cqCool', .55) + soft(72, 188, 36, 40, 'cqCool', .5) +
+          soft(140, 92, 28, 26, 'cqShade', .5) + soft(140, 180, 26, 52, 'cqShade', .62) +
+          soft(48, 88, 18, 10, 'cqGlare', .4, -28) + soft(128, 76, 18, 9, 'cqGlare', .36, -20) +
+          grain(['M44 160 C58 188 82 210 110 222','M124 140 C130 176 136 208 142 232',
+            'M150 136 C156 172 152 206 142 232'], 'rgba(30,16,20,.8)', 1.4, .4) + '</g>';
         s += grp('translate(146 44) scale(1.14)', h);
         if (!labeled) return s + '</svg>';
         /* flow arrows, in screen space */
@@ -826,7 +1023,7 @@ var EKG_DIAGRAMS = (function () {
     s += rect(0, cy + 74, 520, 16, 6, '#17404f', 'rgba(185,214,210,.18)', 1);
     /* rolled sleeve on the upper arm */
     s += path('M0 ' + (cy - 62) + ' L64 ' + (cy - 58) + ' C74 ' + (cy - 30) + ' 74 ' +
-      (cy + 34) + ' 66 ' + (cy + 66) + ' L0 ' + (cy + 70) + ' Z', K.clothD, 1.2, K.cloth, '') +
+      (cy + 34) + ' 66 ' + (cy + 66) + ' L0 ' + (cy + 70) + ' Z', K.clothD, 1.2, 'url(#cqCloth)', '') +
       path('M58 ' + (cy - 58) + ' C68 ' + (cy - 28) + ' 68 ' + (cy + 34) + ' 60 ' + (cy + 66),
         'rgba(230,242,242,.22)', 5, 'none', '') +
       path('M14 ' + (cy - 40) + ' C28 ' + (cy - 10) + ' 28 ' + (cy + 24) + ' 16 ' + (cy + 52),
@@ -837,7 +1034,7 @@ var EKG_DIAGRAMS = (function () {
       (cy - 30) + ' 520 ' + (cy - 20) + ' L520 ' + (cy + 30) + ' C450 ' + (cy + 38) +
       ' ' + (ex + 90) + ' ' + (cy + 56) + ' ' + ex + ' ' + (cy + 60) + ' C170 ' + (cy + 68) +
       ' 110 ' + (cy + 68) + ' 66 ' + (cy + 64) + ' C58 ' + (cy + 24) + ' 58 ' + (cy - 20) +
-      ' 64 ' + (cy - 56) + ' Z', line, 1.2, 'url(#cqSkinV)', '');
+      ' 64 ' + (cy - 56) + ' Z', line, 1.2, 'url(#cqArm)', '');
     /* biceps belly, tendon into the fossa, brachioradialis, crease */
     s += path('M92 ' + (cy - 34) + ' C140 ' + (cy - 44) + ' 190 ' + (cy - 38) + ' ' +
       (ex - 16) + ' ' + (cy - 18), 'rgba(70,42,28,.20)', 7, 'none', '') +
@@ -854,6 +1051,18 @@ var EKG_DIAGRAMS = (function () {
       path('M' + (ex + 8) + ' ' + (cy - 40) + ' C' + (ex + 2) + ' ' + (cy - 8) + ' ' +
       (ex + 4) + ' ' + (cy + 24) + ' ' + (ex + 10) + ' ' + (cy + 54),
         'rgba(70,42,28,.18)', 1.2, 'none', '');
+    /* volume: lit crowns of biceps and forearm, the fossa hollow,
+       shadow where the arm meets the surface, fine skin creases */
+    s += soft(150, cy - 30, 86, 22, 'cqHi', .5, -3) +
+      soft(ex + 130, cy - 16, 96, 17, 'cqHi', .42, -2) +
+      soft(ex + 6, cy + 6, 34, 40, 'cqShade', .5) +
+      soft(160, cy + 56, 130, 15, 'cqShade', .62) +
+      soft(ex + 170, cy + 30, 120, 12, 'cqShade', .55) +
+      soft(96, cy + 6, 26, 48, 'cqShade', .45) +
+      grain(['M' + (ex - 18) + ' ' + (cy - 38) + ' C' + (ex - 24) + ' ' + (cy - 6) + ' ' + (ex - 22) + ' ' + (cy + 26) + ' ' + (ex - 14) + ' ' + (cy + 54),
+        'M120 ' + (cy - 46) + ' C170 ' + (cy - 52) + ' 214 ' + (cy - 46) + ' ' + (ex - 20) + ' ' + (cy - 30),
+        'M' + (ex + 60) + ' ' + (cy + 34) + ' C' + (ex + 150) + ' ' + (cy + 28) + ' 460 ' + (cy + 26) + ' 520 ' + (cy + 24)],
+        'rgba(70,42,28,.8)', 1.2, .35);
     return s;
   }
   /* Superficial veins of the fossa for the horizontal arm: cephalic
@@ -880,7 +1089,7 @@ var EKG_DIAGRAMS = (function () {
       (x + 48) + ' ' + (y - 8) + ' ' + (x + 56) + ' ' + (y + 6) + ' C' + (x + 62) + ' ' +
       (y + 20) + ' ' + (x + 54) + ' ' + (y + 38) + ' ' + (x + 50) + ' ' + (y + 62) +
       ' C' + (x + 48) + ' ' + (y + 92) + ' ' + (x + 52) + ' 330 ' + (x + 56) + ' 360 Z',
-      K.gloveD, 1.2, K.glove, '');
+      K.gloveD, 1.2, 'url(#cqGlove)', '');
     s += path('M' + (x + 18) + ' ' + (y + 6) + ' C' + (x + 30) + ' ' + (y - 2) + ' ' +
       (x + 46) + ' ' + (y - 1) + ' ' + (x + 54) + ' ' + (y + 8),
       'rgba(230,245,245,.45)', 3, 'none', '') +
@@ -1075,6 +1284,10 @@ var CPT_DIAGRAMS = {
 path('M168 122 C186 100 206 90 228 92 L232 106 C210 108 192 118 180 134 Z', '#8c3f3a', 1.2, '#c06a5a', '') +
         path('M178 136 C196 142 208 156 212 176 L198 182 C192 162 184 148 172 142 Z', '#8c3f3a', 1.2, '#b35a4e', '') +
         ell(172, 132, 10, 7, '#a34f44', '#8c3f3a', 1.2);
+      s += soft(146, 182, 10, 66, 'cqHi', .45) + soft(172, 182, 9, 66, 'cqShade', .6) +
+        soft(154, 252, 30, 8, 'cqShade', .6) +
+        grain(['M138 140 C146 146 162 146 172 140','M136 226 C146 232 164 232 174 226'],
+          'rgba(70,26,24,.8)', 1.4, .5);
       s += circ(262, 190, 6, C.coral, C.paper, 2);
       /* measured gap from tourniquet edge to the site */
       s += ln(184, 92, 260, 92, C.amber, 1.8, '5 5') +
@@ -1150,6 +1363,16 @@ path('M168 122 C186 100 206 90 228 92 L232 106 C210 108 192 118 180 134 Z', '#8c
       s += ell(416, 196, 30, 52, 'rgba(70,42,28,.10)', 'none', 0) +
         ell(416, 282, 34, 24, 'rgba(232,196,168,.18)', 'none', 0) +
         path('M380 132 C404 122 438 122 458 134', 'rgba(70,42,28,.25)', 1.3, 'none', '');
+      /* palm and sole volume: thenar and hypothenar crowns, hollow of
+         the palm, heel pad and arch in shade, skin creases */
+      s += soft(190, 268, 30, 52, 'cqHi', .5, -16) + soft(88, 266, 20, 46, 'cqHi', .36) +
+        soft(140, 268, 30, 44, 'cqShade', .48) + soft(140, 344, 52, 22, 'cqShade', .5) +
+        soft(262, 238, 22, 34, 'cqHi', .4, 38) +
+        soft(416, 282, 40, 26, 'cqHi', .5) + soft(398, 198, 20, 56, 'cqShade', .55, 6) +
+        soft(420, 132, 38, 22, 'cqHi', .42) +
+        grain(['M84 238 C116 228 156 228 192 236','M96 300 C124 292 158 292 186 300',
+          'M382 268 C402 260 432 260 452 268','M386 156 C408 148 436 148 454 156'],
+          'rgba(70,42,28,.8)', 1.1, .32);
       if (!labeled) { return s + '</svg>'; }
       /* off-centre pads on the ring and middle fingers */
       [[124, 84], [162, 68]].forEach(function (p) {
@@ -1189,6 +1412,7 @@ path('M168 122 C186 100 206 90 228 92 L232 106 C210 108 192 118 180 134 Z', '#8c
       var i;
       s += rect(0, 0, 520, 360, 18, C.panel, 'none', 0);
       s += circ(486, 330, 76, C.panel2, 'none', 0);
+      s += soft(120, 316, 96, 12, 'cqCool', .8) + soft(362, 148, 130, 10, 'cqCool', .6);
       /* Order sheet. */
       s += rect(28, 52, 176, 258, 12, C.paper, C.muted, 2);
       s += rect(28, 52, 176, 38, 12, labeled ? C.teal : '#8a97a3', 'none', 0);
@@ -1199,7 +1423,10 @@ path('M168 122 C186 100 206 90 228 92 L232 106 C210 108 192 118 180 134 Z', '#8c
       s += circ(248, 106, 7, C.panel, C.muted, 2) + circ(476, 106, 7, C.panel, C.muted, 2);
       /* Tube with a wrap label. */
       s += tube(356, 168, 62, 168, labeled ? '#9b7ed9' : '#8a97a3', labeled ? '#8e3538' : '#5f7d88', 0.62);
-      s += rect(348, 224, 78, 82, 7, C.paper, C.muted, 1);
+      s += rect(348, 224, 78, 82, 7, C.paper, C.muted, 1) +
+        rect(348, 224, 78, 82, 7, 'url(#cqCyl)', 'none', 0) +
+        soft(70, 120, 34, 90, 'cqGlare', .35) + soft(196, 180, 16, 120, 'cqCool', .45) +
+        soft(300, 92, 70, 22, 'cqGlare', .4, -6) + soft(460, 116, 40, 24, 'cqCool', .4);
       if (!labeled) {
         s += ln(50, 122, 182, 122, '#c9bda9', 5, '') + ln(50, 152, 150, 152, '#c9bda9', 5, '');
         s += ln(282, 94, 442, 94, '#c9bda9', 5, '') + ln(304, 116, 420, 116, '#c9bda9', 5, '');
@@ -1286,6 +1513,9 @@ path('M168 122 C186 100 206 90 228 92 L232 106 C210 108 192 118 180 134 Z', '#8c
         a = i * Math.PI / 3;
         s += circ(164 + Math.cos(a) * 24.5, 180 + Math.sin(a) * 24.5, 2.4, '#223842', 'none', 0);
       }
+      s += soft(104, 84, 76, 26, 'cqGlare', .5, -28) +
+        soft(232, 292, 70, 22, 'cqCool', .65, -28) +
+        circ(164, 180, 116, 'none', 'rgba(230,242,242,.16)', 2.4);
       /* spun specimens: serum over gel over clot */
       s += rect(332, 36, 172, 252, 16, C.panel2, C.line, 1);
       var fills = ['#d9b96a', '#b04a4e', '#e3d6bd'];
@@ -1412,6 +1642,13 @@ path('M168 122 C186 100 206 90 228 92 L232 106 C210 108 192 118 180 134 Z', '#8c
             'rgba(16,28,34,.5)', 1, l ? '#2b6a72' : '#28505f', '') +
           path('M36 232 C20 244 14 262 18 278 M80 232 C96 244 102 262 98 278', K.skinM, 11, 'none', '') +
           path('M40 292 C28 300 18 304 8 304 M76 292 C88 300 98 304 108 304', K.skinM, 12, 'none', '');
+        s += soft(52, 188, 15, 18, 'cqHi', .5) + soft(58, 216, 14, 7, 'cqShade', .55) +
+          soft(50, 197, 4, 2.4, 'cqShade', .7) + soft(66, 197, 4, 2.4, 'cqShade', .7) +
+          circ(50, 197.5, 1.7, '#2a1a12', 'none', 0) + circ(66, 197.5, 1.7, '#2a1a12', 'none', 0) +
+          path('M53 208 C56 206.5 60 206.5 63 208 C61 211 55 211 53 208 Z', 'none', 0, 'rgba(122,74,66,.85)', '') +
+          soft(58, 286, 30, 12, 'cqCool', .55) +
+          grain(['M44 232 C42 252 44 272 48 288','M72 232 C74 252 72 272 68 288'],
+            'rgba(8,16,22,.8)', 1.2, .45);
         /* child and adult share the measured body at true relative size */
         s += grp('translate(96 128) scale(.56)', bodyFront({ shirt: l ? '#33586b' : '#28505f' }));
         s += grp('translate(186 62) scale(.765)', bodyFront({ shirt: l ? '#6b5a34' : '#28505f' }));
@@ -1429,7 +1666,7 @@ path('M168 122 C186 100 206 90 228 92 L232 106 C210 108 192 118 180 134 Z', '#8c
         s += rect(18, 272, 272, 12, 6, '#17404f', 'rgba(185,214,210,.18)', 1) +
           path('M14 206 C70 196 140 200 196 212 C236 220 268 226 296 228 L296 262 ' +
           'C240 268 180 268 128 264 C80 260 40 258 14 256 Z',
-          'rgba(70,42,28,.55)', 1.2, 'url(#cqSkinV)', '') +
+          'rgba(70,42,28,.55)', 1.2, 'url(#cqArm)', '') +
           path('M196 212 C190 230 190 248 196 266', 'rgba(70,42,28,.35)', 1.5, 'none', '');
         s += path('M58 192 L158 198 C166 224 166 248 158 272 L58 268 C50 242 50 216 58 192 Z',
             'rgba(16,28,34,.6)', 1.3, l ? '#2b6a72' : NEUTRAL, '') +
@@ -1450,7 +1687,12 @@ path('M168 122 C186 100 206 90 228 92 L232 106 C210 108 192 118 180 134 Z', '#8c
             circ(208, 238, 17, 'url(#cqMetal)', K.steelD, 1.6) +
             circ(208, 238, 11.5, '#31474f', 'rgba(230,242,242,.3)', 1);
         }
-        s += circ(228, 104, 6, '#26313a', 'none', 0) +
+        s += soft(96, 214, 52, 20, 'cqHi', .3) + soft(110, 262, 54, 13, 'cqCool', .65) +
+          soft(240, 222, 56, 13, 'cqHi', .4) + soft(240, 258, 56, 10, 'cqShade', .55) +
+          grain(['M66 200 C62 224 62 246 66 266','M150 204 C156 228 156 248 150 270',
+            'M62 212 L162 218','M62 248 L162 252'], 'rgba(8,16,22,.8)', 1.2, .45) +
+          soft(206, 76, 30, 12, 'cqGlare', .75, -34) +
+          circ(228, 104, 6, '#26313a', 'none', 0) +
           ell(96, 164, 20, 13, l ? '#31474f' : NEUTRAL, 'rgba(16,28,34,.5)', 1.2, 'transform="rotate(-24 96 164)"') +
           cable('M112 172 C128 184 138 192 144 202', '#26313a');
         return s; },
@@ -1493,14 +1735,36 @@ path('M168 122 C186 100 206 90 228 92 L232 106 C210 108 192 118 180 134 Z', '#8c
           path('M188 176 C214 188 234 216 242 252 L218 258 C208 226 194 202 178 190 Z', K.clothD, 1, '#243d48', '') +
           path('M218 252 L292 252 C298 258 298 264 292 268 L214 268 C210 262 212 256 218 252 Z', K.clothD, 1, '#1d323d', '') +
           ell(232, 256, 15, 9, '#243d48', 'none', 0);
-        s += path('M172 84 C158 124 148 176 142 228', K.skinM, 15, 'none', '') +
-          path('M186 88 C176 128 168 178 162 226', '#96684a', 13, 'none', '') +
-          path('M172 84 C164 104 158 122 154 140', l ? '#33586b' : '#28505f', 19, 'none', '');
+        /* locked arms as limbs: deltoid under a sleeve, upper arm,
+           forearm tapering to the wrist, far arm in shade */
+        s += path('M188 82 C180 126 172 176 168 224 L154 226 C156 176 162 124 172 80 Z',
+            'rgba(70,42,28,.55)', 1, '#8a5f42', '') +
+          path('M176 78 C166 122 158 174 154 226 L138 228 C140 176 148 120 160 76 Z',
+            'rgba(70,42,28,.55)', 1, 'url(#cqSkin)', '') +
+          path('M160 74 C152 98 147 120 144 142 L168 146 C170 122 174 98 180 78 C174 72 166 70 160 74 Z',
+            'rgba(16,28,34,.5)', 1, l ? '#33586b' : '#28505f', '') +
+          path('M144 142 L168 146', 'rgba(8,16,22,.5)', 3, 'none', '') +
+          soft(152, 186, 8, 42, 'cqHi', .5, 4) + soft(166, 190, 7, 40, 'cqShade', .55, 4) +
+          soft(160, 104, 12, 30, 'cqHi', .28, 6);
         /* stacked hands */
         s += ell(146, 238, 22, 9, 'url(#cqSkin)', line, 1) +
           ell(150, 230, 19, 8, K.skinM, line, .9);
         var i;
         for (i = 0; i < 4; i++) s += path('M' + (160 + i * 5) + ' 226 C' + (172 + i * 5) + ' 222 ' + (180 + i * 4) + ' 226 ' + (182 + i * 4) + ' 232', K.skinM, 3.4, 'none', '');
+        /* bodies in tone: chest and abdomen crowns, the rescuer's
+           shoulder and back, clothing folds, hair, contact shadow */
+        s += soft(120, 244, 62, 13, 'cqHi', .5, 2) + soft(180, 262, 80, 9, 'cqShade', .55) +
+          soft(42, 240, 16, 10, 'cqHi', .45) + soft(240, 262, 52, 9, 'cqCool', .6) +
+          soft(176, 104, 26, 46, 'cqHi', .3, 8) + soft(208, 128, 14, 54, 'cqCool', .68) +
+          soft(196, 182, 30, 10, 'cqCool', .55) + soft(190, 44, 12, 14, 'cqHi', .42) +
+          grain(['M164 120 C172 140 174 160 170 180','M196 108 C202 132 202 158 196 182',
+            'M206 200 C218 216 226 234 230 252','M92 248 C122 242 158 244 190 252'],
+            'rgba(8,16,22,.8)', 1.3, .45);
+        s += path('M181 52 C177 56 176 60 179 63 L184 64', 'rgba(70,42,28,.7)', 1.6, 'none', '') +
+          circ(188, 52, 1.8, '#2a1a12', 'none', 0) +
+          path('M183 47 C187 45 191 45 194 47', 'rgba(44,30,22,.9)', 2, 'none', '') +
+          path('M180 68 C183 67 186 67 188 68', 'rgba(122,74,66,.9)', 2.2, 'none', '') +
+          ell(200, 56, 3.4, 5.5, K.skinM, 'rgba(70,42,28,.5)', .8);
         if (l) s += arrow(112, 150, 112, 206, C.amber, 3.4) + arrow(84, 206, 84, 150, C.teal, 3.4) +
           ln(124, 240, 172, 240, 'rgba(255,200,87,.8)', 2, '4 4');
         return s; },
@@ -1511,8 +1775,8 @@ path('M168 122 C186 100 206 90 228 92 L232 106 C210 108 192 118 180 134 Z', '#8c
       'Continuous for a day or so, triggered over weeks, or provoked under supervision.',
       function (l) { var s = '';
         /* Holter recorder in a pouch, lead wires to foam pads */
-        s += rect(34, 66, 84, 116, 14, l ? '#2b4652' : NEUTRAL, 'rgba(16,28,34,.6)', 1.4) +
-          rect(46, 82, 60, 44, 6, '#101e26', 'rgba(185,214,210,.3)', 1) +
+        s += rect(34, 66, 84, 116, 14, l ? 'url(#cqPlastic)' : NEUTRAL, 'rgba(16,28,34,.6)', 1.4) +
+          rect(46, 82, 60, 44, 6, 'url(#cqScreen)', 'rgba(185,214,210,.3)', 1) +
           circ(76, 152, 11, l ? '#2b8a80' : '#6d7d84', 'rgba(16,28,34,.5)', 1.2) +
           rect(58, 52, 36, 16, 5, '#223842', 'none', 0);
         var i;
@@ -1523,9 +1787,12 @@ path('M168 122 C186 100 206 90 228 92 L232 106 C210 108 192 118 180 134 Z', '#8c
             cable('M82 54 C104 84 112 112 110 140');
           s += pad(180, 82, 11, C.teal) + pad(150, 124, 11, C.amber) + pad(110, 148, 11, C.coral);
         }
+        s += soft(66, 96, 26, 9, 'cqGlare', .55, -24) +
+          grain(['M44 168 L108 168','M44 174 L108 174'], 'rgba(8,16,22,.8)', 1.4, .6) +
+          circ(102, 76, 3, l ? '#4fe3b1' : '#6d7d84', 'none', 0);
         /* event monitor with its symptom button */
         s += rect(214, 58, 66, 92, 16, l ? '#3a4a52' : NEUTRAL, 'rgba(16,28,34,.6)', 1.4) +
-          rect(226, 72, 42, 26, 5, '#101e26', 'rgba(185,214,210,.3)', 1) +
+          rect(226, 72, 42, 26, 5, 'url(#cqScreen)', 'rgba(185,214,210,.3)', 1) +
           circ(247, 124, 15, l ? '#b98a34' : '#6d7d84', 'rgba(16,28,34,.55)', 1.4) +
           circ(247, 124, 9, l ? '#d3ab52' : '#7d8b91', 'none', 0);
         /* treadmill: belt, deck, uprights, handrails, console */
@@ -1534,8 +1801,8 @@ path('M168 122 C186 100 206 90 228 92 L232 106 C210 108 192 118 180 134 Z', '#8c
         for (i = 0; i < 6; i++) s += ln(66 + i * 30, 320, 60 + i * 30, 332, 'rgba(185,214,210,.18)', 2);
         s += path('M238 316 C246 272 252 238 258 210', 'url(#cqMetal)', 7, 'none', '') +
           path('M258 222 C228 214 198 212 172 216', 'url(#cqMetal)', 5.5, 'none', '') +
-          rect(216, 178, 76, 38, 9, l ? '#2b4652' : NEUTRAL, 'rgba(16,28,34,.6)', 1.3) +
-          rect(228, 187, 40, 20, 4, '#101e26', 'none', 0);
+          rect(216, 178, 76, 38, 9, l ? 'url(#cqPlastic)' : NEUTRAL, 'rgba(16,28,34,.6)', 1.3) +
+          rect(228, 187, 40, 20, 4, 'url(#cqScreen)', 'none', 0);
         if (l) {
           s += beat(230, 200, .5, C.mint, 'normal');
           /* walking patient, chest pads and a cable bundle to the console */
@@ -1641,7 +1908,10 @@ path('M168 122 C186 100 206 90 228 92 L232 106 C210 108 192 118 180 134 Z', '#8c
             ell(xs[i], ys[i], 24, 21, l ? 'rgba(232,180,160,.35)' : 'rgba(230,242,242,.14)', 'none', 0) +
             path('M' + (xs[i] - 36) + ' ' + (ys[i] - 30) + ' C' + (xs[i] - 18) + ' ' + (ys[i] - 44) +
             ' ' + (xs[i] + 8) + ' ' + (ys[i] - 46) + ' ' + (xs[i] + 28) + ' ' + (ys[i] - 38),
-              'rgba(255,225,205,.4)', 4, 'none', '');
+              'rgba(255,225,205,.4)', 4, 'none', '') +
+            soft(xs[i] + 26, ys[i] + 30, 34, 20, 'cqShade', .65, -34) +
+            soft(xs[i] - 18, ys[i] - 26, 26, 12, 'cqGlare', .5, -30) +
+            ell(xs[i], ys[i], 25, 22, 'none', l ? 'rgba(93,42,48,.55)' : 'rgba(70,88,96,.5)', 2.4);
           if (l && i < 3) for (j = 0; j < 10; j++) { var a = j * Math.PI / 5 + .3;
             var col = (i === 1 || (i === 2 && j % 2)) ? '#7d9bb5' : '#d3ab52';
             var x1 = xs[i] + Math.cos(a) * 48, y1 = ys[i] + Math.sin(a) * 48;
@@ -1662,6 +1932,9 @@ path('M168 122 C186 100 206 90 228 92 L232 106 C210 108 192 118 180 134 Z', '#8c
             rect(30, y - 23, 248, 46, 22, l ? '#96605c' : '#6d828c', 'none', 0) +
             rect(30, y - gap / 2 - 4, 248, gap + 8, (gap + 8) / 2, l ? '#c8a08a' : '#7d8f96', 'none', 0) +
             rect(30, y - gap / 2, 248, gap, gap / 2, l ? '#4a2328' : C.panel, 'none', 0);
+          s += rect(30, y - 29, 248, 58, 26, 'url(#cqCylV)', 'none', 0) +
+            grain(['M40 ' + (y - 24) + ' L268 ' + (y - 24), 'M40 ' + (y + 24) + ' L268 ' + (y + 24)],
+              'rgba(60,30,34,.8)', 1.2, .4);
           if (l) {
             for (j = 0; j < 8; j++) s += ell(52 + j * 28 + (j % 2) * 6, y + (j % 3 - 1) * 8, 8, 5.5,
               'url(#cqRbc)', 'none', 0, 'transform="rotate(' + (j * 23 % 50 - 25) + ' ' + (52 + j * 28) + ' ' + y + ')"');
@@ -1702,6 +1975,9 @@ path('M168 122 C186 100 206 90 228 92 L232 106 C210 108 192 118 180 134 Z', '#8c
           s += path('M112 206 C126 188 148 182 166 188 C182 194 192 206 190 218 C172 232 134 232 116 220 Z',
               'rgba(70,42,28,.55)', 1.1, 'url(#cqSkin)', '') +
             path('M126 202 C142 194 164 194 180 202', 'rgba(70,42,28,.3)', 1.4, 'none', '');
+          s += soft(140, 200, 34, 16, 'cqHi', .5, -10) + soft(168, 222, 34, 10, 'cqShade', .55) +
+            grain(['M122 210 C140 202 166 202 184 210','M132 222 C148 216 168 216 182 222'],
+              'rgba(70,42,28,.8)', 1.2, .4);
           for (j = 0; j < 7; j++) s += circ(126 + j * 10, 192 + (j % 3) * 7, 5.5 - (j % 3), 'rgba(230,245,245,.8)', 'rgba(160,200,210,.7)', .8);
         }
         return s; },
@@ -1716,7 +1992,8 @@ path('M168 122 C186 100 206 90 228 92 L232 106 C210 108 192 118 180 134 Z', '#8c
             ' 220 ' + (cy - 26) + ' C252 ' + (cy - 20) + ' 278 ' + (cy - 16) + ' 300 ' +
             (cy - 14) + ' L300 ' + (cy + 26) + ' C230 ' + (cy + 36) + ' 150 ' + (cy + 40) +
             ' 80 ' + (cy + 38) + ' C48 ' + (cy + 36) + ' 24 ' + (cy + 34) + ' 8 ' + (cy + 32) + ' Z',
-            line, 1.2, 'url(#cqSkinV)', '') +
+            line, 1.2, 'url(#cqArm)', '') +
+            soft(150, cy - 18, 120, 14, 'cqHi', .42) + soft(150, cy + 28, 120, 11, 'cqShade', .55) +
             path('M158 ' + (cy - 34) + ' C150 ' + (cy - 8) + ' 150 ' + (cy + 14) + ' 158 ' + (cy + 38),
               'rgba(70,42,28,.3)', 1.5, 'none', '');
         }
@@ -1781,6 +2058,8 @@ path('M168 122 C186 100 206 90 228 92 L232 106 C210 108 192 118 180 134 Z', '#8c
         s += rect(50, 82, 156, 36, 9, l ? '#2b6a72' : NEUTRAL, 'rgba(16,28,34,.55)', 1.3) +
           ell(128, 84, 78, 8, l ? '#357985' : '#97a3ab', 'rgba(16,28,34,.4)', 1);
         for (i = 1; i < 14; i++) s += ln(50 + i * 11, 90, 50 + i * 11, 114, 'rgba(16,28,34,.3)', 2);
+        s += path('M58 116 L68 296 C69 306 76 310 88 310 L168 310 C180 310 187 306 188 296 L198 116 Z',
+            'none', 0, 'url(#cqCyl)', '') + soft(86, 140, 12, 70, 'cqGlare', .5);
         /* dipstick with reagent pads, blank strip stays plain */
         s += grp('rotate(7 252 180)', rect(240, 54, 24, 252, 7, '#ece7da', 'rgba(140,134,118,.8)', 1.2) +
           (l ? [0,1,2,3,4,5,6].map(function (j) {
@@ -1824,6 +2103,9 @@ path('M168 122 C186 100 206 90 228 92 L232 106 C210 108 192 118 180 134 Z', '#8c
           rect(226, 216, 46, 62, 4, 'rgba(240,236,226,.94)', 'rgba(120,118,104,.6)', .8) +
           rect(232, 172, 10, 18, 3, '#c8cfc8', K.steelD, .9) +
           rect(256, 172, 10, 18, 3, '#c8cfc8', K.steelD, .9);
+        s += soft(140, 132, 110, 10, 'cqCool', .7) + soft(110, 84, 70, 12, 'cqGlare', .55, -4) +
+          soft(60, 240, 30, 80, 'cqGlare', .3) + soft(250, 250, 18, 66, 'cqHi', .35) +
+          soft(284, 260, 12, 62, 'cqShade', .65);
         for (i = 0; i < 8; i++) s += rect(232 + i * 4.6, 258, i % 3 ? 1.3 : 2.6, 14, 0, 'rgba(50,58,62,.85)', 'none', 0);
         return s; },
       [['Feathered edge', 'smear monolayer', C.teal], ['One free drop', 'saturate, air-dry flat', C.coral], ['Donor 110 lb', '56 days, hemoglobin', C.amber], ['Child volume limits', 'by weight, microtubes', C.sky]]),
@@ -1869,7 +2151,7 @@ path('M168 122 C186 100 206 90 228 92 L232 106 C210 108 192 118 180 134 Z', '#8c
       function (l) { var s = '', line = 'rgba(70,42,28,.55)';
         s += rect(10, 262, 288, 12, 6, '#17404f', 'rgba(185,214,210,.18)', 1) +
           path('M6 196 C80 184 170 188 232 202 C262 208 284 212 302 214 L302 252 ' +
-          'C220 262 130 264 60 258 C34 256 16 254 6 252 Z', line, 1.2, 'url(#cqSkinV)', '') +
+          'C220 262 130 264 60 258 C34 256 16 254 6 252 Z', line, 1.2, 'url(#cqArm)', '') +
           path('M168 192 C160 216 160 240 168 262', 'rgba(70,42,28,.32)', 1.5, 'none', '');
         if (!l) return s;
         s += vessel('M20 232 C90 222 170 228 300 236', K.vein, 5, .8) +
@@ -1884,7 +2166,7 @@ path('M168 122 C186 100 206 90 228 92 L232 106 C210 108 192 118 180 134 Z', '#8c
           s += path('M' + fx + ' 66 C' + (fx - 4) + ' 112 ' + (fx - 2) + ' 162 ' + (fx + 2) +
             ' 198 C' + (fx + 6) + ' 210 ' + (fx + 20) + ' 210 ' + (fx + 22) + ' 196 ' +
             'C' + (fx + 22) + ' 152 ' + (fx + 24) + ' 108 ' + (fx + 26) + ' 66 Z',
-            K.gloveD, 1.2, i === 1 ? K.glove : '#557f87', '') +
+            K.gloveD, 1.2, 'url(#cqGlove)', '') +
             path('M' + (fx + 2) + ' 128 C' + (fx + 10) + ' 134 ' + (fx + 18) + ' 134 ' + (fx + 24) + ' 128',
               'rgba(30,54,60,.35)', 1.4, 'none', '');
         }
